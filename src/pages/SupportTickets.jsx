@@ -245,6 +245,10 @@ const SupportTickets = () => {
         priority: "medium",
         orderId: selectedService.orderId,
         quoteId: selectedService.quoteId,
+        // The CRM adds a call-back to Callback Requests at this time ("YYYY-MM-DDTHH:MM"),
+        // calling the number given here (else the signed-in customer's).
+        ...(callbackForm.preferredDateTime ? { preferredAt: callbackForm.preferredDateTime } : {}),
+        ...(callbackForm.mobile.trim() ? { contactMobile: callbackForm.mobile.trim() } : {}),
       });
       setShowModal(false);
       await loadAll();
@@ -289,6 +293,9 @@ const SupportTickets = () => {
             followUpDate: String(callbackForm.preferredDateTime).split("T")[0],
             followUpTime: String(callbackForm.preferredDateTime).split("T")[1],
             remark: callbackRemark(),
+            // Also on the CRM's Callback Requests (channel "Customer portal").
+            callbackRequest: true,
+            callbackChannel: "portal_ticket",
           });
         } catch (fuErr) {
           console.error("Lead follow-up scheduling failed (non-fatal):", fuErr);
@@ -385,6 +392,9 @@ const SupportTickets = () => {
             followUpDate: String(callbackForm.preferredDateTime).split("T")[0],
             followUpTime: String(callbackForm.preferredDateTime).split("T")[1],
             remark: callbackRemark(),
+            // Also on the CRM's Callback Requests (channel "Customer portal").
+            callbackRequest: true,
+            callbackChannel: "portal_ticket",
           });
         } catch (fuErr) {
           console.error("Deal follow-up scheduling failed (non-fatal):", fuErr);

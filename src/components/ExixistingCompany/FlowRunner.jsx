@@ -2152,8 +2152,10 @@ async function doCallback(flow, state, bump, request = {}, stage = "") {
     const callAt = new Date(request.preferredAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
     const remark = `Call back request — ${state.serviceType}. Call at ${callAt} (quote total ${rupee(f.total)})${pkg ? `. Interested package: ${pkg.name} (${rupee(pkg.price)} / year${state.packageQuote?.packageId === pkg.id ? ", separate package quote created" : ""})` : ""}${request.note ? `. Note: ${request.note}` : ""}`;
     try {
-      if (state.dealId) await createDealFollowUp({ dealId: state.dealId, followUpDate, followUpTime, remark });
-      else if (state.leadContact?.leadId) await createLeadFollowUp({ leadId: state.leadContact.leadId, followUpDate, followUpTime, remark });
+      // callbackRequest: also on the CRM's Callback Requests (channel "Website").
+      const callback = { callbackRequest: true, callbackChannel: "website" };
+      if (state.dealId) await createDealFollowUp({ dealId: state.dealId, followUpDate, followUpTime, remark, ...callback });
+      else if (state.leadContact?.leadId) await createLeadFollowUp({ leadId: state.leadContact.leadId, followUpDate, followUpTime, remark, ...callback });
     } catch (err) {
       console.error("Call back follow-up scheduling failed (non-fatal):", err);
     }
@@ -2273,6 +2275,8 @@ async function raiseAdvisorLead(state, A) {
       lead_source: `startbusiness-${state.flowId}`,
       ...(franchiseeId ? { franchiseeId } : {}),
       followup_remark: remark,
+      // Also adds the request to the CRM's Callback Requests (channel "Advisor request").
+      followup_channel: "advisor",
       // The advisor's follow-up is due at the time the customer picked.
       // "YYYY-MM-DDTHH:MM" in the customer's time → date + time of the follow-up.
       ...(A.ex_callbackAt ? { followup_date: String(A.ex_callbackAt).split("T")[0], followup_time: String(A.ex_callbackAt).split("T")[1] } : {}),

@@ -11,10 +11,15 @@ export const createLead = async (payload) => {
 
 /**
  * Schedule a follow-up on a Lead.
- * @param {Object} payload - { leadId, followUpDate (YYYY-MM-DD), followUpTime? (HH:MM), remark }
+ * @param {Object} payload - { leadId, followUpDate (YYYY-MM-DD), followUpTime? (HH:MM), remark,
+ *   callbackRequest?, callbackChannel? } — callbackRequest also adds it to the CRM's
+ *   Callback Requests (callbackChannel: "website" | "advisor" | "portal_ticket").
  */
-export const createLeadFollowUp = async ({ leadId, followUpDate, followUpTime, remark }) => {
-  const res = await axiosInstance.post("/followup/create", { leadId, followUpDate, followUpTime, remark });
+export const createLeadFollowUp = async ({ leadId, followUpDate, followUpTime, remark, callbackRequest, callbackChannel }) => {
+  const res = await axiosInstance.post("/followup/create", {
+    leadId, followUpDate, followUpTime, remark,
+    ...(callbackRequest ? { callbackRequest: true, callbackChannel } : {}),
+  });
   return res.data;
 };
 
