@@ -4,6 +4,8 @@ import { useEffect } from "react";
 import AOS from "aos";
 import useAutoLogout from "./hooks/useAutoLogout";
 import useLegacyReferral from "./hooks/useLegacyReferral";
+import axiosInstance from "./api/axiosInstance";
+import { setInternalServiceStatuses } from "./utils/orderStatus";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -27,6 +29,7 @@ import BizpoleBooks from "./pages/BizpoleBooks";
 // BizpoleOne dashboard pages
 import BizpoleOneDashboardLayout from "./pages/BizpoleOneDashboardLayout";
 import BizpoleOne from "./pages/BizpoleOne";
+import QuoteCheckout from "./pages/QuoteCheckout";
 import BizpoleOneServices from "./pages/BizpoleOneServices";
 import BizpoleOneTasks from "./pages/BizpoleOneTasks";
 import SupportTickets from "./pages/SupportTickets";
@@ -42,6 +45,7 @@ import CustomerFiles from "./pages/CustomerFiles";
 import CompanyDetails from "./pages/CompanyDetails";
 import Invoiceprofile from "./pages/Invoiceprofile";
 import Refunds from "./pages/Refunds";
+import ProfileCommunications from "./pages/ProfileCommunications";
 
 import Services from "./pages/Services";
 import ServiceDetails from "./pages/ServiceDetails";
@@ -54,6 +58,7 @@ import CancellationRefundPolicy from "./pages/CancellationRefundPolicy";
 import AssociatePrivacyPolicy from "./pages/associate/AssociatePrivacyPolicy";
 import AssociateTermsAndConditions from "./pages/associate/AssociateTermsAndConditions";
 import AssociateReferralConductPolicy from "./pages/associate/AssociateReferralConductPolicy";
+import AssociateCancellationRefundPolicy from "./pages/associate/AssociateCancellationRefundPolicy";
 
 
 import Plansandpricing from "./pages/Plansandpricing";
@@ -71,6 +76,7 @@ import { CartProvider } from "./context/CartContext";
 import GlobalCart from "./components/Cart/GlobalCart";
 import InvoicePreview from "./pages/InvoicePreview";
 import WhatsAppLogin from "./pages/WhatsAppLogin";
+import TrademarkReportPage from "./pages/TrademarkReportPage";
 
 
 // Associate Dashboard
@@ -94,11 +100,31 @@ import AssociateInvoices from "./pages/associate/AssociateInvoices";
 import ExploreServices from "./pages/associate/ExploreServices";
 import AssociateReferrals from "./pages/associate/AssociateReferrals";
 
+// Quote proposal link (port of the admin /quotes/saved-preview flow)
+import QuoteSavedPreview from "./components/quoteProposal/QuoteSavedPreview";
+import QuoteStatusPage from "./components/quoteProposal/Statuspage";
+import QuotePaymentSuccess from "./components/quoteProposal/PaymentSuccess";
+import QuotePaymentFailed from "./components/quoteProposal/PaymentFailed";
+import OrderPayLink from "./pages/orderPay/OrderPayLink";
+import FeedbackPage from "./pages/feedback/FeedbackPage";
+import ServiceFormlink from "./components/serviceFormLink/ServiceFormlink";
+
 // Referral & Affiliate Programme (public + affiliate portal)
 import ReferralLanding from "./pages/ReferralLanding";
 import AffiliateLanding from "./pages/affiliate/AffiliateLanding";
 import AffiliateLayout from "./pages/affiliate/AffiliateLayout";
 import AffiliateDashboard from "./pages/affiliate/AffiliateDashboard";
+import { applyPageMeta } from "./utils/pageTitles";
+import { trackEvent } from "./utils/analytics";
+
+// Static pages in public/<slug>/ are served by the host on a full page load; a client-side
+// <Link> would otherwise render nothing (or a stale React page) for that path.
+function StaticPageRedirect({ to }) {
+  useEffect(() => {
+    window.location.replace(to + window.location.search + window.location.hash);
+  }, [to]);
+  return null;
+}
 
 function App() {
   const location = useLocation();
@@ -110,10 +136,34 @@ function App() {
     AOS.init({ duration: 1000 });
   }, []);
 
+  // Each route's own title / description / canonical (SEO), then its Google
+  // Analytics page view — sent here (not by GA's automatic history tracking)
+  // so it carries the new title.
+  useEffect(() => {
+    applyPageMeta(location.pathname);
+    trackEvent("page_view", {
+      page_title: document.title,
+      page_location: window.location.href,
+      page_path: location.pathname,
+    });
+  }, [location.pathname]);
+
+  // Service statuses set as Internal in Status Master, so the portal shows the
+  // status chosen there instead. Needs a session token; without one (or if the
+  // call fails) the portal's fixed status mapping is used as before.
+  useEffect(() => {
+    if (!(localStorage.getItem("partnerToken") || localStorage.getItem("token"))) return;
+    axiosInstance
+      .get("/customerStatusMap")
+      .then((res) => setInternalServiceStatuses(res?.data?.data?.service))
+      .catch(() => {});
+  }, [location.pathname.startsWith("/dashboard")]);
+
   // Hide Navbar & Footer for these paths
   const hideLayoutPaths = [
     "/payments",
     "/wa-login",
+    "/trademark-report",
     "/quiz",
     "/profile",
     // "/existing-companies",
@@ -121,10 +171,17 @@ function App() {
     "/dashboard",
     "/r/",
     "/affiliate/dashboard",
+    // Quote proposal pages carry their own Bizpole header
+    "/quotes/",
+    "/status-page",
+    "/payment-success",
+    "/payment-failed",
+    "/order-pay/",
 
     "/partner-privacy-policy",
     "/partner-terms-and-conditions",
     "/partner-referral-conduct-policy",
+    "/partner-cancellation-refund-policy",
   ];
 
   const hideLayout = hideLayoutPaths.some((path) =>
@@ -168,6 +225,8 @@ function App() {
           <Route path="/services/:id" element={<ServiceDetails />} />
           <Route path="/products" element={<ProductList />} />
           <Route path="/partners" element={<Partners />} />
+          {/* General trademark search = React page. Only the ads landing copy
+              (/trademark-search/meta) is static: public/trademark-search/meta/index.html */}
           <Route path="/trademark-search" element={<TrademarkSearch />} />
           <Route path="/startbusiness/apply" element={<NewCompanyFlow />} />
           <Route path="/startbusiness/about" element={<Tellabout />} />
@@ -176,12 +235,28 @@ function App() {
           <Route path="/questions" element={<BusinessQuizWizard />} />
           {/* Sign-in link sent by the WhatsApp assistant (document upload) */}
           <Route path="/wa-login" element={<WhatsAppLogin />} />
+          {/* Report link sent on WhatsApp / email / from the CRM — no sign-in */}
+          <Route path="/trademark-report" element={<TrademarkReportPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
           <Route path="/cancellation-refund-policy" element={<CancellationRefundPolicy />} />
           <Route path="/partner-privacy-policy" element={<AssociatePrivacyPolicy />} />
           <Route path="/partner-terms-and-conditions" element={<AssociateTermsAndConditions />} />
           <Route path="/partner-referral-conduct-policy" element={<AssociateReferralConductPolicy />} />
+          <Route path="/partner-cancellation-refund-policy" element={<AssociateCancellationRefundPolicy />} />
+
+          {/* Quote proposal link: cover, quotation, service pages, terms,
+              approve / OTP / pay, and the outcome pages */}
+          <Route path="/quotes/saved-preview/:encrypted" element={<QuoteSavedPreview />} />
+          <Route path="/status-page" element={<QuoteStatusPage />} />
+          <Route path="/payment-success" element={<QuotePaymentSuccess />} />
+          <Route path="/payment-failed" element={<QuotePaymentFailed />} />
+          {/* Shareable order balance-payment link (server builds it from FRONTEND_URL) */}
+          <Route path="/order-pay/:token" element={<OrderPayLink />} />
+          {/* Customer feedback link (server builds it: <customer site>/feedback/<token>) */}
+          <Route path="/feedback/:token" element={<div className="crm-port"><FeedbackPage /></div>} />
+          {/* Service form link staff send to the client (CRM Copy Link / Send link) */}
+          <Route path="/serviceformlink/:serviceId" element={<div className="crm-port"><ServiceFormlink /></div>} />
 
           {/* Referral & Affiliate Programme */}
           <Route path="/r/:code" element={<ReferralLanding />} />
@@ -202,6 +277,7 @@ function App() {
             <Route path="companydetails" element={<CompanyDetails />} />
             <Route path="invoice" element={<Invoiceprofile />} />
             <Route path="refunds" element={<Refunds />} />
+            <Route path="communications" element={<ProfileCommunications />} />
             <Route path="invoice-preview/:encrypted" element={<InvoicePreview />} />
 
 
@@ -226,6 +302,8 @@ function App() {
                   <Route path="orders" element={<BizpoleOneServices />} />
                   <Route path="tasks" element={<BizpoleOneTasks />} />
                   <Route path="pricing" element={<Plansandpricing />} />
+                  {/* Quotes → View on an open quote: amounts + offers before the quote opens */}
+                  <Route path="quote/:quoteId" element={<QuoteCheckout />} />
                   <Route path="individual" element={<MyIndividualservices />} />
                   <Route path="chat" element={<ChatPage />} />
                   {/* Billing and Refunds now live under Profile → Invoice */}

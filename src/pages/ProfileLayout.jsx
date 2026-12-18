@@ -30,6 +30,7 @@ const menuItems = [
   { name: "Files", path: "files", icon: Folder },
   { name: "Compliance Calendar", path: "events", icon: Briefcase },
   { name: "Invoice", path: "invoice", icon: MessageSquare },
+  { name: "Communications", path: "communications", icon: MessageSquare },
 ];
 
 const ProfileLayout = () => {
@@ -60,6 +61,11 @@ const ProfileLayout = () => {
   // Refunds is reached from the Invoice page, so keep the Invoice tile lit there
   const isTileActive = (path, isActive) =>
     isActive || (path === "invoice" && pathname.startsWith("/profile/refunds"));
+
+  // The phone menu slides over the page — close it once the user navigates.
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+  }, [pathname]);
 
 
   // Load user and company data from secureStorage (robust parse)
@@ -156,7 +162,7 @@ const ProfileLayout = () => {
       <header className="bg-white px-6 py-3 flex justify-between items-center shadow-sm fixed top-0 left-0 right-0 z-50">
         {/* Logo */}
         <div className="flex items-center">
-          <img src="/Images/image.png" alt="Bizpole Logo" className="h-14" />
+          <img src="/Images/logo.webp" alt="Bizpole Logo" className="h-14" />
         </div>
 
         {/* Desktop Right Section */}
@@ -219,13 +225,27 @@ const ProfileLayout = () => {
 
         {/* Mobile Right Section */}
         <div className="flex items-center space-x-3 lg:hidden">
-          <NotificationBell />
-          <ProfileMenu />
+          {/* Opening notifications or the profile menu closes the ☰ menu */}
+          <div onClickCapture={() => setIsMobileMenuOpen(false)}>
+            <NotificationBell />
+          </div>
+          <div onClickCapture={() => setIsMobileMenuOpen(false)}>
+            <ProfileMenu />
+          </div>
           <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="p-2 rounded hover:bg-gray-100">
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </header>
+
+      {/* Phones: tapping the page beside the open menu closes it */}
+      {isMobileMenuOpen && (
+        <div
+          className="lg:hidden fixed inset-0 z-30 bg-black/30"
+          onClick={() => setIsMobileMenuOpen(false)}
+          aria-hidden="true"
+        />
+      )}
 
       {/* ===== Sidebar ===== */}
       <aside
@@ -271,13 +291,13 @@ const ProfileLayout = () => {
 
           {/* Grid Menu */}
           <div className="grid grid-cols-2 gap-px bg-gray-200 mx-6 rounded-lg overflow-hidden border border-gray-200">
-            {menuItems.map(({ name, path }) => (
+            {menuItems.map(({ name, path }, index) => (
               <NavLink
                 key={name}
                 to={path}
                 end={name === "Profile"}
                 className={({ isActive }) =>
-                  `relative flex items-center justify-center bg-white py-8 px-2 text-sm font-medium transition ${isTileActive(path, isActive) ? "text-gray-600 font-semibold " : "text-gray-400 hover:text-gray-600"
+                  `relative flex items-center justify-center bg-white py-8 px-2 text-sm font-medium transition ${menuItems.length % 2 === 1 && index === menuItems.length - 1 ? "col-span-2" : ""} ${isTileActive(path, isActive) ? "text-gray-600 font-semibold " : "text-gray-400 hover:text-gray-600"
                   }`
                 }
               >

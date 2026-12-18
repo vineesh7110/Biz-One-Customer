@@ -1,6 +1,19 @@
 @import "tailwindcss";
 @import "aos/dist/aos.css";
 
+/* Pages ported from the CRM (Tailwind v3): there a bare `border` is gray-200,
+   in v4 it is currentColor. Scoped v3 default, in the base layer so any
+   border-* colour utility on these pages still wins. */
+@layer base {
+  .crm-port *,
+  .crm-port ::after,
+  .crm-port ::before,
+  .crm-port ::backdrop,
+  .crm-port ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+}
+
 body {
   font-family: "Poppins", sans-serif !important;
 }

@@ -7,6 +7,7 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import SigninModal from "../Modals/SigninModal";
 import { fetchFranchiseeGstInfo, calcGstAmount, splitGst } from "../../utils/gstCalc";
+import { portalSourceOfSale } from "../../utils/leadAttribution";
 
 const GlobalCart = () => {
   const { cart, removeFromCart, clearCart } = useContext(CartContext);
@@ -55,7 +56,7 @@ const GlobalCart = () => {
         const gstAmount = calcGstAmount(professionalFee, vendorFee, gstEligible);
         const { cgst, sgst, igst } = splitGst(gstAmount, franchiseeState, stateName);
         const total = professionalFee + vendorFee + govtFee + contractorFee - discount + gstAmount;
-        const advanceAmount = Math.ceil(total * 0.3);
+        const advanceAmount = Math.ceil(total * 0.25);
         return {
           ServiceID: sid,
           ItemName: item.ServiceName || item.Name,
@@ -100,7 +101,7 @@ const GlobalCart = () => {
           EmployeeID: employeeId,
           EmployeeName: employeeName
         },
-        SourceOfSale: "Website",
+        SourceOfSale: portalSourceOfSale(),
         StateService: stateName,
         Remarks: "Generated from global cart",
         QuoteStatus: "Draft",
