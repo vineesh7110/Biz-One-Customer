@@ -77,6 +77,7 @@ import GlobalCart from "./components/Cart/GlobalCart";
 import InvoicePreview from "./pages/InvoicePreview";
 import WhatsAppLogin from "./pages/WhatsAppLogin";
 import TrademarkReportPage from "./pages/TrademarkReportPage";
+import RaiseRefundLink from "./pages/RaiseRefundLink";
 
 
 // Associate Dashboard
@@ -237,6 +238,8 @@ function App() {
           <Route path="/wa-login" element={<WhatsAppLogin />} />
           {/* Report link sent on WhatsApp / email / from the CRM — no sign-in */}
           <Route path="/trademark-report" element={<TrademarkReportPage />} />
+          {/* Refund link copied from CRM Order › Refund — sign in, then the refund window opens */}
+          <Route path="/raise-refund" element={<RaiseRefundLink />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
           <Route path="/cancellation-refund-policy" element={<CancellationRefundPolicy />} />

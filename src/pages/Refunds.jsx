@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import Pagination from "../components/Pagination";
 import {
   Info,
@@ -20,6 +21,7 @@ import {
 
 const STATUS_STYLES = {
   Pending: "bg-amber-50 text-amber-700",
+  Reviewed: "bg-amber-50 text-amber-700",
   Accepted: "bg-green-50 text-green-700",
   Processing: "bg-blue-50 text-blue-600",
   Processed: "bg-green-500 text-white",
@@ -120,6 +122,13 @@ const Refunds = () => {
   const [error, setError] = useState(null);
   const [submitting, setSubmitting] = useState(false);
 
+  // ?raise=<order code> — set by the refund link our team sends
+  // (/raise-refund → here). Opens "Request Refund" for that order once.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const raiseCode = (searchParams.get("raise") || "").replace(/^#/, "").trim();
+  const [raiseNotice, setRaiseNotice] = useState(null);
+  const [loadedOnce, setLoadedOnce] = useState(false);
+
   // Only the latest load may update state: on a reload this runs once for the
   // previously stored company and again after the dashboard settles on the
   // real one, and the older response mustn't land last.
@@ -147,6 +156,7 @@ const Refunds = () => {
     setRefundPage(1);
     setOrderPage(1);
     setLoading(false);
+    setLoadedOnce(true);
   };
 
   // Refunds and orders are per company (read from storage), so reload them
@@ -156,6 +166,44 @@ const Refunds = () => {
     window.addEventListener("company-switched", loadAll);
     return () => window.removeEventListener("company-switched", loadAll);
   }, []);
+
+  // Act on ?raise once the orders of the selected company have loaded, then drop
+  // the param so a refresh or Back doesn't reopen the window.
+  useEffect(() => {
+    if (!raiseCode || !loadedOnce || loading) return;
+    const code = raiseCode.toLowerCase();
+    const order = orders.find((o) => String(o.OrderID || "").toLowerCase() === code);
+    const OPEN = ["Pending", "Reviewed", "Accepted", "Processing"];
+    const openRequest = refunds.find(
+      (r) => String(r.OrderCodeId || "").toLowerCase() === code && OPEN.includes(r.Status)
+    );
+
+    if (!order) {
+      setRaiseNotice({
+        tone: "error",
+        text: `We couldn't find order #${raiseCode} for the selected company. If it belongs to another of your companies, switch company at the top and try the link again.`,
+      });
+    } else if (!isEligible(order)) {
+      setRaiseNotice({ tone: "error", text: `No payment has been received on order #${raiseCode} yet, so there is nothing to refund.` });
+    } else if (openRequest) {
+      setRaiseNotice({
+        tone: "info",
+        text: `You already have a refund request (${openRequest.RefundCode}) for order #${raiseCode}. You can track its status below.`,
+      });
+    } else {
+      setRaiseNotice(null);
+      openModal(order);
+    }
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        next.delete("raise");
+        return next;
+      },
+      { replace: true }
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [raiseCode, loadedOnce, loading, orders, refunds]);
 
   const eligibleOrders = orders.filter(isEligible);
 
@@ -236,7 +284,8 @@ const Refunds = () => {
 
   const statusPill = (status) => (
     <span className={`inline-block text-sm font-medium px-3 py-1 rounded-full ${STATUS_STYLES[status] || "bg-gray-100 text-gray-600"}`}>
-      {status}
+      {/* 'Reviewed' is an internal approval step (level-1 done, business head next) — to the customer it is still under review. */}
+      {status === "Reviewed" ? "Under Review" : status}
     </span>
   );
 
@@ -244,6 +293,21 @@ const Refunds = () => {
     <div className="mx-auto px-6 py-10">
       <h1 className="text-3xl font-semibold text-gray-900">Refunds</h1>
       <p className="text-sm text-gray-500 mt-1 mb-8">Request a refund for an order and track its status.</p>
+
+      {raiseNotice && (
+        <div
+          className={`flex items-start justify-between gap-3 mb-6 px-4 py-3 rounded-xl border text-sm ${
+            raiseNotice.tone === "error"
+              ? "bg-red-50 border-red-200 text-red-700"
+              : "bg-blue-50 border-blue-200 text-blue-700"
+          }`}
+        >
+          <span>{raiseNotice.text}</span>
+          <button onClick={() => setRaiseNotice(null)} className="shrink-0 opacity-60 hover:opacity-100" aria-label="Dismiss">
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
 
       {/* My refund requests */}
       <h2 className="text-lg font-semibold text-gray-900 mb-3">My Refund Requests</h2>
