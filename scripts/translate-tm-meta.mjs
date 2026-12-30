@@ -8,6 +8,7 @@
     gst-meta  public/gst-registration/meta/index.html   (Meta-ads copy, own i18n/)
     company   public/company-registration/index.html    (no Urdu)
     company-meta public/company-registration/meta/index.html (Meta-ads copy, own i18n/, no Urdu)
+    opc-meta  public/one-person-company-registration/meta/index.html (Meta-ads page, own i18n/)
     tm-reg    public/trademark-registration/index.html
     tm-reg-meta public/trademark-registration/meta/index.html (Meta-ads copy, own i18n/)
     tm-apply  public/trademark-registration/apply/index.html
@@ -65,6 +66,11 @@ const PAGES = {
     about: "a company registration landing page for people who arrive from Facebook/Instagram ads; it compares business structures in India (Private Limited Company or LLP) with document checklists and a contact form",
     terms: "company, registration, Private Limited, LLP, director, shareholder, partner, DSC, PAN, MCA, checklist, form",
     skip: ["ur"],
+  },
+  "opc-meta": {
+    dir: "public/one-person-company-registration/meta", runtime: "public/lp/i18n.js", url: "/one-person-company-registration/meta",
+    about: "a One Person Company (OPC) registration landing page for solo founders who arrive from Facebook/Instagram ads, with packages, process, documents and a contact form",
+    terms: "company, registration, OPC, nominee, director, member, Pvt Ltd, DSC, PAN, MCA, audit, form",
   },
   "tm-reg": {
     dir: "public/trademark-registration", runtime: "public/lp/i18n.js", url: "/trademark-registration",

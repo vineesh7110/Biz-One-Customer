@@ -37,6 +37,10 @@
       "rewrite": "/gst-registration/meta/index.html"
     },
     {
+      "route": "/one-person-company-registration/meta",
+      "rewrite": "/one-person-company-registration/meta/index.html"
+    },
+    {
       "route": "/company-registration/meta",
       "rewrite": "/company-registration/meta/index.html"
     },
@@ -64,6 +68,7 @@
       "/private-limited-company-registration/*",
       "/gst-registration/*",
       "/company-registration/*",
+      "/one-person-company-registration/*",
       "/lp/*"
     ]
   }

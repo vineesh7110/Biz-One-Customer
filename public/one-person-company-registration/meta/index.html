@@ -1,0 +1,1108 @@
+<!doctype html>
+<!--
+  META ADS landing page — /one-person-company-registration/meta
+  One Person Company (OPC) design (Dec 2026) for Facebook/Instagram ad traffic, same system as
+  /gst-registration/meta and /company-registration/meta. There is no general (SEO) OPC page yet.
+  - noindex (ad-only); not in the sitemap
+  - every enquiry is tagged utm_source=meta (unless the ad link sends its own utm_source)
+    → CRM lead source "Facebook/Instagram"; form_name "one-person-company-registration-meta-lp"
+  - Meta Pixel: shared /lp/meta-pixel.js (ID from VITE_META_PIXEL_ID, live site only;
+    ?pixel_test=1 elsewhere). Events: ViewContent on load, Lead when the enquiry is saved
+  - Languages: English only for now — see LANGUAGE below.
+
+  TRACKING — put this in each Meta ad › Tracking › URL parameters:
+    utm_source=facebook&utm_medium=paid-social&utm_campaign={{campaign.name}}&utm_term={{adset.name}}&utm_content={{ad.name}}
+  → saved on the CRM lead (raw_payload.attribution) and used for the lead source.
+-->
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+
+<!-- ============ PACKAGE PRICES — CHANGE THEM HERE ONLY ============
+  In rupees, digits only (no ₹, no comma). Every price on the page, the FAQ and the package
+  name sent to the CRM follow these numbers.
+  businessWas / growthWas = total price of the same services bought separately. They give the
+  struck-out price, "Save %" and the "Save up to" line. Set one to 0 to hide it. -->
+<script>
+window.PACKAGE_PRICES = {
+  essential: 6999,
+  business: 10999,
+  growth: 17999,
+  businessWas: 12496,
+  growthWas: 22493
+};
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>One Person Company (OPC) Registration Online in India | Bizpole</title>
+<meta name="description" content="Register your One Person Company online with Bizpole. See packages, the process and documents, and get a dedicated expert from name check to incorporation, PAN and TAN.">
+<!-- Ad-only page: kept out of Google -->
+<meta name="robots" content="noindex, follow">
+<!-- Meta Pixel (retargeting + ad conversions): shared loader, ID from VITE_META_PIXEL_ID, live site only -->
+<script src="/lp/meta-pixel.js" defer></script>
+<script>(window.bpPixelQ = window.bpPixelQ || []).push(["ViewContent", {"content_name":"One Person Company Registration","content_category":"Company Registration"}]);</script>
+<meta name="theme-color" content="#ffffff">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:site_name" content="Bizpole">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="One Person Company Registration | Bizpole">
+<meta property="og:description" content="Own 100% of your company with limited liability. A dedicated expert guides you from name check to incorporation, PAN and TAN.">
+<meta property="og:url" content="https://www.bizpole.io/one-person-company-registration/meta">
+<meta property="og:image" content="https://www.bizpole.io/Images/bizpole-one-logo-dark.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="One Person Company Registration | Bizpole">
+<meta name="twitter:description" content="Own 100% of your company with limited liability. A dedicated expert guides you from name check to incorporation, PAN and TAN.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preload" href="/lp/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/lp/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="__VITE_API_BASE_URL__" crossorigin>
+
+
+<style>
+@font-face{font-family:"Poppins";font-style:normal;font-weight:400;font-display:swap;src:url(/lp/fonts/poppins-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Poppins";font-style:normal;font-weight:600;font-display:swap;src:url(/lp/fonts/poppins-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Poppins";font-style:normal;font-weight:700;font-display:swap;src:url(/lp/fonts/poppins-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* ₹ only (≈680 B each) so amounts render in Poppins without the large Devanagari subset */
+@font-face{font-family:"Poppins";font-style:normal;font-weight:400;font-display:swap;src:url(/lp/fonts/poppins-400-inr.woff2) format("woff2");unicode-range:U+20B9}
+@font-face{font-family:"Poppins";font-style:normal;font-weight:600;font-display:swap;src:url(/lp/fonts/poppins-600-inr.woff2) format("woff2");unicode-range:U+20B9}
+@font-face{font-family:"Poppins";font-style:normal;font-weight:700;font-display:swap;src:url(/lp/fonts/poppins-700-inr.woff2) format("woff2");unicode-range:U+20B9}
+/* Metric-matched fallback: text shown before Poppins arrives takes the same space (no layout jump) */
+@font-face{font-family:"Poppins Fallback";src:local("Arial"),local("Helvetica"),local("Roboto");size-adjust:112%;ascent-override:94%;descent-override:31%;line-gap-override:9%}
+:root{
+  --ink:#1a1a1a; --ink-2:#4a4d55; --muted:#62656e; --line:#ebe8e0; --line-2:#dedbd2;
+  --bg:#fff; --cream:#fffdf5; --cream-2:#fef8e3; --soft:#f3f3f3; --pill:#ffedc7;
+  --brand:#f5c518; --brand-h:#ffd23a; --mustard:#ebc24b; --coral:#e8604f; --coral-d:#b3261e;
+  --err:#b91c1c; --r:20px;
+  --font:"Poppins","Poppins Fallback",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:var(--font);font-size:15px;line-height:1.6;color:var(--ink-2);background:var(--bg);-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3{color:var(--ink);line-height:1.18;margin:0;font-weight:600;letter-spacing:-.025em}
+p{margin:0}
+ul,ol{list-style:none;margin:0;padding:0}
+[hidden]{display:none!important}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 18px}
+@media (min-width:640px){.wrap{padding:0 28px}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:8px;top:8px;transform:translateY(-200%);background:var(--ink);color:#fff;padding:8px 12px;border-radius:8px;z-index:100}
+.skip:focus{transform:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:6px}
+.c{color:var(--coral)}
+
+/* ===== Buttons, pills, section heads ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,transform .1s}
+.btn:active{transform:scale(.98)}
+.btn-y{background:var(--brand);color:var(--ink)}.btn-y:hover{background:var(--brand-h)}
+.btn-m{background:var(--mustard);color:var(--ink)}.btn-m:hover{background:#f3ce60}
+.btn-w{background:#fff;color:var(--ink);border-color:var(--line-2)}.btn-w:hover{border-color:var(--ink)}
+.btn-k{background:var(--ink);color:#fff}.btn-k:hover{background:#000}
+.arr{display:inline-block;transition:transform .15s}
+.btn:hover .arr{transform:translateX(3px)}
+.pill{display:inline-block;background:var(--pill);color:var(--ink);font-size:.76rem;font-weight:600;line-height:1.4;padding:4px 12px;border-radius:999px}
+.pill-r{background:#fde9e7;color:var(--coral-d)}
+.sec{padding:64px 0}
+@media (min-width:900px){.sec{padding:88px 0}}
+.head{text-align:center;max-width:820px;margin:0 auto 36px}
+.head h2,.finb h2{text-wrap:balance}
+.head h2{font-size:clamp(1.65rem,4.4vw,2.5rem);margin:12px 0 8px}
+.head .sub2{font-size:clamp(1.05rem,2.4vw,1.3rem);font-weight:600;color:var(--coral);line-height:1.35;margin-bottom:10px}
+.head p{font-size:.95rem;color:var(--muted)}
+.ctarow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 18px;margin-top:34px}
+.ctarow b{color:var(--ink);font-weight:600}
+.ctarow small{flex-basis:100%;text-align:center;color:var(--muted);font-size:.82rem}
+.wa{color:#1faa53}
+
+/* ===== Navbar: full at the top, a round menu button + CTA after scrolling (desktop) ===== */
+.site-header{position:sticky;top:0;z-index:50;background:#fff}
+.nav-bar{height:64px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav-logo{text-decoration:none;display:block;line-height:1}
+.nav-logo img{height:30px;width:auto}
+.tagline{display:block;font-size:.6rem;font-weight:600;text-align:center;margin-top:3px;color:var(--ink)}
+.tagline i{font-style:normal;color:var(--mustard)}.tagline i + i{color:var(--coral)}
+.nav-links{display:none;align-items:center;gap:clamp(20px,3vw,42px);font-size:1rem;color:var(--ink)}
+.nav-links a{text-decoration:none}
+.nav-links a:hover{color:#000;text-decoration:underline;text-underline-offset:6px}
+.nav-pill{position:relative;display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid #fbe08a;background:#fef1b8;text-decoration:none!important}
+.nav-new{position:absolute;top:-9px;right:10px;border-radius:999px;background:var(--brand);padding:1px 6px;font-size:.6rem;font-weight:600;line-height:1.4}
+.nav-end{display:flex;align-items:center;gap:10px}
+.nav-signin{display:none;text-decoration:none;font-size:.85rem;font-weight:600;color:var(--ink);padding:8px}
+.nav-cta{display:none;min-height:42px;padding:0 20px;font-size:.8rem;text-transform:uppercase}
+.nav-toggle{width:44px;height:44px;border-radius:50%;border:0;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;flex:none}
+.nav-menu{position:absolute;right:14px;left:14px;top:calc(100% + 4px);background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 40px -10px rgba(0,0,0,.2);padding:20px}
+.nav-menu ul{display:grid;gap:4px;margin-bottom:14px}
+.nav-menu ul a{display:block;padding:9px 8px;border-radius:10px;text-decoration:none;font-weight:600;color:var(--ink)}
+.nav-menu ul a:hover{background:var(--cream-2)}
+.nav-menu .btn{width:100%;margin-top:8px}
+@media (min-width:640px){.nav-cta{display:inline-flex}}
+@media (min-width:1024px){
+  .site-header{background:transparent;margin-bottom:-84px;pointer-events:none}
+  .site-header a,.site-header button,.nav-menu{pointer-events:auto}
+  .nav-bar{height:84px;padding:0 28px}.nav-logo img{height:36px}
+  .nav-links{display:flex}.nav-signin{display:inline-block}
+  .nav-cta{background:#fff;color:var(--ink);border-color:#fff}.nav-cta:hover{color:#fff}
+  .nav-logo,.nav-links,.nav-signin{transition:opacity .25s,transform .25s,visibility .25s}
+  .nav-toggle{background:var(--ink);color:#fff;opacity:0;visibility:hidden;transform:scale(.6);transition:opacity .25s,transform .25s,visibility .25s}
+  .site-header.mini .nav-logo,.site-header.mini .nav-links,.site-header.mini .nav-signin{opacity:0;visibility:hidden;transform:translateY(-14px)}
+  .site-header.mini .nav-toggle{opacity:1;visibility:visible;transform:none}
+  .site-header.mini .nav-cta{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .nav-menu{left:auto;right:28px;width:300px}
+}
+
+/* ===== Hero ===== */
+.hero{position:relative;padding:26px 0 44px;overflow:hidden}
+.hero-grid{position:relative;display:grid;gap:32px}
+.hero h1{font-size:clamp(2rem,8vw,3.1rem);line-height:1.12;margin:14px 0 16px}
+.hero h1 .c{white-space:nowrap}
+.hero .lead{font-size:1.15rem;font-weight:600;color:var(--ink);line-height:1.4;max-width:360px;margin-bottom:14px}
+.hero .txt{max-width:560px;color:var(--muted);margin-bottom:20px}
+.hero .fit{color:var(--ink);font-weight:600;font-size:.9rem;margin-bottom:12px}
+.fits{display:grid;gap:12px;margin-bottom:28px;color:var(--ink)}
+.fits li{display:flex;gap:12px;align-items:center}
+.ico{flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--pill);color:var(--ink);display:grid;place-items:center}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:519px){.hero-cta .btn{width:100%}}
+.trust{display:flex;flex-wrap:wrap;gap:6px 0;margin-top:28px;font-size:.85rem;color:var(--muted)}
+.trust li + li::before{content:"|";margin:0 14px;color:#bbb}
+@media (min-width:960px){
+  .hero{padding:124px 0 84px}
+  .hero::before{content:"";position:absolute;right:0;top:0;bottom:36px;width:27%;background:var(--mustard);border-bottom-left-radius:90px}
+  .hero-grid{grid-template-columns:minmax(0,1fr) 380px;gap:56px;align-items:start}
+}
+@media (min-width:1440px){.hero::before{width:32%}}
+@media (min-width:960px) and (max-width:1023px){.hero{padding-top:44px}}
+
+/* ===== Lead form card ===== */
+.formcard{background:#f8f7f3;border:1px solid var(--mustard);border-radius:26px;padding:24px 20px;scroll-margin-top:96px}
+@media (min-width:480px){.formcard{padding:26px 28px}}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-size:.78rem;color:var(--muted)}
+[data-price]:empty::before{content:"\200b"} /* keeps the line height until the price is filled */
+.price b{font-size:2rem;font-weight:700;color:var(--ink);letter-spacing:-.02em;line-height:1.2}
+.formcard .from{font-size:.74rem;font-weight:600;text-transform:uppercase;color:var(--ink)}
+.formcard .gov{font-size:.82rem;color:var(--muted);margin-bottom:14px}
+.formcard .btn{width:100%}
+.or{display:flex;align-items:center;gap:12px;margin:16px 0 12px;font-size:.8rem;font-weight:600;color:var(--muted)}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line-2)}
+.fld{margin-bottom:12px}
+.fld label{display:block;font-size:.82rem;font-weight:600;color:var(--ink);margin-bottom:5px}
+.fld input,.fld select{width:100%;height:46px;padding:0 14px;font:400 16px var(--font);color:var(--ink);background:#fff;border:1px solid var(--line-2);border-radius:6px;appearance:none;-webkit-appearance:none}
+.fld select{padding-right:36px;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231a1a1a' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center}
+.fld input::placeholder{color:#767a84}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(245,197,24,.45)}
+.fld [aria-invalid="true"]{border-color:var(--err)}
+.two{display:grid;gap:0 12px}
+@media (min-width:400px){.two{grid-template-columns:1fr 1fr}}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.picked{display:flex;gap:8px;align-items:center;background:var(--cream-2);border:1px solid #f1dc98;border-radius:8px;padding:8px 12px;font-size:.84rem;color:var(--ink);margin-bottom:12px}
+.ferr{display:none;margin-bottom:12px;padding:10px 14px;border-radius:8px;background:#fef2f2;color:#991b1b;font-size:.86rem}
+.ferr.show{display:block}
+.btn[disabled]{opacity:.7;cursor:progress}
+.fnote{margin-top:12px;font-size:.76rem;color:var(--muted);line-height:1.5}
+.fnote a{color:var(--ink);font-weight:600}
+.done-v{display:none;text-align:center;padding:26px 0}
+.formcard[data-step="done"] .form-v{display:none}
+.formcard[data-step="done"] .done-v{display:block}
+.done-v:focus{outline:none}
+.tick{width:68px;height:68px;margin:0 auto 14px;border-radius:50%;background:#e7f8ed;display:grid;place-items:center}
+.done-v h3{font-size:1.4rem;margin-bottom:6px}
+.done-v ol{text-align:left;margin:18px 0 0;padding-left:20px;display:grid;gap:8px;list-style:decimal}
+
+/* ===== Packages ===== */
+.pk{display:grid;gap:18px;max-width:1000px;margin:0 auto}
+@media (min-width:880px){.pk{grid-template-columns:repeat(3,1fr);gap:20px}}
+.pkc{position:relative;display:flex;flex-direction:column;border:1px solid var(--line-2);border-radius:18px;padding:26px 22px 22px;background:#fff}
+.pkc.best{background:var(--cream-2);border-color:var(--mustard);box-shadow:0 10px 26px rgba(120,90,0,.10)}
+.pkc .tag{position:absolute;top:-13px;left:22px;background:var(--ink);color:#fff}
+.pkc h3{font-size:1.3rem}
+.pkc .for{color:var(--coral-d);font-weight:600;font-size:.88rem;margin-top:4px}
+.pkc .d{font-size:.86rem;color:var(--muted)}
+.pkc .amt{font-size:2rem;font-weight:700;color:var(--ink);letter-spacing:-.02em;margin-top:12px;line-height:1.3}
+.pkc .n{font-size:.8rem;color:var(--muted);padding-bottom:16px;border-bottom:1px solid var(--line-2);margin-bottom:16px}
+.pkc h4{margin:0 0 12px;font-size:.9rem;font-weight:600;color:var(--ink)}
+.ck{display:grid;gap:10px;font-size:.88rem;color:var(--ink);margin-bottom:24px}
+.ck li{display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+.ck li::before{content:"";flex:0 0 20px;height:20px;border-radius:50%;background:#fdf3d0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='8'%3E%3Cpath d='M1.2 4.2l2.4 2.4 5-5.4' fill='none' stroke='%231a1a1a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center}
+.pkc .btn{margin-top:auto}
+.hero-grid > *,.why > *,.whyr > *,.fcols > *,.qa > *{min-width:0}
+
+/* ===== Client reviews + compliance ===== */
+.why{display:grid;gap:18px}
+@media (min-width:900px){.why{grid-template-columns:1fr 1fr}}
+.six{border:1px solid var(--line-2);border-radius:20px;padding:24px 22px}
+.six h3{font-size:1.1rem;margin-bottom:10px}
+.six li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.six li:last-child{border:0}
+.six li::before{content:"";flex:0 0 22px;height:22px;border-radius:50%;background:var(--brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='8'%3E%3Cpath d='M1.2 4.2l2.4 2.4 5-5.4' fill='none' stroke='%231a1a1a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center}
+.six b{color:var(--ink);font-weight:600}
+.whyr{display:grid;gap:18px;grid-template-rows:1fr auto}
+.say{background:var(--mustard);border-radius:20px;padding:28px 22px;text-align:center;color:var(--ink);display:flex;flex-direction:column}
+.say h3{font-size:1.4rem;margin-bottom:14px}
+.say figure{margin:auto}
+.say blockquote{margin:0 auto 16px;max-width:460px;font-size:.92rem;line-height:1.65}
+.say cite{font-style:normal;font-weight:600;display:block}
+.say small{font-size:.78rem}
+.avs{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:18px}
+.avs button{width:44px;height:44px;padding:0;border:0;border-radius:50%;overflow:hidden;cursor:pointer;opacity:.6;transition:opacity .2s,transform .2s}
+.avs button img{width:100%;height:100%;object-fit:cover}
+.avs button[aria-pressed="true"]{opacity:1;transform:scale(1.25);box-shadow:0 0 0 2px var(--ink)}
+.ai{background:#0a0a0a;color:#cfcfd4;border-radius:20px;padding:24px 22px;font-size:.9rem}
+.ai h3{color:#fff;font-size:1.1rem;margin-bottom:8px}
+.ai h3 span{color:var(--brand)}
+
+/* ===== FAQ, CTA, footer ===== */
+.qa{display:grid;gap:0 32px;align-items:start}
+@media (min-width:860px){.qa{grid-template-columns:1fr 1fr}}
+.qa details{border-top:1px solid var(--line-2)}
+.qa summary{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 0;cursor:pointer;color:var(--ink);font-weight:600;list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";flex:0 0 28px;height:28px;border-radius:50%;background:var(--mustard);display:grid;place-items:center;font-size:1.1rem;line-height:1}
+.qa details[open] summary::after{content:"–"}
+.qa p{padding:0 42px 18px 0;font-size:.92rem}
+.finb{position:relative;overflow:hidden;background:var(--mustard);border-radius:20px;text-align:center;color:var(--ink);padding:48px 20px}
+.finb::before,.finb::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;border:1px solid rgba(150,110,0,.25);outline:1px solid rgba(150,110,0,.2);outline-offset:60px;top:20%;left:-240px;pointer-events:none}
+.finb::after{left:auto;right:-240px;top:-40%}
+.finb > *{position:relative;z-index:1}
+.finb h2{font-size:clamp(1.8rem,5vw,2.8rem);max-width:11em;margin:0 auto 10px}
+.finb .ctarow{margin-top:20px;gap:10px}
+.finb .btn{border-radius:10px}
+.finb .btn-w{background:transparent;border-color:var(--ink)}
+.ftr{padding:56px 0 28px;font-size:.86rem}
+.fcols{display:grid;gap:30px 24px;grid-template-columns:repeat(2,1fr)}
+@media (min-width:900px){.fcols{grid-template-columns:1.5fr 1fr 1fr 1fr .8fr}}
+.fbrand{grid-column:1/-1}
+@media (min-width:900px){.fbrand{grid-column:auto}}
+.fbrand img{height:36px;width:auto}
+.fbrand p{margin:14px 0;max-width:260px}
+.fbrand a{text-decoration:none}
+.soc{display:flex;gap:6px;margin:12px 0 0 -10px}
+.soc a{width:40px;height:40px;display:grid;place-items:center;color:var(--ink)}
+.ftr h2{font-size:.95rem;letter-spacing:0;margin-bottom:14px}
+.ftr nav ul{display:grid;gap:9px}
+.ftr nav a,.legal a{text-decoration:none}.ftr nav a:hover,.legal a:hover{color:#000;text-decoration:underline}
+.offs{border-top:1px solid var(--line);margin-top:34px;padding-top:22px}
+.offs ul{display:flex;flex-wrap:wrap;gap:8px 32px}
+.offs li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;border:2px solid var(--coral);margin-right:8px}
+.disc{margin:24px 0;background:#f7f7f7;border:1px solid var(--line);border-radius:6px;padding:16px 18px;font-size:.8rem}
+.disc a{color:var(--coral-d)}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;border-top:1px solid var(--line);padding-top:18px;font-size:.8rem}
+.legal ul{display:flex;flex-wrap:wrap;gap:6px 18px}
+
+/* ===== OPC: hero ===== */
+.nav-links a,.nav-signin{white-space:nowrap}
+@media (min-width:1024px) and (max-width:1239px){.nav-links{font-size:.9rem;gap:18px}}
+.crumb{display:flex;flex-wrap:wrap;gap:4px 6px;font-size:.78rem;color:var(--muted);margin-bottom:14px}
+.crumb a{text-decoration:none}.crumb a:hover{text-decoration:underline}
+.crumb li + li::before{content:"/";margin-inline-end:6px}
+.crumb [aria-current]{color:var(--ink)}
+.hero h1 .c{display:block}
+.hero .lead{max-width:none}
+.hero .fit{margin-bottom:8px}
+.fits{grid-template-columns:repeat(3,1fr);gap:10px;max-width:600px;margin-bottom:26px}
+.fits li{display:block;min-width:0;background:#fff5e4;border-radius:10px;padding:12px 14px;font-size:.8rem;line-height:1.45}
+.fits svg{color:var(--coral-d);margin-bottom:6px}
+@media (max-width:519px){
+  .fits{grid-template-columns:1fr;gap:8px}
+  .fits li{display:flex;align-items:center;gap:12px;font-size:.86rem}
+  .fits svg{flex:none;margin:0}
+  .trust{gap:2px 18px}.trust li + li::before{content:none}
+}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--mustard);box-shadow:0 0 0 2px #fff,0 0 0 3px var(--mustard)}
+.head p + p{margin-top:8px}
+
+/* ===== How an OPC works: dashed connector drawn in the gap between the cards ===== */
+.how{background:var(--cream-2);border:1px solid #f3dfa0;border-radius:22px;padding:36px 16px 20px}
+.how .pill{background:#fff;border:1px solid #f3dfa0}
+.how .head{margin-bottom:26px}
+.trio{display:grid;gap:26px}
+.trio li{position:relative;min-width:0;background:#fff;border:1px solid #f3dfa0;border-radius:18px;padding:22px 22px 24px;font-size:.88rem;line-height:1.55}
+.trio li:not(:last-child)::after{content:"";position:absolute;top:100%;inset-inline-start:50%;height:26px;border-inline-start:2px dashed var(--ink)}
+.trio .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;font-size:.74rem;font-weight:600;text-transform:uppercase;color:var(--coral-d)}
+.chip{flex:0 0 38px;width:38px;height:38px;border-radius:11px;background:var(--pill);color:var(--ink);display:grid;place-items:center}
+.trio h3{font-size:1.08rem;margin-bottom:6px}
+@media (min-width:860px){
+  .how{padding:52px 40px 52px}
+  .trio{grid-template-columns:repeat(3,1fr)}
+  .trio li:not(:last-child)::after{top:50%;inset-inline-start:100%;width:26px;height:0;border:0;border-top:2px dashed var(--ink)}
+}
+
+/* ===== Packages ===== */
+.pkc{min-width:0}
+.pkc .btn{white-space:normal;text-align:center;line-height:1.35;padding:9px 16px}
+.pkc .tag{position:static;align-self:flex-start;margin-bottom:10px;text-transform:uppercase;font-size:.68rem}
+.pkc .for{color:var(--ink);font-size:.95rem}
+.pkc .d{padding-bottom:12px;border-bottom:1px solid var(--line-2)}
+.pkc.best .d,.pkc.best .n{border-color:#f0dc9c}
+.pkc .amt{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px}
+.pkc .amt s{font-size:.88rem;font-weight:400;color:var(--muted);letter-spacing:0}
+.pkc .off{align-self:flex-start;margin:4px 0;font-size:.68rem;text-transform:uppercase}
+.pkc.best .off{background:var(--mustard)}
+.pkc h4{margin-bottom:10px}
+.ck li::before{flex-basis:14px;height:12px;margin-top:4px;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='12'%3E%3Cpath d='M2 6.500l3 3 6.500-7' fill='none' stroke='%23b3261e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat}
+.incl{display:grid;gap:12px;max-width:1000px;margin:18px auto 0}
+@media (min-width:768px){.incl{grid-template-columns:1fr 1fr}}
+.incl > div{min-width:0;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-size:.86rem}
+.incl h3{font-size:.76rem;font-weight:700;letter-spacing:0;text-transform:uppercase;margin-bottom:5px}
+.pnote{text-align:center;font-size:.82rem;color:var(--muted);margin-top:20px}
+
+/* ===== Benefits and limits ===== */
+.gold{background:var(--mustard)}
+.gold .pill{background:#fff}
+.gold .head p{color:#2f2c24;max-width:600px;margin:0 auto}
+.bl{display:grid;gap:18px;max-width:1000px;margin:0 auto}
+@media (min-width:768px){.bl{grid-template-columns:1fr 1fr}}
+.bl > div{min-width:0;background:var(--cream-2);border-radius:20px;padding:24px 22px}
+.bl > .lim{background:#ffece9}
+.bl h3{display:flex;align-items:center;gap:12px;font-size:1.2rem;margin-bottom:18px}
+.bl .chip{background:var(--mustard)}
+.bl .lim .chip{background:var(--coral)}
+.bl ul{display:grid;gap:14px;font-size:.9rem}
+.bl li{display:flex;gap:12px}
+.bl li::before{content:"";flex:0 0 18px;height:18px;margin-top:3px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%231a1a1a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='9' r='7.500'/%3E%3Cpath d='M5.800 9.200l2.300 2.300 4.200-4.700'/%3E%3C/svg%3E") no-repeat}
+.bl .lim li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23b3261e' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='9' cy='9' r='7.500'/%3E%3Cpath d='M9 6v6M6 9h6'/%3E%3C/svg%3E")}
+.bl b{display:block;color:var(--ink);font-weight:600;font-size:1rem}
+
+/* ===== Process: connector drawn in the gap between cards ===== */
+.steps{display:grid;gap:18px;--g:18px}
+.steps li{position:relative;min-width:0;border:1px solid var(--line-2);border-radius:16px;background:#fff;padding:18px 18px 22px;font-size:.86rem;line-height:1.5}
+.steps li:not(:last-child)::after{content:"";position:absolute;background:var(--mustard);top:100%;inset-inline-start:33px;width:2px;height:calc(var(--g) + 1px);transform-origin:0 0}
+.steps .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:var(--ink)}
+.steps .no{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--mustard);font-weight:700;font-size:.82rem}
+.steps .who{display:block;font-size:.72rem;font-weight:600;text-transform:uppercase;color:var(--muted);line-height:1.5}
+.steps .pay{color:var(--coral-d)}
+.steps h3{font-size:1.05rem;margin:4px 0 6px}
+@media (min-width:640px) and (max-width:1023px){.steps{grid-template-columns:repeat(3,1fr)}.steps li:nth-child(3)::after{display:none}}
+@media (min-width:1024px){.steps{grid-template-columns:repeat(5,1fr);gap:14px;--g:14px}}
+@media (min-width:640px){.steps li:not(:last-child)::after{top:33px;inset-inline-start:100%;width:calc(var(--g) + 1px);height:2px}}
+/* Reveal one after another (class added by JS, motion allowed only) */
+.steps.anim li{opacity:0;transform:translateY(22px);transition:opacity .45s ease-out,transform .45s ease-out;transition-delay:calc(var(--i) * .14s)}
+.steps.anim li::after{transform:scale(0);transition:transform .3s ease-out;transition-delay:calc(var(--i) * .14s + .35s)}
+.steps.anim.in li,.steps.anim.in li::after{opacity:1;transform:none}
+
+/* ===== Required documents ===== */
+.dtitle{font-size:clamp(1.4rem,3vw,1.8rem);margin:52px 0 20px}
+.docs{display:grid;gap:18px}
+@media (min-width:860px){.docs{grid-template-columns:repeat(3,1fr)}}
+.docs > div,.ready{min-width:0;border:1px solid var(--line-2);border-radius:20px;padding:24px 22px}
+.docs h3{display:flex;align-items:center;gap:10px;font-size:1.05rem;margin-bottom:16px}
+.docs .chip{background:var(--soft)}
+.docs .ck{margin:0}
+.docs .ck li::before{flex-basis:16px;height:16px;margin-top:2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23b3261e' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='8' r='6.500'/%3E%3Cpath d='M5.200 8.200l2 2 3.600-4.100'/%3E%3C/svg%3E") no-repeat}
+.ready{margin-top:18px}
+.ready.ctarow b{font-size:1.1rem}
+
+/* ===== After registration ===== */
+.six h2{font-size:clamp(1.35rem,3vw,1.7rem);margin:12px 0 6px}
+.six li{align-items:center;padding:14px 0}
+.six li b{display:block;font-size:1.1rem}
+.six li .w{color:var(--ink);font-weight:600}
+.six li .pill{margin-top:5px;font-size:.72rem}
+.six .cal{background:#f0efec}
+.fl{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;margin-top:14px;font-size:.88rem}
+.fl a{text-decoration:none;padding:6px 0}.fl a:hover{text-decoration:underline}
+.fst{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 22px;margin-top:6px;font-size:.82rem}
+
+/* ===== FAQ as cards ===== */
+.qa{gap:0 14px}
+.qa details{border:1px solid var(--line-2);border-radius:10px;padding:0 16px;margin-bottom:10px;background:#fff}
+.qa summary{padding:13px 0;font-size:.95rem}
+.qa summary::after{flex-basis:26px;height:26px;font-size:1rem}
+.qa p{padding:0 34px 16px 0}
+
+/* ===== Sticky phone bar ===== */
+.sbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);transition:transform .25s ease,visibility .25s}
+.sbar .btn{flex:1}
+.sbar .call-ic{display:grid;place-items:center;flex:0 0 48px;height:48px;border-radius:50%;border:1px solid var(--line-2);color:var(--ink)}
+.sbar.off{transform:translateY(110%);visibility:hidden}
+@media (min-width:640px){.sbar{display:none}}
+@media (max-width:639px){body{padding-bottom:70px}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== Translated page (?lang=…): Indic scripts break with letter-spacing, need taller lines
+   and often longer words ===== */
+html.i18n *{letter-spacing:normal!important}
+html.i18n body{line-height:1.7;overflow-wrap:anywhere}
+html.i18n .nav-links{overflow-wrap:normal}
+html.i18n .pkc,html.i18n .six,html.i18n .say,html.i18n .steps li,html.i18n .fits li{min-width:0}
+html.i18n h1,html.i18n h2,html.i18n h3{line-height:1.35;overflow-wrap:break-word}
+html.i18n .hero h1{font-size:clamp(1.7rem,6.4vw,2.5rem)}
+html.i18n .hero h1 .c{white-space:normal}
+html.i18n .hero .lead{max-width:460px}
+html.i18n .btn{white-space:normal;text-align:center;line-height:1.35;padding-top:9px;padding-bottom:9px}
+html.i18n .nav-links{font-size:.9rem;gap:clamp(14px,2vw,30px)}
+html.i18n .nav-cta{white-space:nowrap}
+html.i18n .nav-links a{white-space:nowrap}
+/* Long labels on small laptops: Sign In stays in the round menu */
+@media (min-width:1024px) and (max-width:1239px){html.i18n .nav-signin{display:none}html.i18n .nav-links{font-size:.82rem;gap:16px}}
+html.i18n .steps h3{font-size:.92rem}
+@media (max-width:519px){
+  html.i18n .steps h3{font-size:1.05rem}
+}
+/* Urdu (right to left) */
+html[dir="rtl"] .hero::before{right:auto;left:0;border-bottom-left-radius:0;border-bottom-right-radius:90px}
+html[dir="rtl"] .arr{transform:scaleX(-1)}
+html[dir="rtl"] .btn:hover .arr{transform:scaleX(-1) translateX(3px)}
+html[dir="rtl"] .fld select{padding-right:14px;padding-left:36px;background-position:left 14px center}
+html[dir="rtl"] .fld input[type="tel"]{direction:ltr;text-align:right}
+html[dir="rtl"] .done-v ol{text-align:right;padding-left:0;padding-right:20px}
+html[dir="rtl"] .qa p{padding:0 0 16px 34px}
+@media (min-width:1024px){html[dir="rtl"] .nav-menu{right:auto;left:28px}}
+</style>
+
+<!-- ============ LANGUAGE ============
+  Same system as /gst-registration/meta (?lang=hi|ta|…, kept for the tab in sessionStorage lp_lang),
+  but no language is switched on yet: the page shows in English for every ?lang.
+  To add one: create ./i18n/<lang>.js, check it with
+  `node scripts/translate-tm-meta.mjs --page opc-meta --check` (this also bumps I18N_V), then add its
+  code to READY below. -->
+<script>
+(function () {
+  var I18N_V = "0";
+  var READY = []; // e.g. ["hi", "ml"]
+  var FONTS = { hi: "Noto+Sans+Devanagari", mr: "Noto+Sans+Devanagari", bn: "Noto+Sans+Bengali", as: "Noto+Sans+Bengali",
+    te: "Noto+Sans+Telugu", ta: "Noto+Sans+Tamil", gu: "Noto+Sans+Gujarati", kn: "Noto+Sans+Kannada",
+    ml: "Noto+Sans+Malayalam", or: "Noto+Sans+Oriya", pa: "Noto+Sans+Gurmukhi", ur: "Noto+Naskh+Arabic" };
+  var l = "";
+  try {
+    var p = (new URLSearchParams(location.search).get("lang") || "").toLowerCase().slice(0, 2);
+    if (p === "en") sessionStorage.removeItem("lp_lang");
+    else if (FONTS[p]) sessionStorage.setItem("lp_lang", p);
+    l = p === "en" ? "" : FONTS[p] ? p : sessionStorage.getItem("lp_lang") || "";
+  } catch (e) {}
+  if (!FONTS[l] || READY.indexOf(l) < 0) return;
+  var h = document.documentElement;
+  h.lang = l + "-IN"; h.classList.add("i18n"); if (l === "ur") h.dir = "rtl";
+  h.style.setProperty("--font", '"Poppins","' + FONTS[l].replace(/\+/g, " ") + '","Poppins Fallback",system-ui,sans-serif');
+  document.write(
+    '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=' + FONTS[l] + ':wght@400;600;700&display=swap">' +
+    '<script src="/lp/i18n.js?v=' + I18N_V + '"><\/script>' +
+    '<script src="/one-person-company-registration/meta/i18n/' + l + '.js?v=' + I18N_V + '"><\/script>');
+})();
+</script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header" id="hdr">
+  <nav class="nav-bar" aria-label="Main">
+    <a class="nav-logo" href="/" aria-label="Bizpole home">
+      <img src="/trademark-search/img/bizpole-dark.webp" alt="Bizpole" width="305" height="84">
+      <span class="tagline" data-noi18n><i>Start.</i> <i>Run.</i> Grow.</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/services">Services</a></li>
+      <li><a href="/products">Products</a></li>
+      <li><a class="nav-pill" href="/bizpoleone"><span data-noi18n>Bizpole One</span><span class="nav-new">New</span></a></li>
+      <li><a href="/partners">Partners</a></li>
+      <li><a href="/trademark-search">Trademark search</a></li>
+    </ul>
+    <div class="nav-end">
+      <a class="nav-signin" data-auth="out" href="/?signin=1">Sign in</a>
+      <a class="nav-signin" data-auth="in" href="/dashboard/bizpoleone" hidden>Dashboard</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path id="navToggleIcon" d="M4 8h16M4 16h16"/></svg>
+      </button>
+      <a class="btn btn-k nav-cta" href="#contact" data-go="" data-cta="nav">Talk to an expert</a>
+    </div>
+  </nav>
+  <div class="nav-menu" id="navMenu" hidden>
+    <ul>
+      <li><a href="/services">Services</a></li>
+      <li><a href="/products">Products</a></li>
+      <li><a href="/bizpoleone" data-noi18n>Bizpole One</a></li>
+      <li><a href="/partners">Partners</a></li>
+      <li><a href="/trademark-search">Trademark search</a></li>
+    </ul>
+    <a class="btn btn-w" data-auth="out" href="/?signin=1">Sign in</a>
+    <a class="btn btn-w" data-auth="in" href="/dashboard/bizpoleone" hidden>Dashboard</a>
+    <a class="btn btn-y" href="#contact" data-go="" data-cta="menu">Talk to an expert</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 1. HERO + LEAD FORM ================= -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div>
+      <ol class="crumb" aria-label="Breadcrumb">
+        <li><a href="/">Home</a></li><li><a href="/services">Services</a></li><li>Start</li><li aria-current="page">One Person Company Registration</li>
+      </ol>
+      <span class="pill pill-r">Start</span> <span class="pill">Most popular</span>
+      <h1 id="hero-title">One Person Company <span class="c">Registration</span></h1>
+      <p class="lead">Own 100% of your company, with limited liability.</p>
+      <p class="txt">Register your One Person Company online with Bizpole. A dedicated expert checks your name, prepares your documents and nominee consent, files with the MCA and guides you through to incorporation, PAN and TAN.</p>
+      <p class="fit">An OPC is right for you if:</p>
+      <ul class="fits">
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0z"/></svg><p>You're starting on your own, without partners</p></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM8.500 12l2.500 2.500 4.500-5"/></svg><p>You want your personal assets protected</p></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><p>You want a company that can grow into a Pvt Ltd later</p></li>
+      </ul>
+      <div class="hero-cta" id="hero-cta">
+        <a class="btn btn-y" href="#contact" data-go="" data-cta="hero-start">Start your One Person Company <span class="arr" aria-hidden="true" data-noi18n>→</span></a>
+        <a class="btn btn-w" href="#packages"><span class="dot" aria-hidden="true" data-noi18n></span>See packages</a>
+      </div>
+      <!-- Google rating from the design goes first in this list once the real rating and review count are given. -->
+      <ul class="trust">
+        <li>25,000+ businesses since 2019</li><li>20+ CAs and CSs</li><li>12+ offices</li>
+      </ul>
+    </div>
+
+    <div class="formcard" id="contact" data-step="form">
+      <form class="form-v" id="lead-form" novalidate aria-label="Request a call-back">
+        <p class="from">Starting from</p>
+        <p class="price"><b data-noi18n data-price="essential"></b> <span>Essential package · taxes included</span></p>
+        <p class="gov">Government fees and stamp duty charged separately, at actuals</p>
+        <a class="btn btn-m" href="/startbusiness">Sign up and start online <span class="arr" aria-hidden="true" data-noi18n>→</span></a>
+        <p class="or">or get a call-back</p>
+        <!-- Set by the package buttons (data-go); sent as "Requirement: …" on the lead -->
+        <input type="hidden" id="f-req" name="requirement" value="">
+        <p class="picked" id="picked" hidden></p>
+        <div class="fld"><label for="f-name">Your name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" maxlength="150" required placeholder="e.g. Asha R"></div>
+        <div class="fld"><label for="f-mobile">Mobile number</label>
+          <input id="f-mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" required placeholder="10-digit mobile"></div>
+        <div class="two">
+          <!-- State is needed for lead routing: it also gives the language when none is chosen -->
+          <div class="fld"><label for="f-state">State</label>
+            <select id="f-state" name="state" required autocomplete="address-level1">
+              <option value="" disabled selected>Select state</option>
+              <option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option>
+                <option>Chhattisgarh</option><option>Goa</option><option>Gujarat</option><option>Haryana</option>
+                <option>Himachal Pradesh</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option>
+                <option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option>
+                <option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Punjab</option>
+                <option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option>
+                <option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option>
+                <option>Andaman and Nicobar Islands</option><option>Chandigarh</option>
+                <option>Dadra and Nagar Haveli and Daman and Diu</option><option>Delhi</option>
+                <option>Jammu and Kashmir</option><option>Ladakh</option><option>Lakshadweep</option><option>Puducherry</option>
+            </select></div>
+          <div class="fld"><label for="f-lang">Preferred language</label>
+            <select id="f-lang" name="language">
+              <option value="">Select</option>
+              <option value="English" data-noi18n>English</option><option value="Hindi" data-noi18n>हिन्दी</option><option value="Malayalam" data-noi18n>മലയാളം</option>
+              <option value="Tamil" data-noi18n>தமிழ்</option><option value="Telugu" data-noi18n>తెలుగు</option><option value="Kannada" data-noi18n>ಕನ್ನಡ</option>
+              <option value="Marathi" data-noi18n>मराठी</option><option value="Gujarati" data-noi18n>ગુજરાતી</option><option value="Bengali" data-noi18n>বাংলা</option>
+              <option value="Punjabi" data-noi18n>ਪੰਜਾਬੀ</option><option value="Odia" data-noi18n>ଓଡ଼ିଆ</option><option value="Assamese" data-noi18n>অসমীয়া</option>
+            </select></div>
+        </div>
+        <!-- Honeypot: real visitors never see or fill this -->
+        <div class="hp" aria-hidden="true" data-noi18n><label for="f-hp">Company website</label><input id="f-hp" name="company_website" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="ferr" id="f-err" role="alert"></div>
+        <button class="btn btn-k" type="submit" id="f-send"><span class="lbl">Request a call-back</span> <span class="arr" aria-hidden="true" data-noi18n>→</span></button>
+        <p class="fnote">We reply within 2 working hours. No obligation. By continuing you agree to our <a href="/privacy-policy">Privacy Policy</a>.</p>
+        <p class="fnote">Bizpole is a private company, not a government website. You can also apply directly at <a href="https://www.mca.gov.in" target="_blank" rel="noopener">mca.gov.in</a> by paying only the government fee.</p>
+      </form>
+      <div class="done-v" id="done-v" tabindex="-1" aria-live="polite">
+        <div class="tick" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Thank you<span id="done-name"></span>!</h3>
+        <p>Your enquiry is in. Here's what happens next:</p>
+        <ol>
+          <li>Our expert calls you shortly to understand your business.</li>
+          <li>We help you choose the right package and share your document checklist.</li>
+          <li>We guide you through the name check, filing and incorporation.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2. HOW AN OPC WORKS ================= -->
+<section id="how" aria-labelledby="hw-title">
+  <div class="wrap">
+    <div class="how">
+      <div class="head">
+        <span class="pill">How an OPC works</span>
+        <h2 id="hw-title">One person. One nominee. <br>One company that's fully yours.</h2>
+      </div>
+      <ul class="trio">
+        <li><div class="top"><span>You</span><span class="chip" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0z"/></svg></span></div><h3>Member and director</h3><p>You own 100% of the shares and run the company.</p></li>
+        <li><div class="top"><span>Your nominee</span><span class="chip" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="10" r="2.500"/><path d="M8 16a4.500 4.500 0 0 1 8 0"/></svg></span></div><h3>A safety net</h3><p>The nominee may become the member if you die or become unable to continue, subject to the applicable legal process. Their consent is recorded in Form INC-3.</p></li>
+        <li><div class="top"><span>Your OPC</span><span class="chip" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4h9v17M13 9h7v12M2 21h20M7.500 8h2M7.500 12h2M7.500 16h2M16 13h1M16 17h1"/></svg></span></div><h3>A separate legal entity</h3><p>Owns assets, signs contracts and borrows in its own name. Your liability is limited.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. PACKAGES ================= -->
+<section class="sec" id="packages" aria-labelledby="pk-title">
+  <div class="wrap">
+    <div class="head">
+      <span class="pill" style="background:var(--soft)">Pricing and packages</span>
+      <h2 id="pk-title">One Person Company registration packages</h2>
+      <p class="sub2" id="upto" hidden></p>
+      <p>Choose from three packages, based on how much support you need.</p>
+    </div>
+    <div class="pk">
+      <article class="pkc">
+        <h3>Essential</h3>
+        <p class="for">Get your OPC registered</p><p class="d">For solo founders who only need the company set up</p>
+        <p class="amt" data-noi18n><span data-price="essential"></span></p><p class="n">The complete core service</p>
+        <h4>What you get:</h4>
+        <ul class="ck"><li><p>Name check and reservation</p></li><li><p>Digital signature and DIN for you</p></li><li><p>MoA and AoA drafted</p></li><li><p>Nominee consent (INC-3)</p></li><li><p>SPICe+ incorporation filing</p></li><li><p>Certificate of Incorporation, PAN and TAN</p></li><li><p>EPFO and ESIC registration</p></li><li><p>Current account support</p></li></ul>
+        <a class="btn btn-k" href="#contact" data-go="Essential package" data-plan="essential" data-pk="Essential" data-cta="pk-essential">Choose Essential</a>
+      </article>
+      <article class="pkc best">
+        <span class="pill tag">Most popular</span>
+        <h3>Business Ready</h3>
+        <p class="for">Registered and ready to trade</p><p class="d">For founders who start operations right away</p>
+        <p class="amt" data-noi18n><span data-price="business"></span> <s data-was="business" hidden></s></p><span class="pill off" data-noi18n data-off="business" hidden></span><p class="n" data-noi18n data-save="business"></p>
+        <h4>Everything in Essential, plus:</h4>
+        <ul class="ck"><li><p>Commencement of business (INC-20A)</p></li><li><p>First auditor appointment</p></li><li><p>GST registration</p></li></ul>
+        <a class="btn btn-m" href="#contact" data-go="Business Ready package" data-plan="business" data-pk="Business Ready" data-cta="pk-business">Choose Business Ready</a>
+      </article>
+      <article class="pkc">
+        <h3>Growth Ready</h3>
+        <p class="for">Registration plus selected first-year services</p><p class="d">For founders building a brand</p>
+        <p class="amt" data-noi18n><span data-price="growth"></span> <s data-was="growth" hidden></s></p><span class="pill off" data-noi18n data-off="growth" hidden></span><p class="n" data-noi18n data-save="growth"></p>
+        <h4>Everything in Business Ready, plus:</h4>
+        <ul class="ck"><li><p>Trademark application in 1 class</p></li><li><p>MSME / Udyam registration</p></li><li><p>First-year annual filing (AOC-4, MGT-7A)</p></li></ul>
+        <a class="btn btn-k" href="#contact" data-go="Growth Ready package" data-plan="growth" data-pk="Growth Ready" data-cta="pk-growth">Choose Growth Ready</a>
+      </article>
+    </div>
+    <div class="incl">
+      <div><h3>Every package also includes</h3><p>A dedicated expert · reply within 2 working hours · live tracking in the app · document vault · expert review of every filing · after-service support</p></div>
+      <div><h3>Not included</h3><p>Government fees and stamp duty are charged at actuals. They may vary based on your state and authorised capital; your expert will confirm the applicable amount before filing.</p></div>
+    </div>
+    <p class="pnote">All prices include taxes. Start with an advance; pay the balance in milestones.</p>
+  </div>
+</section>
+
+<!-- ================= 4. BENEFITS AND LIMITS ================= -->
+<section class="sec gold" id="benefits" aria-labelledby="bn-title">
+  <div class="wrap">
+    <div class="head">
+      <span class="pill">Good to know</span>
+      <h2 id="bn-title">Benefits and limits of a One Person Company.</h2>
+      <p>A One Person Company is registered under the Companies Act, 2013 with a single member. It is a separate legal entity, so you can own assets and sign contracts in the company's name while your personal liability stays limited.</p>
+    </div>
+    <div class="bl">
+      <div>
+        <h3><span class="chip" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v9H3v-9zM7 11l4-8a3 3 0 0 1 3 3v3h5a2 2 0 0 1 2 2.300l-1.300 7a2 2 0 0 1-2 1.700H7"/></svg></span><span>Why founders choose an OPC</span></h3>
+        <ul>
+          <li><div><b>Limited liability.</b><p>Your personal assets are protected</p></div></li>
+          <li><div><b>Full control.</b><p>No partner or board to convince</p></div></li>
+          <li><div><b>Credibility.</b><p>A company name banks and clients trust</p></div></li>
+          <li><div><b>Room to grow.</b><p>Convert to a Pvt Ltd whenever you're ready</p></div></li>
+        </ul>
+      </div>
+      <div class="lim">
+        <h3><span class="chip" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.800v.1"/></svg></span><span>Things to plan for</span></h3>
+        <ul>
+          <li><div><b>No equity investors.</b><p>Bring in shareholders by converting to a Pvt Ltd</p></div></li>
+          <li><div><b>Restricted activities.</b><p>No NBFC or investment business, and no Section 8</p></div></li>
+          <li><div><b>One OPC per person.</b><p>You can be a member of only one OPC</p></div></li>
+          <li><div><b>Annual audit.</b><p>Accounts must be audited every year</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5. PROCESS + DOCUMENTS ================= -->
+<section class="sec" id="process" aria-labelledby="pr-title">
+  <div class="wrap">
+    <div class="head">
+      <span class="pill" style="background:#fff;border:1px solid var(--line-2)">Process and documents</span>
+      <h2 id="pr-title">OPC registration process and the documents you'll need.</h2>
+    </div>
+    <ol class="steps" id="steps">
+      <li><div class="top"><span class="no">1</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 10V8l-5-5H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4M14 3v5h5M14 20l6-6 1.500 1.500-6 6H14z"/></svg></div><span class="who pay">Advance to start</span><h3>Name and signature</h3><p>We check the proposed name and guide you through name reservation and digital signature issuance.</p></li>
+      <li><div class="top"><span class="no">2</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg></div><span class="who">Step 02</span><h3>Documents drafted</h3><p>We prepare the MoA, AoA and nominee consent (INC-3) for your review and signature.</p></li>
+      <li><div class="top"><span class="no">3</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"/><path d="M12 18v-6M9.500 14.500L12 12l2.500 2.500"/></svg></div><span class="who pay">Balance before filing</span><h3>SPICe+ filed</h3><p>An expert reviews everything and files with the MCA, including your DIN.</p></li>
+      <li><div class="top"><span class="no">4</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.500l2.600 2 3.200-.2.900 3.100 2.700 1.800-1.100 3 1.100 3-2.700 1.800-.9 3.100-3.200-.2-2.600 2-2.600-2-3.200.2-.9-3.100L2.600 15.200l1.100-3-1.100-3 2.700-1.800.9-3.100 3.200.2z"/><path d="M8.500 12.200l2.500 2.500 4.500-5"/></svg></div><span class="who">Step 04</span><h3>OPC incorporated</h3><p>Certificate of Incorporation, PAN, TAN, EPFO and ESIC in your vault.</p></li>
+      <li><div class="top"><span class="no">5</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15l-3-3c1-5 5-9 14-9 0 9-4 13-9 14zM9 15l-4 4M6 12H3l3-4h3M12 18v3l4-3v-3"/><circle cx="14.500" cy="9.500" r="1.500"/></svg></div><span class="who">Step 05</span><h3>Ready to operate</h3><p>Current account support; your compliance calendar is switched on.</p></li>
+    </ol>
+
+    <h2 class="dtitle" id="documents">Required documents</h2>
+    <div class="docs">
+      <div><h3><span class="chip" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M9 5V3h6v2M14 11h4M14 15h4"/><circle cx="8.500" cy="11.500" r="1.800"/><path d="M5.800 16.500a2.800 2.800 0 0 1 5.400 0"/></svg></span><span>From you (member and director)</span></h3>
+        <ul class="ck"><li><p>PAN card</p></li><li><p>Aadhaar card</p></li><li><p>Passport-size photo</p></li><li><p>Bank statement or utility bill (last 2 months)</p></li><li><p>Email and mobile number</p></li></ul></div>
+      <div><h3><span class="chip" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 20a7 7 0 0 1 10-6.300M14.500 18l2.200 2.200 4.300-4.700"/></svg></span><span>From your nominee</span></h3>
+        <ul class="ck"><li><p>PAN card</p></li><li><p>Aadhaar card</p></li><li><p>Signed consent (we prepare it)</p></li></ul></div>
+      <div><h3><span class="chip" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4h9v17M13 9h7v12M2 21h20M7.500 8h2M7.500 12h2M7.500 16h2M16 13h1M16 17h1"/></svg></span><span>For the registered office</span></h3>
+        <ul class="ck"><li><p>Utility bill (last 2 months)</p></li><li><p>Rent agreement, if rented</p></li><li><p>No-objection certificate from the owner</p></li></ul></div>
+    </div>
+    <div class="ready ctarow">
+      <b>Got these ready? Start today.</b>
+      <a class="btn btn-k" href="#contact" data-go="" data-cta="documents">Start your One Person Company</a>
+      <a class="btn btn-w" data-wa href="https://wa.me/919539995533" target="_blank" rel="noopener" style="color:#15803d">WhatsApp us</a>
+      <small>From <span data-price="essential"></span> · fixed price · dedicated expert · reply within 2 working hours</small>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6. AFTER REGISTRATION + REVIEWS ================= -->
+<section class="sec" id="after" aria-labelledby="af-title" style="padding-top:0">
+  <div class="wrap">
+    <div class="why">
+      <div class="six">
+        <span class="pill">After registration</span>
+        <h2 id="af-title">OPC compliance after <span class="c">registration</span></h2>
+        <p>Covered in the bigger packages.</p>
+        <!-- Director KYC is no longer yearly: once every third financial year since 31 March 2026 (G.S.R. 943(E)) -->
+        <ul>
+          <li><div><b>30 days</b><p class="w">First auditor appointment</p><p><span class="pill">In Business Ready</span></p></div></li>
+          <li><div><b>180 days</b><p class="w">Commencement of business</p><p><span class="pill">In Business Ready</span></p></div></li>
+          <li><div><b>Yearly</b><p class="w">AOC-4 and MGT-7A</p><p><span class="pill pill-r">In Growth Ready</span></p></div></li>
+          <li><div><b>Yearly</b><p class="w">Income tax return (ITR)</p><p>Director KYC is due once every three years</p><p><span class="pill cal">Your calendar tracks it</span></p></div></li>
+        </ul>
+      </div>
+      <div class="whyr">
+        <div class="say">
+          <h3>What our clients say</h3>
+          <!-- Clients' own words (same reviews as /company-registration/meta): not translated -->
+          <div data-noi18n id="says" style="display:contents">
+            <figure hidden><blockquote>“They provided excellent support throughout the process of Private Limited Company registration, Startup registration and many other registrations. The team was professional, responsive, and guided me at every stage.”</blockquote><figcaption><cite>Kishore</cite><small>Vishmuka Techworks Pvt Ltd</small></figcaption></figure>
+            <figure><blockquote>“I had a very good experience with Bizpole for my Private Limited Company registration. They provided clear guidance, handled all the documentation efficiently, and ensured a smooth and hassle-free registration experience.”</blockquote><figcaption><cite>Santhosh Kumar</cite><small>Mega Engineering &amp; Infrastructures International Pvt Ltd</small></figcaption></figure>
+            <figure hidden><blockquote>“Bizpole helped us get our company registered and complete all the essential formalities required to start operations. From Private Limited registration to GST, MSME and statutory filings like ADT-1 and INC-20A, their team guided us through the process.”</blockquote><figcaption><cite>Nikhil</cite><small>Sri Devi Implex Pvt Ltd</small></figcaption></figure>
+            <div class="avs" id="avs">
+              <button type="button" aria-pressed="false" aria-label="Kishore"><img src="/lp/img/kishore.webp" alt="" width="44" height="44" loading="lazy"></button>
+              <button type="button" aria-pressed="true" aria-label="Santhosh Kumar"><img src="/lp/img/santhosh-kumar.webp" alt="" width="44" height="44" loading="lazy"></button>
+              <button type="button" aria-pressed="false" aria-label="Nikhil"><img src="/lp/img/nikhil.webp" alt="" width="44" height="44" loading="lazy"></button>
+            </div>
+          </div>
+        </div>
+        <div class="ai"><h3>AI does the heavy lifting. <span>Experts make the calls.</span></h3><p>AI checks names, reads your documents, pre-fills forms and tracks deadlines. Our 20+ CAs and CSs and 8+ lawyers review every filing before it goes in.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7. CTA BAND ================= -->
+<section aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="finb">
+      <h2 id="cta-title">Ready to register your company?</h2>
+      <p>Talk to a dedicated Bizpole expert today. Our team responds within two working hours.</p>
+      <div class="ctarow">
+        <a class="btn btn-k" href="#contact" data-go="" data-cta="final">Start your business <span class="arr" aria-hidden="true" data-noi18n>→</span></a>
+        <a class="btn btn-w" href="/existing-companies">Already have a company? Join us</a>
+      </div>
+      <div class="fl"><a href="tel:+919539995533" data-noi18n>+91 95399 95533</a><a data-wa href="https://wa.me/919539995533" target="_blank" rel="noopener">WhatsApp us</a><a href="mailto:info@bizpole.in" data-noi18n>info@bizpole.in</a></div>
+      <ul class="fst"><li><b>25,000+</b> businesses served</li><li><b>12+</b> offices</li><li><b>20+</b> CAs and CSs</li><li><b>8+</b> lawyers</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 8. FAQ ================= -->
+<section class="sec" id="faqs" aria-labelledby="fq-title">
+  <div class="wrap">
+    <div class="head"><span class="pill">FAQs</span><h2 id="fq-title">One Person Company registration FAQs</h2></div>
+    <!-- "Reviewed by CA … / Last updated" card from the design goes here once the answers below have been reviewed. -->
+    <div class="qa">
+      <div>
+        <details open><summary>Who can register a One Person Company?</summary><p>Any adult Indian citizen, whether living in India or abroad (NRI). The nominee must also be an adult Indian citizen. The company needs at least one director who stays in India for 182 days or more in the financial year. Foreign citizens, minors and companies cannot be the member.</p></details>
+        <details><summary>What is the cost of OPC registration?</summary><p>Our Essential package is <span data-price="essential"></span>, taxes included. Government fees and stamp duty are charged separately at actuals and confirmed before filing.</p></details>
+        <details><summary>Why does an OPC need a nominee?</summary><p>An OPC has only one member, so the law asks for a nominee who can take over the membership if you die or become unable to continue. You can change the nominee later.</p></details>
+        <details><summary>Is there a minimum capital for an OPC?</summary><p>No. There is no minimum paid-up capital requirement.</p></details>
+      </div>
+      <div>
+        <details><summary>Can I convert my OPC into a Private Limited Company?</summary><p>Yes, at any time. You will need at least two shareholders and two directors, and approval from the MCA.</p></details>
+        <details><summary>Can I use my home as the registered office?</summary><p>Yes. You need a recent utility bill for the address and a no-objection certificate from the owner.</p></details>
+        <details><summary>Does an OPC need an audit every year?</summary><p>Yes. Accounts must be audited every year, whatever the turnover. An OPC also files its financial statements (AOC-4) and annual return (MGT-7A) with the MCA.</p></details>
+        <details><summary>Which businesses cannot be run as an OPC?</summary><p>An OPC cannot carry out non-banking financial investment activities, including investing in the securities of other companies. It also cannot be set up as, or converted into, a Section 8 (non-profit) company.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="ftr">
+  <div class="wrap">
+    <div class="fcols">
+      <div class="fbrand">
+        <img src="/trademark-search/img/bizpole-dark.webp" alt="Bizpole" width="305" height="84" loading="lazy">
+        <p>Online company registration, GST, trademark and compliance support for startups and SMEs across India.</p>
+        <b data-noi18n>Bizpole Business Acumen Private Limited</b>
+        <div data-noi18n><a href="tel:+919539995533">+91 95399 95533</a><br><a href="mailto:info@bizpole.in">info@bizpole.in</a></div>
+        <div class="soc" data-noi18n>
+          <a href="https://www.linkedin.com/company/56406685/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 9H8v11H4.5zM6.2 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.3v1.6c.6-1 1.8-1.9 3.6-1.9 3.4 0 4.1 2.2 4.1 5.1V20h-3.5v-5.5c0-1.4 0-3-1.9-3s-2.1 1.4-2.1 2.9V20H10z"/></svg></a>
+          <a href="https://www.instagram.com/bizpole_/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8"/></svg></a>
+          <a href="https://www.youtube.com/@bizpole3483" target="_blank" rel="noopener" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></a>
+          <a href="https://www.facebook.com/bizpolebusinessconsulting" target="_blank" rel="noopener" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M14 22v-8h3l.6-4H14V7.5c0-1 .5-1.7 1.8-1.7H18V2.2S16.700 2 15.300 2C12.300 2 10 3.800 10 7v3H7v4h3v8z"/></svg></a>
+        </div>
+      </div>
+      <nav aria-label="Business Registration"><h2>Business Registration</h2><ul>
+        <li><a href="/private-limited-company-registration">Private Limited Company Registration</a></li>
+        <li><a href="/company-registration">Company Registration</a></li>
+      </ul></nav>
+      <nav aria-label="Tax and Compliance"><h2>Tax and Compliance</h2><ul>
+        <li><a href="/gst-registration">GST Registration</a></li>
+      </ul></nav>
+      <nav aria-label="Trademark and Licences"><h2>Trademark and Licences</h2><ul>
+        <li><a href="/trademark-registration">Trademark Registration</a></li>
+        <li><a href="/trademark-search">Trademark Search</a></li>
+      </ul></nav>
+      <nav aria-label="Company"><h2>Company</h2><ul>
+        <li><a href="/partners">Partners</a></li>
+        <li><a href="/contact">Contact Us</a></li>
+        <li><a href="/services">All Services</a></li>
+      </ul></nav>
+    </div>
+    <div class="offs"><h2>Our Offices</h2><ul>
+      <li>Palakkad (HQ)</li><li>Bangalore</li><li>Hyderabad</li><li>Coimbatore</li><li>Noida</li><li>Pune</li><li>Dubai</li>
+    </ul></div>
+    <p class="disc"><strong>Disclaimer:</strong> Bizpole is a private company. We are not a government body and are not affiliated with, or endorsed by, the Ministry of Corporate Affairs, the GST Network, the Trade Marks Registry or any other government department. Our fees cover professional assistance only. You may also apply directly through the official portals, including <a href="https://www.mca.gov.in" target="_blank" rel="noopener">mca.gov.in</a>, <a href="https://www.gst.gov.in" target="_blank" rel="noopener">gst.gov.in</a> and <a href="https://www.ipindia.gov.in" target="_blank" rel="noopener">ipindia.gov.in</a>, by paying only the government fee. Government fees and stamp duty are charged separately at actual cost. Approvals and their timing are decided by the authorities. Information on this website is for general guidance only and does not constitute legal, tax or financial advice.</p>
+    <div class="legal">
+      <span>© <span id="yr">2026</span> Bizpole Business Acumen Private Limited. All rights reserved.</span>
+      <ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/terms-and-conditions">Terms and Conditions</a></li><li><a href="/cancellation-refund-policy">Cancellation and Refund Policy</a></li></ul>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= STICKY PHONE BAR ================= -->
+<div class="sbar off" id="sbar" role="navigation" aria-label="Quick actions">
+  <a class="call-ic" href="tel:+919539995533" aria-label="Call Bizpole"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.800 19.800 0 0 1-8.600-3.100 19.500 19.500 0 0 1-6-6A19.800 19.800 0 0 1 2.100 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1.9.4 1.800.7 2.700a2 2 0 0 1-.5 2.100L8 9.800a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.700.7a2 2 0 0 1 1.700 2z"/></svg></a>
+  <a class="btn btn-y" href="#contact" data-go="" data-cta="sticky">Request a call-back <span class="arr" aria-hidden="true" data-noi18n>→</span></a>
+</div>
+
+<script src="/lp/lp.js" defer></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- Language (?lang=…): translate the page FIRST (it rebuilds text nodes and
+     inline elements), then t() for every string built below ---------- */
+  var I18N = window.TMI18N && window.TM_I18N_DICT ? window.TMI18N : null;
+  if (I18N) I18N.apply(document);
+  var LANG = I18N ? I18N.lang : "en";
+  function t(s, v) {
+    if (I18N) return I18N.t(s, v);
+    return v ? s.replace(/\{(\w+)\}/g, function (m, k) { return k in v ? v[k] : m; }) : s;
+  }
+  // Server messages the form may show — listed so the translate script picks them up.
+  var I18N_EXTRA = [
+    "Enter a valid 10-digit mobile number.", "Too many OTP requests. Please try again later.",
+    "Could not send OTP right now. Please try again.", "Too many incorrect attempts. Please request a new OTP.",
+    "Please verify your mobile number with the OTP.", "Please enter a valid name, mobile number or email.",
+    "Name and mobile number or email are required.", "Incorrect OTP.", "This code has already been used.",
+    "OTP has expired. Please request a new one.", "No OTP was requested for this number."
+  ];
+  void I18N_EXTRA;
+  /* ---------- Package prices: from window.PACKAGE_PRICES at the top of this file ---------- */
+  function rupees(n) { return "₹" + Number(n).toLocaleString("en-IN"); }
+  function price(plan) { return rupees(window.PACKAGE_PRICES[plan]); }
+  document.querySelectorAll("[data-price]").forEach(function (x) { x.textContent = price(x.getAttribute("data-price")); });
+  // CRM language names (lead routing prefers franchisees that speak the lead's language)
+  var CRM_LANG = { hi: "Hindi", ml: "Malayalam", ta: "Tamil", te: "Telugu", kn: "Kannada", mr: "Marathi", gu: "Gujarati", bn: "Bengali", pa: "Punjabi", or: "Odia", as: "Assamese" };
+
+  var fine = window.matchMedia && matchMedia("(pointer:fine)").matches;
+
+  /* ---------- Navbar (signed-in state, menu, collapse on scroll) ---------- */
+  var navSignedIn = false;
+  try { navSignedIn = !!localStorage.getItem("token"); } catch (e) {}
+  if (navSignedIn) {
+    document.querySelectorAll('[data-auth="out"]').forEach(function (el) { el.hidden = true; });
+    document.querySelectorAll('[data-auth="in"]').forEach(function (el) { el.hidden = false; });
+  }
+  var hdr = $("hdr"), navToggle = $("navToggle"), navMenu = $("navMenu"), navIcon = $("navToggleIcon");
+  function menu(open) {
+    navMenu.hidden = !open;
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.setAttribute("aria-label", open ? t("Close menu") : t("Open menu"));
+    navIcon.setAttribute("d", open ? "M6 6l12 12M18 6L6 18" : "M4 8h16M4 16h16");
+  }
+  navToggle.addEventListener("click", function () { menu(navMenu.hidden); });
+  navMenu.addEventListener("click", function (e) { if (e.target.closest("a")) menu(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !navMenu.hidden) { menu(false); navToggle.focus(); } });
+  document.addEventListener("click", function (e) { if (!navMenu.hidden && !hdr.contains(e.target)) menu(false); });
+
+  function paint() {
+    ticking = false;
+    var mini = window.scrollY > 120;
+    if (mini !== hdr.classList.contains("mini")) { hdr.classList.toggle("mini", mini); if (!mini) menu(false); }
+  }
+  var ticking = false;
+  function queue() { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
+  window.addEventListener("scroll", queue, { passive: true });
+  paint();
+
+  /* ---------- Client reviews ---------- */
+  var figs = $("says").querySelectorAll("figure"), avs = $("avs").querySelectorAll("button");
+  avs.forEach(function (b, i) {
+    b.addEventListener("click", function () {
+      figs.forEach(function (f, k) { f.hidden = k !== i; });
+      avs.forEach(function (x, k) { x.setAttribute("aria-pressed", String(k === i)); });
+    });
+  });
+  document.querySelectorAll("[data-wa]").forEach(function (a) { a.addEventListener("click", function () { track("whatsapp_click", {}); }); });
+
+  /* ---------- Package savings: compared with the same services bought separately (…Was) ---------- */
+  var P = window.PACKAGE_PRICES, best = 0;
+  ["business", "growth"].forEach(function (k) {
+    var was = P[k + "Was"] || 0, save = was - P[k];
+    if (!(save > 0)) return;
+    var q = function (a) { return document.querySelector("[data-" + a + '="' + k + '"]'); };
+    var pct = Math.round(save / was * 100);
+    best = Math.max(best, pct);
+    q("was").textContent = rupees(was);
+    q("off").textContent = t("Save {n}%", { n: pct });
+    q("save").textContent = t("You save {a}", { a: rupees(save) });
+    q("was").hidden = q("off").hidden = false;
+  });
+  if (best) { $("upto").textContent = t("Save up to {n}% with a bigger package.", { n: best }); $("upto").hidden = false; }
+
+  /* ---------- Process cards appear one after another ---------- */
+  var steps = $("steps");
+  if (window.matchMedia && "IntersectionObserver" in window && matchMedia("(min-width:640px) and (prefers-reduced-motion:no-preference)").matches) {
+    [].forEach.call(steps.children, function (c, i) { c.style.setProperty("--i", i); });
+    steps.classList.add("anim");
+    var so = new IntersectionObserver(function (es) {
+      if (es.some(function (x) { return x.isIntersecting; })) { steps.classList.add("in"); so.disconnect(); }
+    }, { threshold: 0.2 });
+    so.observe(steps);
+  }
+
+  /* ---------- CTAs into the form (package buttons preselect the requirement) ---------- */
+  var form = $("lead-form"), el = form.elements, card = $("contact"), picked = $("picked");
+  var lastCta = "";
+  document.querySelectorAll("[data-go]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      var req = a.getAttribute("data-go"), plan = a.getAttribute("data-plan");
+      if (plan) req += " (" + price(plan) + ")";
+      lastCta = a.getAttribute("data-cta") || lastCta;
+      if (req && card.getAttribute("data-step") === "form") {
+        el.requirement.value = req;
+        picked.textContent = t("Selected package: {p}", { p: t(a.getAttribute("data-pk")) }); picked.hidden = false;
+      }
+      card.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (fine && card.getAttribute("data-step") === "form") (el.name.value ? el.mobile : el.name).focus({ preventScroll: true });
+      track("cta_click", { cta: lastCta, requirement: req });
+    });
+  });
+  if (CRM_LANG[LANG]) el.language.value = CRM_LANG[LANG];
+
+  /* ---------- Sticky phone bar: hidden while the hero buttons or the form are on screen ---------- */
+  var sbar = $("sbar");
+  if (sbar && "IntersectionObserver" in window) {
+    var seen = {};
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (x) { seen[x.target.id] = x.isIntersecting; });
+      sbar.classList.toggle("off", !!(seen["hero-cta"] || seen["contact"]));
+    });
+    io.observe($("hero-cta")); io.observe(card);
+  } else if (sbar) { sbar.classList.remove("off"); }
+
+  /* ---------- Enquiry form → website-lead (no OTP) ---------- */
+  // Website-lead API (public key by design: protection = CORS allowlist + per-IP limit + honeypot).
+  var ENV_API = "__VITE_API_BASE_URL__"; // replaced by vite with VITE_API_BASE_URL
+  var BASE = /^https?:\/\//.test(ENV_API) ? ENV_API : ""; // .env only — no hardcoded host
+  if (!BASE) console.error("VITE_API_BASE_URL is not set in .env — API calls from this page will fail");
+  var API_KEY = "ad5c04dcf7248dc0fdc8efdf78f1c1f5b77da7a2aaefa926";
+  var ATTR_KEYS = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","gclid"];
+
+  var err = $("f-err"), sendBtn = $("f-send"), sendLbl = sendBtn.querySelector(".lbl"), mob = el.mobile;
+  // A server message is shown translated when the dictionary has it, else as sent
+  function srv(j, fallback) { return j && j.message ? t(j.message) : fallback; }
+  var details = null;
+
+  function track(event, params) {
+    try { (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: event, page: "one-person-company-registration-meta", lang: LANG }, params || {})); } catch (x) {}
+  }
+  function pixel(event, params, eventId) {
+    (window.bpPixelQ = window.bpPixelQ || []).push([event, Object.assign({ content_name: "One Person Company Registration", content_category: "Company Registration" }, params || {}), eventId]);
+  }
+  function attribution() {
+    var a = {};
+    try { a = JSON.parse(sessionStorage.getItem("lp_attr") || "{}"); } catch (x) {}
+    var qs = new URLSearchParams(location.search);
+    ATTR_KEYS.forEach(function (k) { if (qs.get(k)) a[k] = qs.get(k); });
+    // Meta ads page: anyone here came from a Facebook/Instagram ad, so the lead is tagged Meta
+    // even when the ad link carries no utm_source / fbclid (server → lead source
+    // "Facebook/Instagram"). Landing is re-stamped: an earlier page in the tab may have set it.
+    if (!qs.get("utm_source")) a.utm_source = "meta";
+    if (!qs.get("utm_medium") && !a.utm_medium) a.utm_medium = "paid-social";
+    a.landing = location.href.split("#")[0];
+    return a;
+  }
+
+  // No maxlength: it would cut a pasted "+91 98765 43210" before we strip it. Keep digits,
+  // drop a +91 / 0 prefix, then cap at 10.
+  mob.addEventListener("input", function () {
+    var d = mob.value.replace(/\D/g, "");
+    if (d.length > 10 && d.indexOf("91") === 0) d = d.slice(2);
+    else if (d.length > 10 && d.charAt(0) === "0") d = d.slice(1);
+    mob.value = d.slice(0, 10);
+  });
+  ["input", "change"].forEach(function (t) {
+    form.addEventListener(t, function (e) { e.target.removeAttribute("aria-invalid"); err.classList.remove("show"); });
+  });
+
+  function fail(input, text) {
+    err.textContent = text; err.classList.add("show");
+    if (input) { input.setAttribute("aria-invalid", "true"); input.focus(); }
+    return false;
+  }
+  function post(url, data, headers) {
+    return fetch(url, { method: "POST", headers: Object.assign({ "Content-Type": "application/json" }, headers || {}), body: JSON.stringify(data) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); });
+  }
+
+  function setStep(step) {
+    card.setAttribute("data-step", step);
+    var r = card.getBoundingClientRect();
+    if (r.top < 70 || r.top > window.innerHeight * 0.6) card.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+
+  // Details → create the lead straight away (no OTP). Package / CTA become a pending
+  // follow-up for the lead's owner.
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (sendBtn.disabled) return;
+    var name = el.name.value.trim(), mobile = mob.value.trim(),
+        state = el.state.value, req = el.requirement.value, lang = el.language.value;
+    if (!name) return fail(el.name, t("Please enter your full name."));
+    if (!/^[6-9]\d{9}$/.test(mobile)) return fail(mob, t("Please enter a valid 10-digit mobile number."));
+    if (!state) return fail(el.state, t("Please select your state."));
+    if (el.company_website.value) { setStep("done"); return; } // honeypot: pretend success, send nothing
+
+    details = { name: name, mobile: mobile, state: state, req: req };
+    var attr = attribution();
+    var body = Object.assign({}, attr, {
+      name: name,
+      mobile: mobile,
+      state: state,
+      preferred_language: lang, // blank → the server uses the state's main language
+      service: "317", // ServiceMaster ID of One Person Company (as in src/…/existingCompanyData.js); a name could match a similar service
+      form_name: "one-person-company-registration-meta-lp",
+      site: "bizpole.io",
+      message: [req ? "Requirement: " + req : "", lastCta ? "CTA: " + lastCta : ""].filter(Boolean).join(" | "),
+      page_url: attr.landing || location.href,
+      referrer: attr.referrer || document.referrer
+    });
+
+    sendBtn.disabled = true; sendLbl.textContent = t("Sending…");
+    post(BASE + "/lead-generation/website-lead", body, { "x-api-key": API_KEY })
+      .then(function (res) {
+        if (!res.ok) {
+          return fail(null, res.status === 429 ? t("Too many attempts. Please try again in a few minutes.") : srv(res.j, t("Something went wrong. Please try again.")));
+        }
+        $("done-name").textContent = ", " + details.name.split(/\s+/)[0];
+        setStep("done"); $("done-v").focus({ preventScroll: true });
+        form.reset();
+        try { sessionStorage.removeItem("lp_attr"); } catch (x) {}
+        track("lead_submit", { form: "one-person-company-registration-meta-lp", requirement: details.req });
+        // Meta Pixel Lead (what the ads optimise for); eventID for a later Conversions API de-dup
+        pixel("Lead", { requirement: details.req, state: details.state }, "opcmeta-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8));
+      })
+      .catch(function () { fail(null, t("Network error. Please check your connection and try again.")); })
+      .finally(function () { sendBtn.disabled = false; sendLbl.textContent = t("Request a call-back"); });
+  });
+})();
+</script>
+</body>
+</html>

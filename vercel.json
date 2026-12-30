@@ -106,6 +106,16 @@
       "permanent": true
     },
     {
+      "source": "/one-person-company-registration/meta/",
+      "destination": "/one-person-company-registration/meta",
+      "permanent": true
+    },
+    {
+      "source": "/one-person-company-registration/meta/index.html",
+      "destination": "/one-person-company-registration/meta",
+      "permanent": true
+    },
+    {
       "source": "/gst-registration/meta/",
       "destination": "/gst-registration/meta",
       "permanent": true
@@ -158,6 +168,10 @@
     {
       "source": "/gst-registration/apply",
       "destination": "/gst-registration/apply/index.html"
+    },
+    {
+      "source": "/one-person-company-registration/meta",
+      "destination": "/one-person-company-registration/meta/index.html"
     },
     {
       "source": "/gst-registration/meta",
