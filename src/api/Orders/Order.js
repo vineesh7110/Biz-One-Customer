@@ -134,7 +134,6 @@ export const setSelectedCompany = (company) => {
     })
   );
   setSecureItem("CompanyId", company.CompanyID.toString());
-  setShowCompanyDropdown(false);
   // Dispatch a custom event so order pages can reload
   window.dispatchEvent(new Event("company-switched"));
 };

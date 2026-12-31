@@ -11,6 +11,7 @@ const ICONS = {
     bank: Landmark,
     badge: BadgeCheck,
 };
+// eslint-disable-next-line react-refresh/only-export-components
 export const DEFAULT_SERVICE_BENEFITS = {
     eyebrow: "Section C",
     title: "Benefits of",

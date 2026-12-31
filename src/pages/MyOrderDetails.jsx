@@ -33,6 +33,7 @@ import {
 
 // Order status list — shared with the rest of the portal. Expired(8) is an
 // internal signal and is presented to customers as In Process.
+// eslint-disable-next-line react-refresh/only-export-components
 export { orderStatusList } from '../utils/orderStatus';
 
 // Status chip styling — mirrors StatusChip in MyIndividualservices.jsx
@@ -231,10 +232,10 @@ const MyOrderDetails = () => {
   };
 
   // State for selected service and its tasks
-  const [selectedService, setSelectedService] = useState(null);
-  const [serviceTasks, setServiceTasks] = useState([]);
-  const [tasksLoading, setTasksLoading] = useState(false);
-  const [tasksError, setTasksError] = useState(null);
+  const [selectedService] = useState(null);
+  const [serviceTasks] = useState([]);
+  const [tasksLoading] = useState(false);
+  const [tasksError] = useState(null);
 
   const itemsAdvanceAmount = orderItems.reduce((sum, item) => sum + (item.AdvanceAmount ? Number(item.AdvanceAmount) : 0), 0);
   const itemsPendingAmount = orderItems.reduce((sum, item) => sum + (item.PendingAmount ? Number(item.PendingAmount) : 0), 0);

@@ -55,7 +55,6 @@ const AssociateProfile = () => {
         getAssociateDashboard({ AssociateID: user?.id, range: '7d' })
             .then((res) => { if (res?.success) setPerformance(res.data.stats); })
             .catch((err) => console.error("Error fetching performance:", err));
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [user?.id]);
 
     const formatEarnings = (amount) => {
@@ -81,6 +80,7 @@ const AssociateProfile = () => {
 
     useEffect(() => {
         fetchUserData();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [user?.id]);
 
     const handleEditClick = () => {

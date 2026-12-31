@@ -8,6 +8,7 @@ const PILLAR_ICONS = {
     settings: Settings,
     growth: TrendingUp,
 };
+// eslint-disable-next-line react-refresh/only-export-components
 export const DEFAULT_TITLE_PAGE = {
     eyebrow: "Proposal",
     title: "Business Proposal",

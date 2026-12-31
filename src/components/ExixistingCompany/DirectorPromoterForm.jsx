@@ -49,7 +49,7 @@ function isDirectorFieldMandatory(fieldName, businessType) {
 }
 
 const DirectorPromoterForm = ({ onNext, onBack, initialData }) => {
-  const [companyInfo, setCompanyInfo] = useState(null);
+  const [, setCompanyInfo] = useState(null);
   const [businessType, setBusinessType] = useState("");
   const [count, setCount] = useState(initialData?.count || 1);
   const [directors, setDirectors] = useState(
@@ -107,6 +107,7 @@ const DirectorPromoterForm = ({ onNext, onBack, initialData }) => {
       }
     };
     loadCompanyInfo();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Check if director count selection should be disabled
@@ -316,7 +317,7 @@ const DirectorPromoterForm = ({ onNext, onBack, initialData }) => {
       }
 
       // Map directors → Customers array
-      const Customers = directors.map((d, index) => ({
+      const Customers = directors.map((d) => ({
         FirstName: d.fullName.split(' ')[0] || d.fullName,
         LastName: d.fullName.split(' ').slice(1).join(' ') || "",
         DateOfBirth: "",

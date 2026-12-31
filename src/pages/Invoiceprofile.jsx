@@ -65,7 +65,7 @@ const InvoiceProfile = () => {
   const [selectedInvoice, setSelectedInvoice] = useState(null);
   const [showFullInvoice, setShowFullInvoice] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
-  const [stats, setStats] = useState({
+  const [, setStats] = useState({
     totalInvoices: 0,
     totalAmount: 0,
     paidInvoices: 0,
@@ -81,6 +81,7 @@ const InvoiceProfile = () => {
     if (selectedCompanyId) {
       fetchInvoices(selectedCompanyId);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedCompanyId]);
 
   useEffect(() => {

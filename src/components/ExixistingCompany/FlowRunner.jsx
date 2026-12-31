@@ -157,6 +157,7 @@ function leadFromSignedInCustomer(state, bump, run, { immediate = false } = {}) 
 // minimal state ({ serviceType, flowId }) to gate the search report.
 // opts.immediate: a signed-in customer gets `run` straight away and the Lead is
 // raised in the background, instead of waiting for it (see leadFromSignedInCustomer).
+// eslint-disable-next-line react-refresh/only-export-components
 export function requireVerifiedCustomer(state, bump, run, opts = {}) {
   // otpVerified is saved with the application, but the session it proved can
   // be gone since (logout keeps applications, or the token expired) — without
@@ -670,6 +671,7 @@ function allSteps(flowId, A) {
 
 // Saved progress as the flow's own header shows it ("Step x of y", % complete)
 // — for listing unfinished applications outside the flow (dashboard).
+// eslint-disable-next-line react-refresh/only-export-components
 export function flowProgress(flowId, stepIndex, answers) {
   if (!FLOWS[flowId]) return null;
   const total = allSteps(flowId, answers || {}).length - 1; // success not counted
@@ -1086,6 +1088,7 @@ export default function FlowRunner({ flowId, initialSet, onExit, onComplete, onS
   const A = state.answers;
   const flow = FLOWS[flowId];
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   const steps = useMemo(() => allSteps(flowId, A), [flowId, JSON.stringify(A), state.owners.length, JSON.stringify(state.documents)]);
   // Fields with a default (e.g. Country = India) start filled in.
   steps.forEach((s) => (s.fields || []).forEach((f) => {
@@ -2569,8 +2572,6 @@ export function LeadCaptureModal({ state, bump, title, subtitle }) {
   const [otpSentInfo, setOtpSentInfo] = useState(null); // { emailSent, smsSent, maskedMobile }
   const [otpValues, setOtpValues] = useState(["", "", "", ""]);
   const [timer, setTimer] = useState(30);
-  // "Already have an account? Sign in" swaps this form for the site Sign In.
-  const [showSignIn, setShowSignIn] = useState(false);
 
   useEffect(() => {
     getAllStates().then(setStates).catch(() => setStates([]));
@@ -2588,6 +2589,7 @@ export function LeadCaptureModal({ state, bump, title, subtitle }) {
     if (phase !== "done") return;
     const t = setTimeout(() => finish(), 900);
     return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase]);
 
   function set(k, v) {
@@ -2761,17 +2763,6 @@ export function LeadCaptureModal({ state, bump, title, subtitle }) {
     } catch (err) {
       setError(err?.message || "Couldn't resend the code.");
     }
-  }
-
-  if (showSignIn) {
-    return (
-      <SigninModal
-        initialValue={form.mobile}
-        onSuccess={finishSignIn}
-        onClose={closeModal}
-        onSignup={() => setShowSignIn(false)}
-      />
-    );
   }
 
   return (

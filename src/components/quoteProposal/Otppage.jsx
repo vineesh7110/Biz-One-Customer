@@ -314,7 +314,7 @@ const Otppage = ({ quoteId, services, mailQuoteCustomers, StateID, isIndividual,
                 handleVerifyFailure(response);
             }
         }
-        catch (err) {
+        catch {
             setError("Error verifying OTP");
         }
         setLoading(false);
@@ -394,7 +394,7 @@ const Otppage = ({ quoteId, services, mailQuoteCustomers, StateID, isIndividual,
                 handleVerifyFailure(response);
             }
         }
-        catch (err) {
+        catch {
             setError("Error verifying OTP");
         }
         setLoading(false);
@@ -431,7 +431,7 @@ const Otppage = ({ quoteId, services, mailQuoteCustomers, StateID, isIndividual,
                 setOtpVerified(true);
                 setApproved(true);
             }
-            catch (err) {
+            catch {
                 setError("Could not load payment details. Please try again.");
             }
             setLoading(false);
@@ -448,7 +448,6 @@ const Otppage = ({ quoteId, services, mailQuoteCustomers, StateID, isIndividual,
             items = bulkApproveData.data;
         }
         // Build correct payment payload from real data
-        let govFee = 0, vendorFee = 0, contractorFee = 0, profFee = 0;
         if (items.length > 0 && allocationResult && items.length === allocationResult.length) {
             const mappedServicePayment = allocationResult.map((s, idx) => {
                 const item = items[idx] || {};
@@ -461,10 +460,6 @@ const Otppage = ({ quoteId, services, mailQuoteCustomers, StateID, isIndividual,
                     (s.AllocatedVendorFee || 0) +
                     (s.AllocatedGovtFee || 0);
                 const pendingAmount = Math.max(originalTotal - allocatedTotal, 0);
-                govFee += s.AllocatedGovtFee || 0;
-                vendorFee += s.AllocatedVendorFee || 0;
-                contractorFee += s.AllocatedContractFee || 0;
-                profFee += s.AllocatedProfessionalFee || 0;
                 return {
                     serviceId: s.ServiceID,
                     vendorFee: s.AllocatedVendorFee,
@@ -615,6 +610,7 @@ const Otppage = ({ quoteId, services, mailQuoteCustomers, StateID, isIndividual,
             // The price lookup came back empty: nothing to pay against.
             setError("We could not load the prices for this quote. Please reload the page or contact us.");
         }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [bulkApproveData]);
     console.log("Allocation Result:", allocationResult);
     console.log("Payment URL:", paymentUrl);
@@ -634,6 +630,7 @@ const Otppage = ({ quoteId, services, mailQuoteCustomers, StateID, isIndividual,
                 navigate(location.pathname, { replace: true });
             }, 2000);
         }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [approved, paymentUrl, navigate, location.pathname]);
     const handleResendOtp = async () => {
         setLoading(true);
@@ -697,6 +694,7 @@ const Otppage = ({ quoteId, services, mailQuoteCustomers, StateID, isIndividual,
         if (prevExpiryRef.current > 0 && expirySeconds <= 0 && !approved && !skipOtp)
             setError((prev) => prev || "OTP expired. Please request a new one.");
         prevExpiryRef.current = expirySeconds;
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [expirySeconds]);
     const errorPopup = (title) => (<PaymentNoticeDialog open={!!error && error !== errorDismissed} tone="error" title={title} message={error} onClose={() => setErrorDismissed(error)}/>);
     if (skipOtp && !approved) {
@@ -763,7 +761,7 @@ const Otppage = ({ quoteId, services, mailQuoteCustomers, StateID, isIndividual,
                     setError('Payment URL missing in recurring response');
                 }
             }
-            catch (err) {
+            catch {
                 setError('Error initiating recurring mandate');
             }
         }

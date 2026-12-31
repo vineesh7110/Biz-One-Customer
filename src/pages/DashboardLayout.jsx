@@ -18,6 +18,7 @@ import {
 
 
 // Context to provide selected company and quotes
+// eslint-disable-next-line react-refresh/only-export-components
 export const DashboardContext = createContext();
 
 const DashboardLayout = () => {

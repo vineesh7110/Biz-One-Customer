@@ -4,6 +4,7 @@ const DURATION_ICONS = {
     clipboard: ClipboardCheck,
     clock: Clock,
 };
+// eslint-disable-next-line react-refresh/only-export-components
 export const DEFAULT_SERVICE_DOCUMENTS = {
     sectionTitle: "Section B - Documents Requirement List",
     personalTitle: "I) Personal Documents List",

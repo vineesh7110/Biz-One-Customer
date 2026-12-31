@@ -22,7 +22,6 @@
   var keep = function (k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
 
   // ---------- API base: VITE_API_BASE_URL from .env only (no hardcoded host) ----------
-  var host = location.hostname;
   var ENV_API = "__VITE_API_BASE_URL__"; // replaced by vite with VITE_API_BASE_URL
   var API = /^https?:\/\//.test(ENV_API) ? ENV_API : "";
   if (!API) console.error("VITE_API_BASE_URL is not set in .env — API calls from this page will fail");
@@ -30,7 +29,7 @@
 
   // ---------- 1. Attribution ----------
   var qs = new URLSearchParams(location.search), attr = {};
-  try { attr = JSON.parse(store("lp_attr") || "{}"); } catch (e) {}
+  try { attr = JSON.parse(store("lp_attr") || "{}"); } catch (e) { /* unreadable: start empty */ }
   KEYS.forEach(function (k) { if (qs.get(k)) attr[k] = qs.get(k); });
   if (!attr.landing) attr.landing = location.href;
   if (!attr.referrer && document.referrer && document.referrer.indexOf(location.host) < 0) attr.referrer = document.referrer;
@@ -125,7 +124,7 @@
     try {
       var c = JSON.parse(store(cacheKey) || "null");
       if (c && Date.now() - c.at < 10 * 60 * 1000) return ready(c.body);
-    } catch (e) {}
+    } catch (e) { /* bad cache: fetch again */ }
     fetch(API + "/landing-prices?services=" + ids.join(","), { credentials: "omit" })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (body) {

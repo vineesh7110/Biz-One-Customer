@@ -258,7 +258,8 @@ const ServiceDetails = ({ serviceId, embedded = false, onBack }) => {
     addToSelection(price);
   };
 
-  // Handle Request Quote
+  // Handle Request Quote (not wired to a button right now; kept for when it is)
+  // eslint-disable-next-line unused-imports/no-unused-vars
   const handleRequestQuote = async () => {
     const token = localStorage.getItem('token');
     if (!token) {

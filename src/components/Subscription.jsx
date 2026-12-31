@@ -47,7 +47,7 @@ function SkeletonCard() {
 }
 
 const Subscription = () => {
-  const [hoveredCard, setHoveredCard] = useState(null);
+  const [, setHoveredCard] = useState(null);
   const location = useLocation();
   const navigate = useNavigate();
   const [plans, setPlans] = useState([]);
@@ -56,11 +56,6 @@ const Subscription = () => {
   const { cart } = useContext(CartContext);
   const selectedServiceIds = Object.keys(cart).map(Number);
   const selectedCount = selectedServiceIds.length;
-  const selectedTotal = selectedServiceIds.reduce((sum, sid) => {
-    const item = cart[sid];
-    if (item && item.price && !isNaN(Number(item.price.TotalFee))) return sum + Number(item.price.TotalFee);
-    return sum;
-  }, 0);
 
   const handleQuote = async (plan) => {
     try {
@@ -320,7 +315,6 @@ const Subscription = () => {
             <div style={{ display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:20,alignItems:"start" }}>
               {plans.map((plan, i) => {
                 const isPopular = i === popularIdx;
-                const isHovered = hoveredCard === i;
                 return (
                   <motion.div
                     key={plan.id || plan.packageId || i}

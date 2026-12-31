@@ -47,7 +47,7 @@ const AssociateQuotes = () => {
     const [activeStatusTab, setActiveStatusTab] = useState('all');
     const [activeTab, setActiveTab] = useState('approved'); // 'requested' or 'approved'
     const [quotes, setQuotes] = useState([]);
-    const [deals, setDeals] = useState([]);
+    const [, setDeals] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [searchTerm, setSearchTerm] = useState('');

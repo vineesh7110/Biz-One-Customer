@@ -60,6 +60,7 @@ const StateSelect = forwardRef(({ states = [], value, onChange, loading = false,
     };
     document.addEventListener("mousedown", onDown);
     return () => document.removeEventListener("mousedown", onDown);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
   // Open with a clear search, starting on the selected state

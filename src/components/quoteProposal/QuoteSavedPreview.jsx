@@ -7,7 +7,7 @@ const CopyLinkButton = () => {
             setCopied(true);
             setTimeout(() => setCopied(false), 1500);
         }
-        catch (e) {
+        catch {
             setCopied(false);
         }
     };
@@ -253,6 +253,7 @@ const QuoteSavedPreview = ({ onEdit }) => {
             }
         }
         fetchQuote();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [encrypted]);
     const handleDownload = async () => {
         if (isDownloading || !pagesRef.current)

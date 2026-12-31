@@ -1,5 +1,6 @@
 import { A4_PAGE_STYLE } from "./a4Page";
 import { Star, Building2, Network, MapPin } from "lucide-react";
+// eslint-disable-next-line react-refresh/only-export-components
 export const DEFAULT_SERVICE_REACH = {
     // Neutral copy until the live figures load (buildServiceReachContent).
     reviewsHeadline: "Trusted by Businesses Across India",

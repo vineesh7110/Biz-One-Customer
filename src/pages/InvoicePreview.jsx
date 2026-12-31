@@ -150,6 +150,7 @@ const InvoicePreview = () => {
       autoDownloadTriggered.current = true;
       handleDownloadPDF();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loading, invoice]);
 
   const handlePrint = () => {
@@ -205,11 +206,6 @@ const InvoicePreview = () => {
     } catch {
       return '-';
     }
-  };
-
-  const calculateTax = (amount, rate = 9) => {
-    const numAmount = parseFloat(amount) || 0;
-    return (numAmount * rate) / 100;
   };
 
   if (loading) {

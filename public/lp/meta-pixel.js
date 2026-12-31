@@ -35,7 +35,7 @@
     try {
       if (/[?&]pixel_test=1(&|$)/.test(location.search)) sessionStorage.setItem("pixel_test", "1");
       test = sessionStorage.getItem("pixel_test") === "1";
-    } catch (e) {}
+    } catch (e) { /* storage blocked */ }
     on = test;
   }
 

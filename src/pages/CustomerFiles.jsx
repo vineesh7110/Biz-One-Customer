@@ -41,13 +41,13 @@ const CustomerFiles = () => {
   const [uploadedDocData, setUploadedDocData] = useState({ PAN: '', ADHAAR: '', PassportPhoto: '' });
   const [modal, setModal] = useState({ open: false, type: null });
   const [modalUrl, setModalUrl] = useState('');
-  const [modalType, setModalType] = useState('');
-  const [modalMime, setModalMime] = useState('');
+  const [, setModalType] = useState('');
+  const [, setModalMime] = useState('');
   const [uploadProgress, setUploadProgress] = useState({ PAN: 0, ADHAAR: 0, PassportPhoto: 0 });
   const [dragOver, setDragOver] = useState(null);
   const [uploadStatus, setUploadStatus] = useState({ PAN: '', ADHAAR: '', PassportPhoto: '' });
   const [isUploading, setIsUploading] = useState({ PAN: false, ADHAAR: false, PassportPhoto: false });
-  const [modalLoading, setModalLoading] = useState(false);
+  const [modalLoading] = useState(false);
   const [loadingDocs, setLoadingDocs] = useState(true);
   // Cards filled from an application upload (a file URL, not stored Base64).
   const [applicationPersonalDocs, setApplicationPersonalDocs] = useState({ PAN: null, ADHAAR: null, PassportPhoto: null });

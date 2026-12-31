@@ -105,11 +105,14 @@ const INPUT_ERROR = /^(Enter at least|Choose your logo|Logo must)/;
 const typeLabel = (value) =>
   value === "COMPOSITE" ? "Name + logo" : SEARCH_TYPES.find((t) => t.value === value)?.label || value;
 // Local calendar date as YYYY-MM-DD (the report's date format).
+// eslint-disable-next-line react-refresh/only-export-components
 export const localDate = (d) => new Date(d).toLocaleDateString("en-CA");
+// eslint-disable-next-line react-refresh/only-export-components
 export const fileSafe = (s) => String(s || "").replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "search";
 
 // The off-screen report's images are lazy-loaded, so they never load on their
 // own; force them and wait (bounded) before the PDF snapshot.
+// eslint-disable-next-line react-refresh/only-export-components
 export async function waitForImages(el) {
   const imgs = Array.from(el.querySelectorAll("img"));
   imgs.forEach((img) => { img.loading = "eager"; });
@@ -129,6 +132,7 @@ export async function waitForImages(el) {
 // PDF page furniture as in the report format: a running header band on pages
 // 2+, the confidentiality footer + page numbers on every page. Registry logos
 // come through our API so they aren't blank in the PDF.
+// eslint-disable-next-line react-refresh/only-export-components
 export const pdfOptions = (reportRef) => ({
   resolveImage: (src) => (src.includes("binbash.ai/media/trademarks/") ? fetchTrademarkImage(src) : null),
   runningHeader: { logo: "/Images/image.png", left: "Bizpole One", right: `Trademark Search Report${reportRef ? `  ·  Ref: ${reportRef}` : ""}` },

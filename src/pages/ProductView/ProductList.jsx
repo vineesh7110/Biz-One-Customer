@@ -2,6 +2,7 @@
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaExternalLinkAlt } from "react-icons/fa";
+import { getProducts } from "../../api/Products";
 
 // ── Helper ────────────────────────────────────────────────────────────────────
 function arrayBufferToBase64(buffer) {
@@ -18,12 +19,10 @@ const ProductList = () => {
 
   React.useEffect(() => {
     setLoading(true);
-    import("../../api/Products").then(({ getProducts }) => {
-      getProducts()
-        .then((data) => setProducts(data.products || data || []))
-        .catch(() => setProducts([]))
-        .finally(() => setLoading(false));
-    });
+    getProducts()
+      .then((data) => setProducts(data.products || data || []))
+      .catch(() => setProducts([]))
+      .finally(() => setLoading(false));
   }, []);
 
   return (

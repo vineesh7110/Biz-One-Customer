@@ -93,7 +93,7 @@ const MyPackages = () => {
   const [error, setError]               = useState(null);
   const [page, setPage]                 = useState(1);
   const [totalPages, setTotalPages]     = useState(1);
-  const [totalCount, setTotalCount]     = useState(0);
+  const [, setTotalCount]     = useState(0);
   const [apiMessage, setApiMessage]     = useState("");
   const [activeStatus, setActiveStatus] = useState('ALL');
 

@@ -107,6 +107,7 @@ const ServiceTaskListing = ({
         originalData: item,
       };
     });
+      // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [formConfig, responseFields]);
 
   const filteredTasks = useMemo(() => {

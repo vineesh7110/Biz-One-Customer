@@ -8,12 +8,6 @@ const transactions = [
 
 ];
 
-const avatars = [
-  "https://api.dicebear.com/7.x/avataaars/svg?seed=Felix",
-  "https://api.dicebear.com/7.x/avataaars/svg?seed=Aneka",
-  "https://api.dicebear.com/7.x/avataaars/svg?seed=Bob",
-];
-
 // ─── Animated Counter ─────────────────────────────────────────────────────────
 function AnimatedNumber({ value, prefix = "", suffix = "" }) {
   const [display, setDisplay] = useState(0);
@@ -233,7 +227,6 @@ export default function FinancialHero() {
 
   const y = useTransform(scrollYProgress, [0, 1], [60, -60]);
   const yText = useTransform(scrollYProgress, [0, 1], [30, -30]);
-  const screenY = useTransform(scrollYProgress, [0, 1], [20, -20]);
   const screenRotate = useTransform(scrollYProgress, [0, 0.5, 1], [2, 0, -2]);
   const opacity = useTransform(scrollYProgress, [0, 0.1, 0.9, 1], [0, 1, 1, 0]);
 

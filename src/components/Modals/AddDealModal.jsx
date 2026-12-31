@@ -8,6 +8,8 @@ import { assignCustomer } from "../../api/CustomerApi";
 import Select, { components } from "react-select";
 import { sanitize, validate, isIndia } from "../../utils/formValidation";
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+
 // ── Step Indicator ──────────────────────────────────────────────────────────
 const StepIndicator = ({ currentStep }) => {
     const steps = [
@@ -108,11 +110,13 @@ const ExistingEntityDropdown = ({ type, onSelect, onClose, apiBaseUrl }) => {
         }
     }, [type, apiBaseUrl]);
 
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     useEffect(() => { fetchEntities("", 1, false); }, []);
     useEffect(() => {
         clearTimeout(searchTimeout.current);
         searchTimeout.current = setTimeout(() => { setPage(1); fetchEntities(query, 1, false); }, 300);
         return () => clearTimeout(searchTimeout.current);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [query]);
     useEffect(() => {
         const handleClick = (e) => { if (dropdownRef.current && !dropdownRef.current.contains(e.target)) onClose(); };
@@ -266,7 +270,7 @@ const AddDealModal = ({ isOpen = true, onClose, onSuccess, deal, initialData }) 
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [availableDistricts, setAvailableDistricts] = useState([]);
     const [errors, setErrors] = useState({});
-    const [dealType, setDealType] = useState("Individual");
+    const [, setDealType] = useState("Individual");
 
     const [useExistingCustomer, setUseExistingCustomer] = useState(false);
     const [useExistingCompany, setUseExistingCompany] = useState(false);
@@ -305,8 +309,6 @@ const AddDealModal = ({ isOpen = true, onClose, onSuccess, deal, initialData }) 
     // doesn't depend on the full category list having loaded
     const [selectedCategoryName, setSelectedCategoryName] = useState("");
 
-
-    const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
     useEffect(() => {
         if (formData.state) {

@@ -127,8 +127,7 @@ export default function ServiceSelection() {
   // Why the Todo Task list is empty when the service has forms, but none for
   // this company's constitution (see the formConfig effect).
   const [constitutionNotice, setConstitutionNotice] = useState("");
-  const [responseFieldsLoading, setResponseFieldsLoading] = useState(false);
-  const [serviceFormFullMapping, setServiceFormFullMapping] = useState(null);
+  const [, setResponseFieldsLoading] = useState(false);
   const [selectedService, setSelectedService] = useState(navService || null);
   const [loadingDocuments, setLoadingDocuments] = useState(false);
   const [documentsError, setDocumentsError] = useState(null);
@@ -275,7 +274,7 @@ export default function ServiceSelection() {
                   : "In review"
             );
           }
-        } catch (err) {
+        } catch {
           setTasksError("Failed to fetch tasks from /Task API.");
           setApprovalStatus(null);
         } finally {
@@ -404,6 +403,7 @@ export default function ServiceSelection() {
     } else {
       setVerifiedFields([]);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeTab, selectedService]);
 
   // Fetch response fields by company ID
@@ -434,6 +434,7 @@ export default function ServiceSelection() {
   };
   useEffect(() => {
     fetchFields();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedService?.ServiceID]);
 
   // Fetch deliverables
@@ -493,6 +494,7 @@ export default function ServiceSelection() {
           setFormConfig([]);
         });
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedService]);
 
   // ---------- Helpers ----------
@@ -634,6 +636,7 @@ export default function ServiceSelection() {
         originalData: item,
       };
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [formConfig, responseFields]);
 
   // Prefer real API task list if it looks like an array of tasks, otherwise fall back to mock data

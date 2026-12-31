@@ -21,6 +21,7 @@ import ProfileMenu from "../components/ProfileMenu";
 import ProfilePhotoPicker from "../components/ProfilePhotoPicker";
 import { userPhoto } from "../utils/profilePhoto";
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const ProfileCompanyContext = createContext(null);
 
 const menuItems = [

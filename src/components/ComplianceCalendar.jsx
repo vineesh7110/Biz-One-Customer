@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react";
 import { getCompanyCompliances } from "../api/Complaince/Complainceapi";
 import { getSecureItem } from "../utils/secureStorage";
 
-const ComplianceCalendar = ({ compliances = [], onComplianceClick }) => {
+const ComplianceCalendar = ({ compliances = [] }) => {
   const [animatedValue, setAnimatedValue] = useState(0);
   const [popupCompliance, setPopupCompliance] = useState(null);
   const [fetchedCompliances, setFetchedCompliances] = useState([]);
@@ -62,6 +62,7 @@ const ComplianceCalendar = ({ compliances = [], onComplianceClick }) => {
     }, 16); // ~60fps
 
     return () => clearInterval(interval);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [calculatedValue]);
 
   // Gauge config (improved calculation and visual)

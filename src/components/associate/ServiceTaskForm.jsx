@@ -87,6 +87,7 @@ const ServiceTaskForm = ({ task, serviceDetails, onClose, onSuccess, responseFie
             });
         });
         setFormData(initialData);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [sections, responseFields]);
 
     const isFieldEditable = (fieldID, fieldName) => {

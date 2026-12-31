@@ -2,6 +2,7 @@
 import { getSecureItem, setSecureItem } from '../utils/secureStorage';
 import * as CompanyApi from '../api/CompanyApi';
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const CompanyDataContext = createContext();
 
 export const CompanyDataProvider = ({ children }) => {
@@ -13,10 +14,10 @@ export const CompanyDataProvider = ({ children }) => {
   // Company-Specific Data States
   const [companyDetails, setCompanyDetails] = useState(null);
   const [companyCustomers, setCompanyCustomers] = useState([]);
-  const [companyDocuments, setCompanyDocuments] = useState([]);
-  const [companyEvents, setCompanyEvents] = useState([]);
-  const [companyInvoices, setCompanyInvoices] = useState([]);
-  const [companyOrders, setCompanyOrders] = useState([]);
+  const [companyDocuments] = useState([]);
+  const [companyEvents] = useState([]);
+  const [companyInvoices] = useState([]);
+  const [companyOrders] = useState([]);
 
   // Loading & Error States
   const [isLoading, setIsLoading] = useState(false);

@@ -148,6 +148,7 @@ function App() {
     });
   }, [location.pathname]);
 
+  const inDashboard = location.pathname.startsWith("/dashboard");
   // Service statuses set as Internal in Status Master, so the portal shows the
   // status chosen there instead. Needs a session token; without one (or if the
   // call fails) the portal's fixed status mapping is used as before.
@@ -157,7 +158,7 @@ function App() {
       .get("/customerStatusMap")
       .then((res) => setInternalServiceStatuses(res?.data?.data?.service))
       .catch(() => {});
-  }, [location.pathname.startsWith("/dashboard")]);
+  }, [inDashboard]);
 
   // Hide Navbar & Footer for these paths
   const hideLayoutPaths = [

@@ -7,7 +7,7 @@ import react from 'eslint-plugin-react'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  globalIgnores(['dist', 'public/lp/vendor']), // vendor: third-party minified files (GSAP), not our code
   {
     files: ['**/*.{js,jsx}'],
     extends: [
@@ -45,6 +45,18 @@ export default defineConfig([
           argsIgnorePattern: '^_',
         },
       ],
+    },
+  },
+  {
+    // Runs in Node, not the browser
+    files: ['vite.config.js'],
+    languageOptions: { globals: globals.node },
+  },
+  {
+    // Served to browsers as is (no build step), so they keep the older "catch (e)" form
+    files: ['public/**/*.js'],
+    rules: {
+      'unused-imports/no-unused-vars': ['warn', { vars: 'all', varsIgnorePattern: '^[A-Z_]', args: 'after-used', argsIgnorePattern: '^_', caughtErrors: 'none' }],
     },
   },
 ])

@@ -1,4 +1,5 @@
 import { A4_PAGE_STYLE } from "./a4Page";
+// eslint-disable-next-line react-refresh/only-export-components
 export const DEFAULT_SERVICE_TERMS = {
     title: "Terms and Conditions.",
     intro: "These terms govern the services provided by Bizpole Technologies Private Limited. By accepting this proposal you agree to the clauses set out below.",

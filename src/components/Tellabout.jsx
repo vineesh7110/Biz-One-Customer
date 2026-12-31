@@ -139,17 +139,6 @@ const Tellabout = () => {
     } catch { alert("Something went wrong while saving customer"); }
   };
 
-  // ── Field config ─────────────────────────────────────────────────────────────
-  const fields = [
-    { name:"FirstName",  placeholder:"First Name",  type:"text",  half:true,  required:true },
-    { name:"LastName",   placeholder:"Last Name",   type:"text",  half:true,  required:true },
-    { name:"Email",      placeholder:"Email Address", type:"email", half:false, required:true },
-    { name:"AddressLine1", placeholder:"Address Line 1", type:"text", half:false, required:false },
-    { name:"Country",    placeholder:"Country",     type:"text",  half:true,  required:false, readOnly:true },
-    { name:"District",   placeholder:"District",    type:"text",  half:true,  required:true,  onBlur:true },
-    { name:"PinCode",    placeholder:"Pin Code",    type:"text",  half:true,  required:true },
-  ];
-
   return (
     <>
       <style>{`

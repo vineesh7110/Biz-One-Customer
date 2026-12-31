@@ -6,6 +6,7 @@ const ICONS = {
     globe: Globe,
     mail: Mail,
 };
+// eslint-disable-next-line react-refresh/only-export-components
 export const DEFAULT_SERVICE_QUOTE = {
     eyebrow: "Container",
     title: "Private Limited Registration",
