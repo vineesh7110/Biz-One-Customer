@@ -79,6 +79,8 @@ const STATIC_PAGES = [
   '/company-registration',
   '/company-registration/meta', // Meta (FB/IG) ads copy of /company-registration — separate file, edited independently
   '/gst-registration/meta', // Meta (FB/IG) ads copy of /gst-registration — separate file, edited independently
+  '/sole-proprietorship-registration/meta', // Meta (FB/IG) ads page, no general page yet
+  '/partnership-firm-registration/meta', // Meta (FB/IG) ads page, no general page yet
   '/one-person-company-registration/meta', // Meta (FB/IG) ads page, no general page yet
   '/trademark-search/meta', // Meta (FB/IG) ads copy — separate file, edited independently
   '/trademark-classes',

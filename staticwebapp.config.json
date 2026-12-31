@@ -37,6 +37,14 @@
       "rewrite": "/gst-registration/meta/index.html"
     },
     {
+      "route": "/sole-proprietorship-registration/meta",
+      "rewrite": "/sole-proprietorship-registration/meta/index.html"
+    },
+    {
+      "route": "/partnership-firm-registration/meta",
+      "rewrite": "/partnership-firm-registration/meta/index.html"
+    },
+    {
       "route": "/one-person-company-registration/meta",
       "rewrite": "/one-person-company-registration/meta/index.html"
     },
@@ -69,6 +77,8 @@
       "/gst-registration/*",
       "/company-registration/*",
       "/one-person-company-registration/*",
+      "/partnership-firm-registration/*",
+      "/sole-proprietorship-registration/*",
       "/lp/*"
     ]
   }

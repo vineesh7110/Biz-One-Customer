@@ -1,15 +1,15 @@
 <!doctype html>
 <!--
   META ADS landing page — /trademark-registration/meta
-  Separate copy of /trademark-registration for Facebook/Instagram ad traffic; marketing can edit it
-  freely without touching the general (SEO) page.
+  New trademark design (Dec 2026) for Facebook/Instagram ad traffic, same system as
+  /company-registration/meta; separate from the general (SEO) page /trademark-registration.
+  "What can you trademark" is a GSAP scroll scene (/lp/vendor/).
   - noindex (ad-only), canonical points at the general page; not in the sitemap
   - every enquiry is tagged utm_source=meta (unless the ad link sends its own utm_source)
     → CRM lead source "Facebook/Instagram"; form_name "trademark-registration-meta-lp"
   - Meta Pixel: shared /lp/meta-pixel.js (ID from VITE_META_PIXEL_ID, live site only;
     ?pixel_test=1 elsewhere). Events: ViewContent on load, Lead when the enquiry is saved
-  - Languages: ?lang=hi|ta|…|ur like the general page; own dictionaries in ./i18n/
-    (`node scripts/translate-tm-meta.mjs --page tm-reg-meta --check`).
+  - Languages: English only until the new copy is translated — see LANGUAGE below.
 
   TRACKING — put this in each Meta ad › Tracking › URL parameters:
     utm_source=facebook&utm_medium=paid-social&utm_campaign={{campaign.name}}&utm_term={{adset.name}}&utm_content={{ad.name}}
@@ -18,6 +18,21 @@
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
+
+<!-- ============ PACKAGE PRICES — CHANGE THEM HERE ONLY ============
+  In rupees, digits only (no ₹, no comma). Every price on the page, the FAQ and the package
+  name sent to the CRM follow these numbers.
+  objectionWas / completeWas = total price of the same services bought separately. They give the
+  struck-out price and "Save %". Set one to 0 to hide it. -->
+<script>
+window.PACKAGE_PRICES = {
+  filing: 2499,
+  objection: 5999,
+  complete: 9999,
+  objectionWas: 6498,
+  completeWas: 12996
+};
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 <!-- ============ PRIMARY SEO ============ -->
@@ -26,7 +41,10 @@
 <link rel="canonical" href="https://www.bizpole.io/trademark-registration">
 <!-- Ad-only page: kept out of Google so it never competes with /trademark-registration -->
 <meta name="robots" content="noindex, follow">
-<meta name="theme-color" content="#fffaf0">
+<!-- Meta Pixel (retargeting + ad conversions): shared loader, ID from VITE_META_PIXEL_ID, live site only -->
+<script src="/lp/meta-pixel.js" defer></script>
+<script>(window.bpPixelQ = window.bpPixelQ || []).push(["ViewContent", {"content_name":"Trademark Registration","content_category":"Trademark"}]);</script>
+<meta name="theme-color" content="#ffffff">
 <meta name="format-detection" content="telephone=no">
 <meta property="og:site_name" content="Bizpole">
 <meta property="og:type" content="website">
@@ -44,7 +62,6 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preload" href="/lp/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/lp/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/lp/img/logo-one.webp" fetchpriority="high">
 <link rel="preconnect" href="__VITE_API_BASE_URL__" crossorigin>
 
 <script type="application/ld+json">
@@ -77,348 +94,424 @@
 /* Metric-matched fallback: text shown before Poppins arrives takes the same space (no layout jump) */
 @font-face{font-family:"Poppins Fallback";src:local("Arial"),local("Helvetica"),local("Roboto");size-adjust:112%;ascent-override:94%;descent-override:31%;line-gap-override:9%}
 :root{
-  --ink:#16161a; --ink-2:#3a3f4a; --muted:#5f6573; --line:#ece8dd; --line-2:#e4e0d4;
-  --bg:#ffffff; --cream:#fffaf0; --cream-2:#fff4d6;
-  --brand:#ffc61a; --brand-h:#ffd34d; --gold:#f2b000; --brand-d:#9a6200;
-  --ok:#16a34a; --err:#b91c1c;
-  --r:20px; --r-sm:12px;
-  --shadow:0 1px 2px rgba(60,45,0,.05),0 12px 32px rgba(60,45,0,.08);
+  --ink:#1a1a1a; --ink-2:#4a4d55; --muted:#62656e; --line:#ebe8e0; --line-2:#dedbd2;
+  --bg:#fff; --cream:#fffdf5; --cream-2:#fef8e3; --soft:#f3f3f3; --pill:#ffedc7;
+  --brand:#f5c518; --brand-h:#ffd23a; --mustard:#ebc24b; --coral:#e8604f; --coral-d:#b3261e;
+  --err:#b91c1c; --r:20px;
   --font:"Poppins","Poppins Fallback",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;font-family:var(--font);font-size:16px;line-height:1.6;color:var(--ink-2);background:var(--bg);-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:var(--font);font-size:15px;line-height:1.6;color:var(--ink-2);background:var(--bg);-webkit-font-smoothing:antialiased}
 img,svg{max-width:100%;display:block}
-img{height:auto}
 a{color:inherit}
 button{font:inherit;color:inherit}
-h1,h2,h3{color:var(--ink);line-height:1.15;margin:0;font-weight:700;letter-spacing:-.025em}
+h1,h2,h3{color:var(--ink);line-height:1.18;margin:0;font-weight:600;letter-spacing:-.025em}
 p{margin:0}
-.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 16px}
-@media (min-width:640px){.wrap{padding:0 24px}}
+ul,ol{list-style:none;margin:0;padding:0}
+[hidden]{display:none!important}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 18px}
+@media (min-width:640px){.wrap{padding:0 28px}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-/* Off-screen by transform, not left:-999px — a negative offset becomes scrollable width in RTL (Urdu) */
 .skip{position:absolute;left:8px;top:8px;transform:translateY(-200%);background:var(--ink);color:#fff;padding:8px 12px;border-radius:8px;z-index:100}
 .skip:focus{transform:none}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:6px}
-.y{color:var(--gold)}
-/* Below-the-fold sections are only laid out/painted when they near the viewport */
-.lazy{content-visibility:auto;contain-intrinsic-size:auto 700px}
+.c{color:var(--coral)}
 
-/* ===== Buttons ===== */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:50px;padding:0 26px;border-radius:999px;font-weight:600;font-size:.97rem;text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:background .15s,box-shadow .15s,transform .1s}
+/* ===== Buttons, pills, section heads ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,transform .1s}
 .btn:active{transform:scale(.98)}
-.btn-y{background:var(--brand);color:var(--ink);box-shadow:0 8px 20px rgba(255,190,0,.32)}
-.btn-y:hover{background:var(--brand-h)}
-.btn-w{background:#fff;color:var(--ink);border:1px solid var(--line-2);box-shadow:0 2px 6px rgba(0,0,0,.04)}
-.btn-w:hover{border-color:#cfc8b6}
+.btn-y{background:var(--brand);color:var(--ink)}.btn-y:hover{background:var(--brand-h)}
+.btn-m{background:var(--mustard);color:var(--ink)}.btn-m:hover{background:#f3ce60}
+.btn-w{background:#fff;color:var(--ink);border-color:var(--line-2)}.btn-w:hover{border-color:var(--ink)}
+.btn-k{background:var(--ink);color:#fff}.btn-k:hover{background:#000}
 .arr{display:inline-block;transition:transform .15s}
-.btn:hover .arr,.more:hover .arr{transform:translateX(3px)}
+.btn:hover .arr{transform:translateX(3px)}
+.pill{display:inline-block;background:var(--pill);color:var(--ink);font-size:.76rem;font-weight:600;line-height:1.4;padding:4px 12px;border-radius:999px}
+.pill-r{background:#fde9e7;color:var(--coral-d)}
+.sec{padding:64px 0}
+@media (min-width:900px){.sec{padding:88px 0}}
+.head{text-align:center;max-width:820px;margin:0 auto 36px}
+.head h2,.finb h2{text-wrap:balance}
+.head h2{font-size:clamp(1.65rem,4.4vw,2.5rem);margin:12px 0 8px}
+.head .sub2{font-size:clamp(1.05rem,2.4vw,1.3rem);font-weight:600;color:var(--coral);line-height:1.35;margin-bottom:10px}
+.head p{font-size:.95rem;color:var(--muted)}
+.ctarow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 18px;margin-top:34px}
+.ctarow b{color:var(--ink);font-weight:600}
+.ctarow small{flex-basis:100%;text-align:center;color:var(--muted);font-size:.82rem}
+.wa{color:#1faa53}
 
-/* ===== Site navbar (same as the main Bizpole site / trademark-search pages) ===== */
-/* Mirrors the main site navbar (src/components/Navbar.jsx). The site runs html{font-size:13px},
-   so Tailwind rem sizes there = px values here (1rem = 13px). */
-.site-header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #f1efe8}
-.site-header [hidden]{display:none!important}
-.nav-bar{height:65px;padding:0 13px;display:flex;align-items:center;justify-content:space-between;gap:13px}
-.nav-logo img{display:block;height:32.5px;width:auto}
-.nav-links,.nav-right{display:none}
-.nav-links{list-style:none;margin:0;padding:0;align-items:center;gap:22.75px;font-weight:500;font-size:13px;line-height:19.5px}
-.nav-links li{position:relative}
-.nav-links a{text-decoration:none;color:#1f2937;transition:color .2s}
-.nav-links a:hover,.nav-links a[aria-current="page"]{color:#000}
-.nav-links a[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:-6.5px;height:2px;background:#000;border-radius:999px}
-.nav-pill{position:relative;display:inline-block;padding:4.875px 13px;border-radius:999px;border:1px solid #FBE08A;background:#FEF1B8;color:#000!important}
-.nav-pill:hover{background:#FCE38A}
-.nav-new{position:absolute;top:-8.125px;right:9.75px;border-radius:999px;background:#F5C518;padding:1px 4.875px;font-size:9px;font-weight:600;line-height:1.25;color:#000;box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.nav-new svg{position:absolute;top:-9.75px;right:-9.75px;width:13px;height:13px;color:#F5C518;pointer-events:none}
-.nav-right{align-items:center;gap:9.75px}
-.nav-btn{display:inline-block;text-decoration:none;border-radius:999px;padding:8.125px 16.25px;font-size:11.375px;line-height:16.25px;font-weight:500;white-space:nowrap;transition:transform .15s}
-.nav-btn:hover{transform:scale(1.05)}
-.nav-signin{color:#374151}.nav-signin:hover{color:#000}
-.nav-cta{background:linear-gradient(to right,#facc15,#eab308);color:#000;font-weight:600;box-shadow:0 10px 15px -3px rgba(0,0,0,.1)}
-.nav-dash{background:#000;color:#fff;box-shadow:0 4px 6px -1px rgba(0,0,0,.1)}
-.nav-toggle{background:none;border:0;padding:0;color:#000;cursor:pointer;line-height:0}
-.nav-mobile{position:absolute;left:9.75px;right:9.75px;top:100%;background:#fff;border:1px solid #e5e7eb;border-radius:13px;box-shadow:0 20px 25px -5px rgba(0,0,0,.1);padding:19.5px}
-.nav-mobile[hidden]{display:none}
-.nav-mobile ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16.25px}
-.nav-mobile ul a{text-decoration:none;color:#1f2937;font-weight:500;font-size:13px;line-height:19.5px}
-.nav-mobile ul a[aria-current="page"]{color:#000}
-.nav-mobile .nav-new{position:static;margin-left:6.5px;font-size:10px;padding:2px 6.5px;vertical-align:middle}
-.nav-mobile-ctas{display:flex;flex-direction:column;gap:16.25px;margin-top:16.25px}
-.nav-mobile-ctas a{display:block;text-align:center;text-decoration:none;padding:9.75px;border-radius:999px;color:#000;font-size:13px;line-height:19.5px}
-.nav-m-signin{border:1px solid #d1d5db}
-.nav-m-cta{background:#facc15;font-weight:600}
-.nav-m-dash{background:#000;color:#fff!important;font-weight:500}
-@media (min-width:640px){.nav-bar{padding:0 19.5px}.nav-logo img{height:39px}.nav-mobile ul a{font-size:14.625px;line-height:22.75px}}
+/* ===== Navbar: full at the top, a round menu button + CTA after scrolling (desktop) ===== */
+.site-header{position:sticky;top:0;z-index:50;background:#fff}
+.nav-bar{height:64px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav-logo{text-decoration:none;display:block;line-height:1}
+.nav-logo img{height:30px;width:auto}
+.tagline{display:block;font-size:.6rem;font-weight:600;text-align:center;margin-top:3px;color:var(--ink)}
+.tagline i{font-style:normal;color:var(--mustard)}.tagline i + i{color:var(--coral)}
+.nav-links{display:none;align-items:center;gap:clamp(20px,3vw,42px);font-size:1rem;color:var(--ink)}
+.nav-links a{text-decoration:none}
+.nav-links a:hover{color:#000;text-decoration:underline;text-underline-offset:6px}
+.nav-pill{position:relative;display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid #fbe08a;background:#fef1b8;text-decoration:none!important}
+.nav-new{position:absolute;top:-9px;right:10px;border-radius:999px;background:var(--brand);padding:1px 6px;font-size:.6rem;font-weight:600;line-height:1.4}
+.nav-end{display:flex;align-items:center;gap:10px}
+.nav-signin{display:none;text-decoration:none;font-size:.85rem;font-weight:600;color:var(--ink);padding:8px}
+.nav-cta{display:none;min-height:42px;padding:0 20px;font-size:.8rem;text-transform:uppercase}
+.nav-toggle{width:44px;height:44px;border-radius:50%;border:0;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;flex:none}
+.nav-menu{position:absolute;right:14px;left:14px;top:calc(100% + 4px);background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 40px -10px rgba(0,0,0,.2);padding:20px}
+.nav-menu ul{display:grid;gap:4px;margin-bottom:14px}
+.nav-menu ul a{display:block;padding:9px 8px;border-radius:10px;text-decoration:none;font-weight:600;color:var(--ink)}
+.nav-menu ul a:hover{background:var(--cream-2)}
+.nav-menu .btn{width:100%;margin-top:8px}
+@media (min-width:640px){.nav-cta{display:inline-flex}}
 @media (min-width:1024px){
-  .nav-bar{height:78px;padding:0 32.5px}.nav-logo img{height:45.5px}
-  .nav-links,.nav-right{display:flex}.nav-toggle,.nav-mobile{display:none!important}
+  .site-header{background:transparent;margin-bottom:-84px;pointer-events:none}
+  .site-header a,.site-header button,.nav-menu{pointer-events:auto}
+  .nav-bar{height:84px;padding:0 28px}.nav-logo img{height:36px}
+  .nav-links{display:flex}.nav-signin{display:inline-block}
+  .nav-cta{background:#fff;color:var(--ink);border-color:#fff}.nav-cta:hover{color:#fff}
+  .nav-logo,.nav-links,.nav-signin{transition:opacity .25s,transform .25s,visibility .25s}
+  .nav-toggle{background:var(--ink);color:#fff;opacity:0;visibility:hidden;transform:scale(.6);transition:opacity .25s,transform .25s,visibility .25s}
+  .site-header.mini .nav-logo,.site-header.mini .nav-links,.site-header.mini .nav-signin{opacity:0;visibility:hidden;transform:translateY(-14px)}
+  .site-header.mini .nav-toggle{opacity:1;visibility:visible;transform:none}
+  .site-header.mini .nav-cta{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .nav-menu{left:auto;right:28px;width:300px}
 }
-@media (min-width:1280px){.nav-links{gap:39px;font-size:14.625px;line-height:22.75px}.nav-btn{font-size:13px;line-height:19.5px}.nav-dash{padding:8.125px 19.5px}.nav-cta{padding:9.75px 22.75px}}
-html[dir="rtl"] .nav-new{right:auto;left:9.75px}
-
-/* ===== (old page header — unused) ===== */
-.hdr{position:sticky;top:0;z-index:50;background:rgba(255,250,240,.97);border-bottom:1px solid transparent;transition:border-color .2s,background .2s}
-.hdr.scrolled{background:#fff;border-bottom-color:var(--line)}
-.hdr .wrap{display:flex;align-items:center;gap:16px;height:68px}
-.hdr .logo{flex:0 0 auto}
-.nav{display:none;margin:0 auto;font-size:.92rem;font-weight:500;color:var(--ink)}
-.nav > ul{display:flex;align-items:center;gap:34px;list-style:none;margin:0;padding:0}
-.nav > ul > li > a,.dd > button{text-decoration:none;background:none;border:0;padding:8px 0;cursor:pointer;font-weight:500}
-.nav > ul > li > a:hover,.dd > button:hover{color:var(--brand-d)}
-.dd{position:relative}
-.dd > button{display:inline-flex;align-items:center;gap:6px}
-.dd > button svg{transition:transform .2s}
-.dd > button[aria-expanded="true"] svg{transform:rotate(180deg)}
-.dd-menu{position:absolute;top:calc(100% + 10px);left:-18px;min-width:270px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:8px;margin:0;list-style:none;display:grid}
-.dd-menu[hidden]{display:none}
-.dd-menu a{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;font-size:.9rem}
-.dd-menu a:hover,.dd-menu a:focus-visible{background:var(--cream)}
-.dd-menu small{display:block;color:var(--muted);font-size:.78rem;font-weight:400}
-.hdr-act{display:flex;align-items:center;gap:10px;margin-left:auto}
-.hdr-act .btn{min-height:44px;padding:0 20px;font-size:.9rem}
-.call-ic{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--line-2);color:var(--ink)}
-.hdr-call{display:none}
-@media (min-width:640px){.call-ic{display:none}.hdr-call{display:inline-flex}}
-@media (min-width:1024px){.nav{display:flex}.hdr-act{margin-left:0}}
-@media (max-width:420px){.hdr-act .btn-y{padding:0 16px}.hdr-act .btn-y .long{display:none}}
-@media (min-width:421px){.hdr-act .btn-y .short{display:none}}
 
 /* ===== Hero ===== */
-.hero{position:relative;overflow:hidden;background:
-  radial-gradient(520px 380px at 82% 30%,rgba(255,210,77,.20),transparent 70%),
-  linear-gradient(180deg,var(--cream) 0%,#fff 100%);padding:28px 0 36px}
-.hero-grid{display:grid;gap:12px;align-items:center}
-@media (min-width:900px){.hero{padding:44px 0 56px}.hero-grid{grid-template-columns:1.1fr .9fr;gap:40px}}
-.badge{display:inline-block;background:var(--cream-2);color:var(--ink);font-size:.82rem;font-weight:600;padding:6px 14px;border-radius:999px;margin-bottom:18px}
-.hero h1{font-size:clamp(2.35rem,8.4vw,4rem);line-height:1.04;letter-spacing:-.035em;margin-bottom:20px}
-.hero h1 .y{display:block}
-.hero .sub{font-size:1.02rem;color:var(--ink-2);max-width:500px;margin-bottom:28px}
+.hero{position:relative;padding:26px 0 44px;overflow:hidden}
+.hero-grid{position:relative;display:grid;gap:32px}
+.hero h1{font-size:clamp(2rem,8vw,3.1rem);line-height:1.12;margin:14px 0 16px}
+.hero h1 .c{white-space:nowrap}
+.hero .lead{font-size:1.15rem;font-weight:600;color:var(--ink);line-height:1.4;max-width:360px;margin-bottom:14px}
+.hero .txt{max-width:560px;color:var(--muted);margin-bottom:20px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
 @media (max-width:519px){.hero-cta .btn{width:100%}}
-/* Illustration (inline SVG, no image request) */
-.ill{position:relative;max-width:420px;width:100%;margin:0 0 0 auto}
-.ill svg{width:100%;height:auto;overflow:visible}
-/* Phones/tablets: skip the art so the contact form (section 2) sits close to the fold */
-@media (max-width:899px){.ill{display:none}}
-.bob{animation:bob 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-.bob2{animation:bob 6s ease-in-out -3s infinite;transform-box:fill-box;transform-origin:center}
-@keyframes bob{50%{transform:translateY(-8px)}}
+.trust{display:flex;flex-wrap:wrap;gap:6px 0;margin-top:28px;font-size:.85rem;color:var(--muted)}
+.trust li + li::before{content:"|";margin:0 14px;color:#bbb}
+@media (min-width:960px){
+  .hero{padding:124px 0 84px}
+  .hero::before{content:"";position:absolute;right:0;top:0;bottom:36px;width:27%;background:var(--mustard);border-bottom-left-radius:90px}
+  .hero-grid{grid-template-columns:minmax(0,1fr) 380px;gap:56px;align-items:start}
+}
+@media (min-width:1440px){.hero::before{width:32%}}
+@media (min-width:960px) and (max-width:1023px){.hero{padding-top:44px}}
 
-/* ===== Section heads ===== */
-.sec{padding:56px 0}
-@media (min-width:900px){.sec{padding:72px 0}}
-.head{text-align:center;max-width:780px;margin:0 auto 32px}
-.head p{max-width:640px;margin:0 auto}
-.head h2{font-size:clamp(1.6rem,4.4vw,2.3rem);margin-bottom:10px}
-.head p{color:var(--muted);font-size:.98rem}
-
-/* ===== Section 2: expert help + contact form ===== */
-.help-wrap{padding:8px 0 0}
-.helpbox{position:relative;overflow:hidden;border-radius:28px;border:1px solid #f6e7b8;padding:28px 18px 18px;display:grid;gap:26px;
-  background:
-    radial-gradient(circle at 4% 104%,rgba(255,198,26,.22) 0 150px,transparent 151px),
-    radial-gradient(circle at 46% 120%,rgba(255,198,26,.16) 0 190px,transparent 191px),
-    linear-gradient(135deg,#fff7df 0%,#fffbf0 55%,#fff7e3 100%)}
-@media (min-width:900px){.helpbox{grid-template-columns:.85fr 1.15fr;gap:40px;align-items:center;padding:36px 36px 36px 48px}}
-.bar{display:block;width:44px;height:5px;border-radius:5px;background:var(--brand);margin-bottom:18px}
-.helpbox h2{font-size:clamp(1.65rem,4.6vw,2.35rem);margin-bottom:14px}
-.helpbox .intro > p{color:var(--ink-2);max-width:380px;margin-bottom:24px}
-.feats{list-style:none;margin:0;padding:0;display:grid;gap:16px}
-.feats li{display:flex;gap:14px;align-items:center}
-.tile{flex:0 0 46px;width:46px;height:46px;border-radius:14px;background:#fff0c2;color:var(--brand-d);display:grid;place-items:center}
-.feats b{display:block;color:var(--ink);font-weight:600;font-size:.96rem;line-height:1.3}
-.feats span{font-size:.84rem;color:var(--muted)}
-@media (max-width:899px){.feats{grid-template-columns:1fr}}
-
-.formcard{position:relative;background:#fff;border-radius:22px;box-shadow:0 2px 4px rgba(60,45,0,.04),0 18px 44px rgba(60,45,0,.10);padding:22px 18px 24px}
-@media (min-width:640px){.formcard{padding:28px 28px 30px}}
-.fc-head{display:flex;gap:14px;align-items:center;margin-bottom:20px}
-.fc-head .tile{background:#fff0c2}
-.fc-head h3{font-size:1.3rem;letter-spacing:-.02em}
-.fc-head p{font-size:.86rem;color:var(--muted)}
-.fgrid{display:grid;gap:12px}
-@media (min-width:560px){.fgrid{grid-template-columns:1fr 1fr}.fgrid .full{grid-column:1/-1}}
-.fld{position:relative}
-.fld > svg{position:absolute;left:16px;top:16px;color:var(--ink-2);pointer-events:none}
-.fld input,.fld select,.fld textarea{width:100%;height:50px;padding:0 16px 0 46px;font:400 15px var(--font);color:var(--ink);background:#fff;border:1px solid var(--line-2);border-radius:14px;appearance:none;-webkit-appearance:none;transition:border-color .15s,box-shadow .15s}
-.fld textarea{height:96px;padding:13px 16px 13px 46px;resize:vertical;line-height:1.5}
-.fld select{padding-right:40px;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2316161a' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center}
-.fld select:invalid{color:#7b8190}
-.fld input::placeholder,.fld textarea::placeholder{color:#7b8190}
-.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(255,198,26,.45)}
+/* ===== Lead form card ===== */
+.formcard{background:#f8f7f3;border:1px solid var(--mustard);border-radius:26px;padding:24px 20px;scroll-margin-top:96px}
+@media (min-width:480px){.formcard{padding:26px 28px}}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-size:.78rem;color:var(--muted)}
+[data-price]:empty::before{content:"\200b"} /* keeps the line height until the price is filled */
+.price b{font-size:2rem;font-weight:700;color:var(--ink);letter-spacing:-.02em;line-height:1.2}
+.formcard .from{font-size:.74rem;font-weight:600;text-transform:uppercase;color:var(--ink)}
+.formcard .gov{font-size:.82rem;color:var(--muted);margin-bottom:14px}
+.formcard .btn{width:100%}
+.or{display:flex;align-items:center;gap:12px;margin:16px 0 12px;font-size:.8rem;font-weight:600;color:var(--muted)}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line-2)}
+.fld{margin-bottom:12px}
+.fld label{display:block;font-size:.82rem;font-weight:600;color:var(--ink);margin-bottom:5px}
+.fld input,.fld select{width:100%;height:46px;padding:0 14px;font:400 16px var(--font);color:var(--ink);background:#fff;border:1px solid var(--line-2);border-radius:6px;appearance:none;-webkit-appearance:none}
+.fld select{padding-right:36px;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231a1a1a' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center}
+.fld input::placeholder{color:#767a84}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(245,197,24,.45)}
 .fld [aria-invalid="true"]{border-color:var(--err)}
+.two{display:grid;gap:0 12px}
+@media (min-width:400px){.two{grid-template-columns:1fr 1fr}}
 .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
-.send{width:100%;margin-top:16px;min-height:52px;font-size:1rem}
-.send[disabled]{opacity:.7;cursor:progress}
-.ferr{display:none;margin-top:14px;padding:10px 14px;border-radius:12px;background:#fef2f2;color:#991b1b;font-size:.88rem}
+.picked{display:flex;gap:8px;align-items:center;background:var(--cream-2);border:1px solid #f1dc98;border-radius:8px;padding:8px 12px;font-size:.84rem;color:var(--ink);margin-bottom:12px}
+.ferr{display:none;margin-bottom:12px;padding:10px 14px;border-radius:8px;background:#fef2f2;color:#991b1b;font-size:.86rem}
 .ferr.show{display:block}
-.fnote{margin-top:12px;font-size:.76rem;color:var(--muted);text-align:center}
-.fnote a{color:var(--brand-d);text-decoration:none;font-weight:500}
-/* OTP + thank-you states (same card) */
-.otp-v,.done-v{display:none}
+.btn[disabled]{opacity:.7;cursor:progress}
+.fnote{margin-top:12px;font-size:.76rem;color:var(--muted);line-height:1.5}
+.fnote a{color:var(--ink);font-weight:600}
+.done-v{display:none;text-align:center;padding:26px 0}
 .formcard[data-step="done"] .form-v{display:none}
 .formcard[data-step="done"] .done-v{display:block}
-.linkbtn{background:none;border:0;padding:0;cursor:pointer;color:var(--brand-d);font-weight:600;font-size:inherit}
-.otp-to{font-size:.92rem;color:var(--muted);margin:-6px 0 18px}
-.otp-to b{color:var(--ink)}
-.otp-in{width:100%;max-width:300px;height:62px;display:block;margin:0 auto;text-align:center;font:600 1.8rem var(--font);letter-spacing:.8em;text-indent:.8em;color:var(--ink);border:1px solid var(--line-2);border-radius:14px;background:#fff}
-.otp-in:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(255,198,26,.45)}
-.otp-in[aria-invalid="true"]{border-color:var(--err)}
-.resend{margin-top:14px;text-align:center;font-size:.86rem;color:var(--muted)}
-.done-v{text-align:center;padding:10px 0 4px}
-.done-v .tick{width:68px;height:68px;margin:0 auto 14px;border-radius:50%;background:#ecfdf5;display:grid;place-items:center}
+.done-v:focus{outline:none}
+.tick{width:68px;height:68px;margin:0 auto 14px;border-radius:50%;background:#e7f8ed;display:grid;place-items:center}
 .done-v h3{font-size:1.4rem;margin-bottom:6px}
-.done-v > p{color:var(--muted);font-size:.94rem}
-.done-v ol{text-align:left;max-width:380px;margin:18px auto 0;padding-left:20px;display:grid;gap:8px;font-size:.92rem}
-.done-v .ref{margin-top:14px;font-size:.8rem;color:var(--muted)}
+.done-v ol{text-align:left;margin:18px 0 0;padding-left:20px;display:grid;gap:8px;list-style:decimal}
 
-/* ===== Section 3: what do you need help with ===== */
-.sits{display:grid;gap:18px}
-@media (min-width:860px){.sits{grid-template-columns:1fr 1fr;gap:22px}}
-.sitcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 1px 2px rgba(60,45,0,.04),0 8px 22px rgba(60,45,0,.05);padding:22px 20px 20px;display:flex;flex-direction:column}
-.sitcard > .tile{margin:0 0 6px 4px;width:42px;height:42px;flex-basis:42px;border-radius:12px;color:var(--ink)}
-.sit{display:block;width:100%;text-align:left;background:none;border:0;border-radius:14px;padding:12px 14px 14px 6px;cursor:pointer;position:relative;transition:background .15s}
-.sit + .sit{margin-top:6px}
-.sit + .sit::before{content:"";position:absolute;left:6px;right:6px;top:-4px;height:1px;background:var(--line)}
-.sit:hover{background:var(--cream)}
-.sit[aria-expanded="true"]{background:var(--cream-2)}
-.sit h3{font-size:1.06rem;letter-spacing:-.015em;margin-bottom:4px;display:flex;align-items:center;gap:8px}
-.sit h3::after{content:"";width:8px;height:8px;border-right:2px solid var(--brand-d);border-bottom:2px solid var(--brand-d);transform:rotate(-45deg);margin-left:auto;flex:0 0 auto;transition:transform .2s}
-.sit[aria-expanded="true"] h3::after{transform:rotate(45deg)}
-.sit p{font-size:.88rem;color:var(--muted);padding-right:22px}
-@media (min-width:860px){.sit{padding-left:14px}.sit + .sit::before{left:14px;right:14px}.sitcard > .tile{margin-left:14px}}
-.more{display:inline-flex;align-items:center;gap:6px;margin:12px 0 0 6px;font-size:.88rem;font-weight:600;color:var(--brand-d);text-decoration:none;background:none;border:0;padding:4px 0;cursor:pointer}
-@media (min-width:860px){.more{margin-left:14px;margin-top:auto;padding-top:14px}}
-/* 4 structure cards (company page) */
-.sits4{display:grid;gap:14px;grid-template-columns:1fr;max-width:820px;margin-left:auto;margin-right:auto}
-@media (min-width:600px){.sits4{grid-template-columns:repeat(2,1fr)}}
-.sits4 .sitcard{padding:18px 16px}
-.sits4 .sit{padding:8px 6px 6px;height:100%;display:flex;flex-direction:column}
-.sits4 .sit p{flex:1}
-.sits4 .sitcard > .tile{margin:0 0 6px 6px}
-.sits4 .sit .more{margin:12px 0 0;padding:0;pointer-events:none}
-.sits4 .sit[aria-expanded="true"]{background:var(--cream-2)}
-.sits > .panel{grid-column:1/-1}
-.pnote{font-size:.8rem;color:var(--muted);margin:16px 0 0}
-.fineprint{font-size:.8rem;color:var(--muted);line-height:1.6;margin:0 auto;max-width:900px}
-/* Detail panel: relevant information + initial document checklist */
-.panel{margin-top:22px;background:#fff;border:1px solid #f1dc98;border-radius:var(--r);box-shadow:var(--shadow);padding:24px 20px;position:relative;scroll-margin-top:96px}
-.panel[hidden]{display:none}
-.sits > .panel{margin-top:0}
-@media (min-width:860px){.panel{padding:30px 32px}}
-.panel .x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:var(--cream);cursor:pointer;display:grid;place-items:center}
-.panel .x:hover{background:var(--cream-2)}
-.panel .eyebrow{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand-d);margin-bottom:6px}
-.panel h3{font-size:1.3rem;margin:0 44px 14px 0}
-.pgrid{display:grid;gap:22px}
-@media (min-width:860px){.pgrid{grid-template-columns:1.1fr 1fr;gap:36px}}
-.pgrid > div > p{font-size:.94rem;margin-bottom:12px}
-.pgrid h4{margin:0 0 10px;font-size:.95rem;color:var(--ink)}
-.dots{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.92rem}
-.dots li{position:relative;padding-left:18px}
-.dots li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--brand)}
-.check{list-style:none;margin:0;padding:16px 18px;display:grid;gap:10px;font-size:.92rem;background:var(--cream);border-radius:16px}
-.check li{display:flex;gap:10px;align-items:flex-start;line-height:1.45}
-.check li::before{content:"";flex:0 0 18px;height:18px;margin-top:1px;border-radius:5px;background:var(--brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10'%3E%3Cpath d='M1.5 5.5l3 3 6-7' fill='none' stroke='%2316161a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center}
-.panel .pact{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:22px}
-.panel .pact small{color:var(--muted);font-size:.8rem}
+.hero-grid > *,.why > *,.whyr > *,.fcols > *,.qa > *{min-width:0}
 
-/* ===== Section 4: support cards ===== */
-.sup{display:grid;gap:16px}
-@media (min-width:600px){.sup{grid-template-columns:repeat(2,1fr)}}
-@media (min-width:1024px){.sup{grid-template-columns:repeat(4,1fr);gap:18px}}
-.supc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 20px;box-shadow:0 1px 2px rgba(60,45,0,.04),0 8px 22px rgba(60,45,0,.05)}
-.supc .tile{width:42px;height:42px;flex-basis:42px;border-radius:12px;margin-bottom:16px}
-.supc h3{font-size:1rem;letter-spacing:-.01em;margin-bottom:6px}
-.supc p{font-size:.88rem;color:var(--muted)}
+/* ===== Client reviews + compliance ===== */
+.why{display:grid;gap:18px}
+@media (min-width:900px){.why{grid-template-columns:1fr 1fr}}
+.six{border:1px solid var(--line-2);border-radius:20px;padding:24px 22px}
+.six h3{font-size:1.1rem;margin-bottom:10px}
+.six li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.six li:last-child{border:0}
+.six li::before{content:"";flex:0 0 22px;height:22px;border-radius:50%;background:var(--brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='8'%3E%3Cpath d='M1.2 4.2l2.4 2.4 5-5.4' fill='none' stroke='%231a1a1a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center}
+.six b{color:var(--ink);font-weight:600}
+.whyr{display:grid;gap:18px;grid-template-rows:1fr auto}
+.say{background:var(--mustard);border-radius:20px;padding:28px 22px;text-align:center;color:var(--ink);display:flex;flex-direction:column}
+.say h3{font-size:1.4rem;margin-bottom:14px}
+.say figure{margin:auto}
+.say blockquote{margin:0 auto 16px;max-width:460px;font-size:.92rem;line-height:1.65}
+.say cite{font-style:normal;font-weight:600;display:block}
+.say small{font-size:.78rem}
+.avs{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:18px}
+.avs button{width:44px;height:44px;padding:0;border:0;border-radius:50%;overflow:hidden;cursor:pointer;opacity:.6;transition:opacity .2s,transform .2s}
+.avs button img{width:100%;height:100%;object-fit:cover}
+.avs button[aria-pressed="true"]{opacity:1;transform:scale(1.25);box-shadow:0 0 0 2px var(--ink)}
+.ai{background:#0a0a0a;color:#cfcfd4;border-radius:20px;padding:24px 22px;font-size:.9rem}
+.ai h3{color:#fff;font-size:1.1rem;margin-bottom:8px}
+.ai h3 span{color:var(--brand)}
 
-/* ===== Section 5: how it works ===== */
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:22px}
-@media (min-width:900px){.steps{grid-template-columns:repeat(3,1fr);gap:24px}}
-.steps li{position:relative;display:grid;grid-template-columns:auto auto 1fr;gap:12px;align-items:start}
-.num{width:34px;height:34px;border-radius:50%;background:var(--brand);color:var(--ink);font-size:.8rem;font-weight:700;display:grid;place-items:center}
-.sico{width:44px;height:44px;border-radius:12px;background:var(--cream);display:grid;place-items:center;color:var(--ink)}
-.steps h3{font-size:1rem;letter-spacing:-.01em;margin:2px 0 4px}
-.steps p{font-size:.88rem;color:var(--muted)}
-@media (min-width:900px){
-  .steps li:not(:last-child)::after{content:"";position:absolute;top:22px;right:-14px;width:44px;height:2px;background:repeating-linear-gradient(90deg,#e7e0cc 0 6px,transparent 6px 11px)}
-  .steps li > div{padding-right:28px}
-}
-@media (max-width:899px){
-  .steps li:not(:last-child)::after{content:"";position:absolute;left:16px;top:44px;bottom:-18px;width:2px;background:repeating-linear-gradient(180deg,#e7e0cc 0 6px,transparent 6px 11px)}
-}
-
-/* ===== Section 6: dark CTA band ===== */
-.cta{position:relative;overflow:hidden;background:var(--ink);color:#d4d4d8;border-radius:28px;padding:34px 22px 30px 22px;display:grid;gap:20px;align-items:center}
-.cta::before{content:"";position:absolute;left:-70px;bottom:-90px;width:170px;height:170px;border-radius:50%;background:var(--brand)}
-.cta > *{position:relative}
-.cta h2{color:#fff;font-size:clamp(1.45rem,4vw,2rem);margin-bottom:6px}
-.cta p{font-size:.95rem}
-@media (min-width:860px){.cta{grid-template-columns:1fr auto;padding:36px 44px 36px 92px}}
-@media (max-width:859px){.cta{padding-left:28px}.cta::before{left:-110px;bottom:-120px}}
-
-/* ===== Footer ===== */
-.ftr{background:#f7f6f2;margin-top:56px;padding:44px 0 22px;font-size:.88rem;color:var(--ink-2)}
-.fcols{display:grid;gap:28px;grid-template-columns:repeat(2,1fr)}
-@media (min-width:900px){.fcols{grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}}
+/* ===== FAQ, CTA, footer ===== */
+.qa{display:grid;gap:0 32px;align-items:start}
+@media (min-width:860px){.qa{grid-template-columns:1fr 1fr}}
+.qa details{border-top:1px solid var(--line-2)}
+.qa summary{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 0;cursor:pointer;color:var(--ink);font-weight:600;list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";flex:0 0 28px;height:28px;border-radius:50%;background:var(--mustard);display:grid;place-items:center;font-size:1.1rem;line-height:1}
+.qa details[open] summary::after{content:"–"}
+.qa p{padding:0 42px 18px 0;font-size:.92rem}
+.finb{position:relative;overflow:hidden;background:var(--mustard);border-radius:20px;text-align:center;color:var(--ink);padding:48px 20px}
+.finb::before,.finb::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;border:1px solid rgba(150,110,0,.25);outline:1px solid rgba(150,110,0,.2);outline-offset:60px;top:20%;left:-240px;pointer-events:none}
+.finb::after{left:auto;right:-240px;top:-40%}
+.finb > *{position:relative;z-index:1}
+.finb h2{font-size:clamp(1.8rem,5vw,2.8rem);max-width:11em;margin:0 auto 10px}
+.finb .ctarow{margin-top:20px;gap:10px}
+.finb .btn{border-radius:10px}
+.finb .btn-w{background:transparent;border-color:var(--ink)}
+.ftr{padding:56px 0 28px;font-size:.86rem}
+.fcols{display:grid;gap:30px 24px;grid-template-columns:repeat(2,1fr)}
+@media (min-width:900px){.fcols{grid-template-columns:1.5fr 1fr 1fr 1fr .8fr}}
 .fbrand{grid-column:1/-1}
-@media (min-width:900px){.fbrand{grid-column:auto;padding-right:24px;border-right:1px solid var(--line)}}
-.fbrand p{color:var(--muted);font-size:.82rem;margin-top:10px}
-.ftr h2{font-size:.9rem;letter-spacing:0;margin-bottom:12px}
-.ftr ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.ftr ul a{text-decoration:none;color:var(--ink-2)}
-.ftr ul a:hover{color:var(--brand-d)}
-.flegal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;border-top:1px solid var(--line);margin-top:30px;padding-top:18px;font-size:.78rem;color:var(--muted)}
+@media (min-width:900px){.fbrand{grid-column:auto}}
+.fbrand img{height:36px;width:auto}
+.fbrand p{margin:14px 0;max-width:260px}
+.fbrand a{text-decoration:none}
+.soc{display:flex;gap:6px;margin:12px 0 0 -10px}
+.soc a{width:40px;height:40px;display:grid;place-items:center;color:var(--ink)}
+.ftr h2{font-size:.95rem;letter-spacing:0;margin-bottom:14px}
+.ftr nav ul{display:grid;gap:9px}
+.ftr nav a,.legal a{text-decoration:none}.ftr nav a:hover,.legal a:hover{color:#000;text-decoration:underline}
+.offs{border-top:1px solid var(--line);margin-top:34px;padding-top:22px}
+.offs ul{display:flex;flex-wrap:wrap;gap:8px 32px}
+.offs li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;border:2px solid var(--coral);margin-right:8px}
+.disc{margin:24px 0;background:#f7f7f7;border:1px solid var(--line);border-radius:6px;padding:16px 18px;font-size:.8rem}
+.disc a{color:var(--coral-d)}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;border-top:1px solid var(--line);padding-top:18px;font-size:.8rem}
+.legal ul{display:flex;flex-wrap:wrap;gap:6px 18px}
+
+/* ===== Hero extras ===== */
+.nav-links a,.nav-signin{white-space:nowrap}
+@media (min-width:1024px) and (max-width:1239px){.nav-links{font-size:.9rem;gap:18px}}
+.crumb{display:flex;flex-wrap:wrap;gap:4px 6px;font-size:.78rem;color:var(--muted);margin-bottom:14px}
+.crumb a{text-decoration:none}.crumb a:hover{text-decoration:underline}
+.crumb li + li::before{content:"/";margin-inline-end:6px}
+.crumb [aria-current]{color:var(--ink)}
+.hero h1 .c{display:block}
+.hero .lead{max-width:none}
+@media (max-width:519px){
+  .trust{gap:2px 18px}.trust li + li::before{content:none}
+}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--mustard);box-shadow:0 0 0 2px #fff,0 0 0 3px var(--mustard)}
+.head p + p{margin-top:8px}
+
+/* ===== Packages ===== */
+.pk{display:grid;gap:18px;max-width:1000px;margin:0 auto}
+@media (min-width:880px){.pk{grid-template-columns:repeat(3,1fr);gap:20px}}
+.pkc{position:relative;display:flex;flex-direction:column;border:1px solid var(--line-2);border-radius:18px;padding:26px 22px 22px;background:#fff}
+.pkc.best{background:var(--cream-2);border-color:var(--mustard);box-shadow:0 10px 26px rgba(120,90,0,.10)}
+.pkc .tag{position:absolute;top:-13px;left:22px;background:var(--ink);color:#fff}
+.pkc h3{font-size:1.3rem}
+.pkc .for{color:var(--coral-d);font-weight:600;font-size:.88rem;margin-top:4px}
+.pkc .d{font-size:.86rem;color:var(--muted)}
+.pkc .amt{font-size:2rem;font-weight:700;color:var(--ink);letter-spacing:-.02em;margin-top:12px;line-height:1.3}
+.pkc .n{font-size:.8rem;color:var(--muted);padding-bottom:16px;border-bottom:1px solid var(--line-2);margin-bottom:16px}
+.pkc h4{margin:0 0 12px;font-size:.9rem;font-weight:600;color:var(--ink)}
+.ck{display:grid;gap:10px;font-size:.88rem;color:var(--ink);margin-bottom:24px}
+.ck li{display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+.ck li::before{content:"";flex:0 0 20px;height:20px;border-radius:50%;background:#fdf3d0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='8'%3E%3Cpath d='M1.2 4.2l2.4 2.4 5-5.4' fill='none' stroke='%231a1a1a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center}
+.pkc .btn{margin-top:auto}
+.chkfree{max-width:560px;background:var(--cream-2);border:1px solid #f0dc9c;border-radius:14px;padding:18px 20px;margin-bottom:26px;font-size:.84rem;color:var(--muted)}
+.chkfree .r{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:10px}
+.chkfree b{display:block;color:var(--ink);font-weight:600;font-size:1.1rem}
+.chkfree .btn{min-height:42px}
+.pill-g{background:var(--soft)}
+.head .sub3{font-weight:600;color:var(--ink);font-size:1.02rem}
+
+/* ===== Packages ===== */
+.pkc{min-width:0}
+.pkc .btn{white-space:normal;text-align:center;line-height:1.35;padding:9px 16px}
+.pkc .top{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:27px;margin-bottom:14px;font-size:.72rem;font-weight:600;text-transform:uppercase;color:var(--ink-2)}
+.pkc .tag{position:static;font-size:.66rem}
+.pkc .for{color:var(--ink);font-size:.95rem}
+.pkc .d{padding-bottom:14px;border-bottom:1px solid var(--line-2)}
+.pkc.best .d,.pkc.best .n{border-color:#f0dc9c}
+.pkc .amt{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px}
+.pkc .amt s{font-size:.88rem;font-weight:400;color:var(--muted);letter-spacing:0}
+.pkc .n{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:42px}
+.pkc .off{font-size:.68rem;text-transform:uppercase}
+.pkc.best .off{background:var(--mustard)}
+.ck li::before,.why .six li::before{flex:0 0 20px;height:20px;border-radius:50%;background:var(--mustard) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='8'%3E%3Cpath d='M1.2 4.2l2.4 2.4 5-5.4' fill='none' stroke='%231a1a1a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center}
+.incl{display:grid;gap:14px;max-width:1000px;margin:26px auto 0}
+@media (min-width:768px){.incl{grid-template-columns:1fr 1fr}}
+.incl > div{min-width:0;background:var(--soft);border-radius:14px;padding:18px 20px;font-size:.86rem}
+.incl h3{font-size:.76rem;font-weight:700;letter-spacing:0;text-transform:uppercase;margin-bottom:5px}
+.pnote{text-align:center;font-size:.82rem;color:var(--muted);margin-top:20px}
+
+/* ===== What can you trademark: static layout first (phones, reduced motion, no JS) ===== */
+.bn{padding:0;overflow-x:clip}
+.bn-stage{position:relative;width:calc(100% - 28px);max-width:1240px;margin:0 auto;background:var(--mustard);border-radius:26px;padding:30px 18px 20px}
+.bn-bg{display:none}
+.bn-eye{display:flex;align-items:center;gap:8px;font-size:.8rem;font-weight:600;color:var(--ink)}
+.bn-eye::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.bn-head h2{font-size:clamp(1.75rem,7vw,2.9rem);line-height:1.1;margin:12px 0 14px}
+.bn-head > p:last-child{color:var(--ink);font-size:.95rem;max-width:420px}
+.bn-go{width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;display:none;place-items:center}
+.bn-title{display:flex;align-items:center;gap:16px;font-size:1.15rem;margin:28px 0 12px}
+.bn-title::after{content:"";flex:1;height:1px;background:rgba(110,80,0,.35)}
+.mk,.cl{display:grid;gap:12px}
+.cl{grid-template-columns:1fr 1fr}
+.mk li,.cl li{min-width:0;background:#fff;border-radius:14px;padding:18px;font-size:.84rem;line-height:1.5;color:var(--muted)}
+.mk .ic{width:34px;height:34px;border-radius:8px;background:#fef5d9;color:var(--ink);display:grid;place-items:center;margin-bottom:14px}
+.mk h3{font-size:1rem;margin-bottom:4px}
+.cl b{display:block;font-size:1.9rem;font-weight:700;color:var(--ink);line-height:1.1;white-space:nowrap}
+.cl b::after{content:"";display:block;width:26px;height:3px;border-radius:2px;background:var(--coral);margin:10px 0 12px}
+.cl p{color:var(--ink);font-weight:600}
+@media (min-width:600px){.mk{grid-template-columns:1fr 1fr}.cl{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:768px){
+  .bn-stage{padding:48px}
+  .bn-head{display:grid;grid-template-columns:1.4fr 1fr;gap:12px 40px;align-items:end}
+  .bn-eye{grid-column:1/-1}
+}
+@media (min-width:1000px){.bn-body{display:grid;grid-template-columns:1fr 1.45fr;gap:18px}.grp{display:flex;flex-direction:column}.grp ul{flex:1;grid-auto-rows:1fr}}
+/* Scroll-driven version: classes added by JS only when GSAP runs (≥768px, motion allowed).
+   The gold panel is a separate layer animated with clip-path, so text and corners never stretch
+   and the cards can fly in from outside it. --bw = final panel width, --ph = panel height,
+   --bot = room for the sticky bar. */
+.bn-live .bn-stage{--bot:84px;width:100%;max-width:none;height:100vh;padding:0;background:none;border-radius:0;overflow-x:clip}
+.bn-live .bn-bg{display:block;position:absolute;left:0;right:0;top:var(--top);height:var(--ph);background:var(--mustard);clip-path:inset(0 1.5vw round 24px);will-change:clip-path}
+.bn-live .bn-head{position:absolute;left:0;right:0;top:var(--top);height:calc(100vh - var(--top) - var(--bot));padding:clamp(48px,10vh,100px) max(6vw,40px) 60px;align-content:start;align-items:end;will-change:transform}
+.bn-live .bn-head h2{font-size:clamp(2.4rem,5.2vw,5rem);max-width:12em}
+.bn-live .bn-go{display:grid;margin-top:8px}
+.bn-live .bn-body{position:absolute;top:var(--top);left:50%;width:var(--bw);margin-left:calc(var(--bw) / -2);padding:20px 24px 24px;min-height:calc(100vh - var(--top) - var(--bot));display:flex;flex-direction:column;gap:0}
+.bn-live .grp{display:flex;flex-direction:column;flex:.75 0 auto}
+.bn-live .grp + .grp{flex:1.6 0 auto}
+.bn-live .cl p{min-height:3em}
+.bn-live .grp ul{flex:1;grid-auto-rows:1fr;grid-template-columns:repeat(4,1fr)}
+.bn-live .bn-title{margin:0 0 10px;font-size:1.2rem}
+.bn-live .grp + .grp .bn-title{margin-top:18px}
+.bn-live .mk li,.bn-live .cl li{padding:14px;font-size:.8rem;will-change:transform;box-shadow:0 6px 22px rgba(90,65,0,.10)}
+.bn-live .mk .ic{margin-bottom:10px}
+.bn-live .cl li{display:flex;flex-direction:column;justify-content:center}
+.bn-live .cl b{font-size:clamp(1.5rem,2.2vw,2.1rem)}
+/* Phones: short slide-in per card (classes added by JS) */
+.bn .sl{opacity:0;transform:translateX(-32px);transition:opacity .45s ease-out,transform .45s ease-out}
+.bn .sl:nth-child(even){transform:translateX(32px)}
+.bn .sl.in{opacity:1;transform:none}
+
+/* ===== Documents ===== */
+.docs{display:grid;gap:16px}
+@media (min-width:860px){.docs{grid-template-columns:repeat(3,1fr)}}
+.docs > div{min-width:0;border:1px solid var(--line-2);border-radius:20px;padding:14px 14px 22px}
+.docs h3{display:flex;align-items:center;gap:10px;padding:12px 14px;margin-bottom:16px;border-radius:12px;background:var(--cream-2);font-size:1rem}
+.docs h3 svg{flex:none}
+.docs .ck{margin:0;padding:0 12px;color:var(--ink-2)}
+.sign{margin-top:24px;background:var(--cream-2);border:1px solid #f0dc9c;border-radius:12px;padding:14px 18px;text-align:center;font-size:.9rem}
+.sign b{color:var(--ink);font-weight:600}
+.start{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:34px;background:#fff;border:1px solid var(--line-2);border-radius:20px;padding:24px;font-size:.84rem}
+.start b{display:block;color:var(--ink);font-weight:600;font-size:1.2rem}
+.start div:last-child{display:flex;flex-wrap:wrap;gap:10px}
+
+/* ===== Process ===== */
+.st{display:grid;gap:0}
+.st li{position:relative;min-width:0;padding:0 0 26px 58px;font-size:.86rem;line-height:1.55}
+.st li:last-child{padding-bottom:0}
+.st li:not(:last-child)::before{content:"";position:absolute;inset-inline-start:20px;top:0;bottom:0;width:2px;background:var(--mustard)}
+.st .no{position:absolute;inset-inline-start:0;top:0;width:42px;height:42px;border-radius:50%;background:var(--mustard);color:var(--ink);font-weight:600;font-size:.88rem;display:grid;place-items:center}
+.st li:last-child .no{background:var(--ink);color:var(--mustard)}
+.st .who{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-height:26px;font-size:.7rem;font-weight:600;text-transform:uppercase;color:var(--ink-2)}
+.st .who .pill{font-size:.7rem;padding:3px 9px;text-transform:none}
+.st h3{font-size:1.05rem;margin:6px 0 5px}
+html[dir="rtl"] .st li{padding-left:0;padding-right:58px}
+@media (min-width:1000px){
+  .st{grid-template-columns:repeat(6,1fr)}
+  .st li,html[dir="rtl"] .st li{padding:58px 18px 0 0}
+  .st li:not(:last-child)::before{top:20px;bottom:auto;inset-inline-start:0;width:100%;height:2px}
+}
+
+/* ===== Why Bizpole + reviews, related, contact line ===== */
+.six h2{font-size:clamp(1.35rem,3vw,1.75rem);margin:12px 0 10px;text-wrap:balance}
+.six li{align-items:center;padding:13px 0}
+.six li b{display:block;font-size:1rem}
+.faq{background:var(--cream-2)}
+.relb{border:1px solid var(--line-2);border-radius:20px;padding:24px;font-size:.88rem}
+.relb > div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px}
+.relb > div + div{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
+.relb h3{font-size:1rem;margin-bottom:8px}
+.relb a{color:var(--coral-d);margin-inline-end:16px;display:inline-block;padding:2px 0}
+.relb b{color:var(--ink);font-weight:600}
+.fl{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;margin-top:14px;font-size:.88rem}
+.fl a{text-decoration:none;padding:6px 0}.fl a:hover{text-decoration:underline}
+.fst{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 22px;margin-top:6px;font-size:.82rem}
+
+/* ===== FAQ as cards ===== */
+.qa{gap:0 14px}
+.qa details{border:1px solid var(--line-2);border-radius:10px;padding:0 16px;margin-bottom:10px;background:#fff}
+.qa summary{padding:13px 0;font-size:.95rem}
+.qa summary::after{flex-basis:26px;height:26px;font-size:1rem}
+.qa p{padding:0 34px 16px 0}
 
 /* ===== Sticky phone bar ===== */
-.sbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.06);transition:transform .25s ease}
-.sbar .btn{flex:1;min-height:48px}
-.sbar .call-ic{display:inline-grid;flex:0 0 48px;width:48px;height:48px}
-.sbar.off{transform:translateY(110%)}
-@media (min-width:640px){.sbar{display:none}}
-@media (max-width:639px){body{padding-bottom:72px}}
+.sbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);transition:transform .25s ease,visibility .25s}
+.sbar .btn{flex:1}
+.sbar .call-ic{display:grid;place-items:center;flex:0 0 48px;height:48px;border-radius:50%;border:1px solid var(--line-2);color:var(--ink)}
+.sbar.off{transform:translateY(110%);visibility:hidden}
+.sbar .sbt,.sbar .sbw{display:none}
+@media (min-width:640px){
+  .sbar{align-items:center;padding:10px max(28px,calc((100vw - 1104px) / 2))}
+  .sbar .sbt{display:block;flex:1;font-size:.82rem;color:var(--muted);line-height:1.45}
+  .sbar .sbt b{display:block;color:var(--ink);font-weight:600;font-size:.92rem}
+  .sbar .btn{flex:none;border-radius:10px;min-height:44px}.sbar .sbw{display:inline-flex}.sbar .call-ic{display:none}
+  body{padding-bottom:68px}
+}
+@media (max-width:639px){body{padding-bottom:70px}}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* ===== Translated page (?lang=…): Indic scripts break with letter-spacing, need taller lines
-   and often longer words; Urdu is right-to-left ===== */
+   and often longer words ===== */
 html.i18n *{letter-spacing:normal!important}
-html.i18n body{line-height:1.7}
+html.i18n body{line-height:1.7;overflow-wrap:anywhere}
+html.i18n .nav-links{overflow-wrap:normal}
+html.i18n .bn-live .bn-head h2{font-size:clamp(1.9rem,3.7vw,3.4rem)}
 html.i18n h1,html.i18n h2,html.i18n h3{line-height:1.35;overflow-wrap:break-word}
-html.i18n .hero h1{font-size:clamp(2rem,7vw,3.3rem);line-height:1.25}
-html.i18n .btn{white-space:normal;text-align:center;line-height:1.35;padding-top:10px;padding-bottom:10px}
-html.i18n .nav > ul{gap:22px}
+html.i18n .hero h1{font-size:clamp(1.7rem,6.4vw,2.5rem)}
+html.i18n .hero h1 .c{white-space:normal}
+html.i18n .hero .lead{max-width:460px}
+html.i18n .btn{white-space:normal;text-align:center;line-height:1.35;padding-top:9px;padding-bottom:9px}
+html.i18n .nav-links{font-size:.9rem;gap:clamp(14px,2vw,30px)}
+html.i18n .nav-cta{white-space:nowrap}
+html.i18n .nav-links a{white-space:nowrap}
+/* Long labels on small laptops: Sign In stays in the round menu */
+@media (min-width:1024px) and (max-width:1239px){html.i18n .nav-signin{display:none}html.i18n .nav-links{font-size:.82rem;gap:16px}}
+@media (max-width:519px){
+}
+/* Urdu (right to left) */
+html[dir="rtl"] .hero::before{right:auto;left:0;border-bottom-left-radius:0;border-bottom-right-radius:90px}
 html[dir="rtl"] .arr{transform:scaleX(-1)}
-html[dir="rtl"] .btn:hover .arr,html[dir="rtl"] .more:hover .arr{transform:scaleX(-1) translateX(3px)}
-html[dir="rtl"] .fld > svg{left:auto;right:16px}
-html[dir="rtl"] .fld input,html[dir="rtl"] .fld select,html[dir="rtl"] .fld textarea{padding-left:16px;padding-right:46px}
-html[dir="rtl"] .fld select{padding-left:40px;background-position:left 16px center}
-html[dir="rtl"] .fld input[type="tel"],html[dir="rtl"] .fld input[type="email"],html[dir="rtl"] .otp-in{direction:ltr;text-align:right}
-html[dir="rtl"] .otp-in{text-align:center}
-html[dir="rtl"] .sit{text-align:right}
-html[dir="rtl"] .sit h3::after{margin-left:0;margin-right:auto;transform:rotate(135deg)}
-html[dir="rtl"] .sit p{padding-right:0;padding-left:22px}
-html[dir="rtl"] .panel .x{right:auto;left:12px}
-html[dir="rtl"] .panel h3{margin:0 0 14px 44px}
-html[dir="rtl"] .dots li{padding-left:0;padding-right:18px}
-html[dir="rtl"] .dots li::before{left:auto;right:2px}
-html[dir="rtl"] .dd-menu{left:auto;right:-18px}
-html[dir="rtl"] .cta::before{left:auto;right:-70px}
-@media (min-width:860px){html[dir="rtl"] .cta{padding:36px 92px 36px 44px}}
-@media (min-width:900px){html[dir="rtl"] .fbrand{padding-right:0;padding-left:24px;border-right:0;border-left:1px solid var(--line)}}
+html[dir="rtl"] .btn:hover .arr{transform:scaleX(-1) translateX(3px)}
+html[dir="rtl"] .fld select{padding-right:14px;padding-left:36px;background-position:left 14px center}
+html[dir="rtl"] .fld input[type="tel"]{direction:ltr;text-align:right}
+html[dir="rtl"] .done-v ol{text-align:right;padding-left:0;padding-right:20px}
+html[dir="rtl"] .qa p{padding:0 0 16px 34px}
+@media (min-width:1024px){html[dir="rtl"] .nav-menu{right:auto;left:28px}}
 </style>
 
 <!-- ============ LANGUAGE ============
-  ?lang=hi|bn|te|mr|ta|gu|kn|ml|or|pa|as shows the page in that language (kept for the tab
-  in sessionStorage lp_lang; ?lang=en switches back) — same system as /gst-registration. No Urdu on this page.
-  Runtime: /lp/i18n.js (shared). Translations: /trademark-registration/meta/i18n/<lang>.js (this page's own copy), checked with
-  `node scripts/translate-tm-meta.mjs --page tm-reg-meta --check`, which also bumps I18N_V so browsers
-  fetch the new files. Re-run it after changing any copy on this page. -->
+  Same system as /gst-registration/meta (?lang=hi|ta|…, kept for the tab in sessionStorage lp_lang),
+  but no language is switched on yet: the page shows in English for every ?lang.
+  The files in ./i18n/ belong to the design before Dec 2026: translate the new copy into them, check it with
+  `node scripts/translate-tm-meta.mjs --page tm-reg-meta --check` (this also bumps I18N_V), then add its
+  code to READY below. -->
 <script>
 (function () {
-  var I18N_V = "7138b08c";
+  var I18N_V = "0";
+  var READY = []; // e.g. ["hi", "ml"]
   var FONTS = { hi: "Noto+Sans+Devanagari", mr: "Noto+Sans+Devanagari", bn: "Noto+Sans+Bengali", as: "Noto+Sans+Bengali",
     te: "Noto+Sans+Telugu", ta: "Noto+Sans+Tamil", gu: "Noto+Sans+Gujarati", kn: "Noto+Sans+Kannada",
     ml: "Noto+Sans+Malayalam", or: "Noto+Sans+Oriya", pa: "Noto+Sans+Gurmukhi", ur: "Noto+Naskh+Arabic" };
@@ -429,7 +522,7 @@ html[dir="rtl"] .cta::before{left:auto;right:-70px}
     else if (FONTS[p]) sessionStorage.setItem("lp_lang", p);
     l = p === "en" ? "" : FONTS[p] ? p : sessionStorage.getItem("lp_lang") || "";
   } catch (e) {}
-  if (!FONTS[l]) return;
+  if (!FONTS[l] || READY.indexOf(l) < 0) return;
   var h = document.documentElement;
   h.lang = l + "-IN"; h.classList.add("i18n"); if (l === "ur") h.dir = "rtl";
   h.style.setProperty("--font", '"Poppins","' + FONTS[l].replace(/\+/g, " ") + '","Poppins Fallback",system-ui,sans-serif');
@@ -439,176 +532,96 @@ html[dir="rtl"] .cta::before{left:auto;right:-70px}
     '<script src="/trademark-registration/meta/i18n/' + l + '.js?v=' + I18N_V + '"><\/script>');
 })();
 </script>
-<!-- Meta Pixel (retargeting + ad conversions): shared loader, ID from VITE_META_PIXEL_ID, live site only -->
-<script src="/lp/meta-pixel.js" defer></script>
-<script>(window.bpPixelQ = window.bpPixelQ || []).push(["ViewContent", {"content_name":"Trademark Registration","content_category":"Trademark"}]);</script>
 </head>
 
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <!-- ================= HEADER ================= -->
-<header class="site-header">
+<header class="site-header" id="hdr">
   <nav class="nav-bar" aria-label="Main">
     <a class="nav-logo" href="/" aria-label="Bizpole home">
-      <img src="/lp/img/logo-one.webp" alt="Bizpole One" width="100" height="56">
+      <img src="/trademark-search/img/bizpole-dark.webp" alt="Bizpole" width="305" height="84">
+      <span class="tagline" data-noi18n><i>Start.</i> <i>Run.</i> Grow.</span>
     </a>
-
     <ul class="nav-links">
       <li><a href="/services">Services</a></li>
-      <li><a href="/products">Product</a></li>
-      <li>
-        <a class="nav-pill" href="/bizpoleone">Bizpole One
-          <span class="nav-new">New<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4.5 7.5 L5.5 2.5"/><path d="M7.5 9 L11.5 5"/><path d="M8.5 12 L13.5 11"/></svg></span>
-        </a>
-      </li>
+      <li><a href="/products">Products</a></li>
+      <li><a class="nav-pill" href="/bizpoleone"><span data-noi18n>Bizpole One</span><span class="nav-new">New</span></a></li>
       <li><a href="/partners">Partners</a></li>
-      <li><a href="/trademark-search">Trademark Search</a></li>
+      <li><a href="/trademark-search">Trademark search</a></li>
     </ul>
-
-    <div class="nav-right" data-auth="out">
-      <a class="nav-btn nav-signin" href="/?signin=1">Sign In</a>
-      <a class="nav-btn nav-cta" href="/startbusiness">Get Started Business</a>
+    <div class="nav-end">
+      <a class="nav-signin" data-auth="out" href="/?signin=1">Sign in</a>
+      <a class="nav-signin" data-auth="in" href="/dashboard/bizpoleone" hidden>Dashboard</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path id="navToggleIcon" d="M4 8h16M4 16h16"/></svg>
+      </button>
+      <a class="btn btn-k nav-cta" href="#contact" data-go="" data-cta="nav">Talk to an expert</a>
     </div>
-    <div class="nav-right" data-auth="in" hidden>
-      <a class="nav-btn nav-dash" href="/dashboard/bizpoleone">Dashboard →</a>
-    </div>
-
-    <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navMobile">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path id="navToggleIcon" d="M3 6h18M3 12h18M3 18h18"/></svg>
-    </button>
   </nav>
-
-  <div class="nav-mobile" id="navMobile" hidden>
+  <div class="nav-menu" id="navMenu" hidden>
     <ul>
       <li><a href="/services">Services</a></li>
-      <li><a href="/products">Product</a></li>
-      <li><a href="/bizpoleone">Bizpole One<span class="nav-new">New</span></a></li>
+      <li><a href="/products">Products</a></li>
+      <li><a href="/bizpoleone" data-noi18n>Bizpole One</a></li>
       <li><a href="/partners">Partners</a></li>
-      <li><a href="/trademark-search">Trademark Search</a></li>
+      <li><a href="/trademark-search">Trademark search</a></li>
     </ul>
-    <div class="nav-mobile-ctas" data-auth="out">
-      <a class="nav-m-signin" href="/?signin=1">Sign In</a>
-      <a class="nav-m-cta" href="/startbusiness">Get Started</a>
-    </div>
-    <div class="nav-mobile-ctas" data-auth="in" hidden>
-      <a class="nav-m-dash" href="/dashboard">Dashboard</a>
-    </div>
+    <a class="btn btn-w" data-auth="out" href="/?signin=1">Sign in</a>
+    <a class="btn btn-w" data-auth="in" href="/dashboard/bizpoleone" hidden>Dashboard</a>
+    <a class="btn btn-y" href="#contact" data-go="" data-cta="menu">Talk to an expert</a>
   </div>
 </header>
 
 <main id="main">
 
-<!-- ================= 1. HERO ================= -->
+<!-- ================= 1. HERO + LEAD FORM ================= -->
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div>
-      <span class="badge">Bizpole Trademark Registration Services</span>
-      <h1 id="hero-title">Protect Your Brand. <span class="y">Register Your Trademark.</span></h1>
-      <p class="sub">Brand name, logo or a reply to an objection — understand the options, see the documents and get help registering your trademark in India.</p>
+      <ol class="crumb" aria-label="Breadcrumb">
+        <li><a href="/">Home</a></li><li><a href="/services">Services</a></li><li>Start</li><li aria-current="page">Trademark Registration</li>
+      </ol>
+      <span class="pill pill-r">Start · Most popular</span>
+      <h1 id="hero-title">Trademark <span class="c">Registration</span></h1>
+      <p class="lead">Protect your brand name and logo with a trademark application.</p>
+      <p class="txt">File your trademark with Bizpole. We search the register, pick the right class and file your application, so you can use the ™ symbol from day one. A lawyer-backed team stays with you through examination.</p>
+      <!-- The Meta copy of the search page, so its leads stay tagged Facebook/Instagram -->
+      <div class="chkfree">
+        <div class="r"><div><b>Is your brand name free?</b><p>Check it in seconds.</p></div><a class="btn btn-m" href="/trademark-search/meta" id="chkFree">Check free</a></div>
+        <p>Start with a preliminary trademark search. An expert reviews the results and helps you assess the next steps before filing.</p>
+      </div>
       <div class="hero-cta" id="hero-cta">
-        <a class="btn btn-y" href="#help">Explore Your Options <span class="arr" aria-hidden="true" data-noi18n>→</span></a>
-        <a class="btn btn-w" href="#contact" data-go="Not sure — need guidance" data-cta="hero-unsure">I'm Not Sure — Help Me</a>
+        <a class="btn btn-y" href="#contact" data-go="" data-cta="hero-start">Protect your brand <span class="arr" aria-hidden="true" data-noi18n>→</span></a>
+        <a class="btn btn-w" href="#packages"><span class="dot" aria-hidden="true" data-noi18n></span>See packages</a>
       </div>
+      <!-- Google rating from the design goes first in this list once the real rating and review count are given. -->
+      <ul class="trust">
+        <li>25,000+ businesses since 2019</li><li>20+ CAs and CSs</li><li>12+ offices</li>
+      </ul>
     </div>
 
-    <!-- Trademark checklist illustration (decorative) -->
-    <div class="ill" aria-hidden="true">
-      <svg viewBox="0 0 440 360" role="presentation" focusable="false">
-        <defs>
-          <linearGradient id="g-blob" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffeaa8"/><stop offset="1" stop-color="#ffd24d"/></linearGradient>
-          <filter id="f-sh" x="-25%" y="-20%" width="150%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#7a5a00" flood-opacity=".16"/></filter>
-        </defs>
-        <path d="M300 18c72 8 128 58 132 128s-38 152-118 174-176 12-210-38 12-112 42-162S228 10 300 18z" fill="url(#g-blob)" opacity=".75"/>
-        <path d="M58 132c28-22 72-14 84 16s-8 62-44 66-64-18-66-42 0-26 26-40z" fill="#ffe7a0" opacity=".55"/>
-        <ellipse cx="236" cy="322" rx="134" ry="14" fill="#3b2a00" opacity=".07"/>
-        <g class="bob2">
-          <g transform="rotate(9 262 170)"><rect x="162" y="40" width="196" height="256" rx="18" fill="#fff" stroke="#efe9d8" filter="url(#f-sh)"/></g>
-        </g>
-        <g class="bob">
-          <g transform="rotate(5 226 172)" filter="url(#f-sh)">
-            <rect x="124" y="36" width="206" height="268" rx="18" fill="#fff" stroke="#efe9d8"/>
-            <text x="160" y="104" font-family="Poppins, Arial, sans-serif" font-weight="700" font-style="italic" font-size="44" fill="#16161a" letter-spacing="1">TM</text>
-            <rect x="158" y="114" width="96" height="6" rx="3" fill="#16161a"/>
-            <g>
-              <rect x="150" y="146" width="28" height="28" rx="7" fill="#ffc61a"/>
-              <path d="M157 160l5 5 9-10" fill="none" stroke="#8a5a00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-              <rect x="192" y="149" width="112" height="9" rx="4.5" fill="#d9d6cf"/>
-              <rect x="192" y="164" width="76" height="8" rx="4" fill="#e8e5de"/>
-            </g>
-            <g>
-              <rect x="150" y="194" width="28" height="28" rx="7" fill="#ffc61a"/>
-              <path d="M157 208l5 5 9-10" fill="none" stroke="#8a5a00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-              <rect x="192" y="197" width="104" height="9" rx="4.5" fill="#d9d6cf"/>
-              <rect x="192" y="212" width="88" height="8" rx="4" fill="#e8e5de"/>
-            </g>
-            <g>
-              <rect x="150" y="242" width="28" height="28" rx="7" fill="#ffc61a"/>
-              <path d="M157 256l5 5 9-10" fill="none" stroke="#8a5a00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-              <rect x="192" y="245" width="98" height="9" rx="4.5" fill="#d9d6cf"/>
-              <rect x="192" y="260" width="62" height="8" rx="4" fill="#e8e5de"/>
-            </g>
-          </g>
-        </g>
-        <g transform="translate(338 252)">
-          <g class="bob2">
-            <path d="M-24 14 L-32 70 L-15 59 L-5 74 L4 18z" fill="#16161a"/>
-            <path d="M24 14 L32 70 L15 59 L5 74 L-4 18z" fill="#16161a"/>
-            <circle r="42" fill="#ffc61a"/>
-            <circle r="32" fill="#f2b000"/>
-            <circle r="32" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
-            <path d="M-15 1l10 10 20-21" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </g>
-        </g>
-      </svg>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 2. EXPERT HELP + CONTACT FORM ================= -->
-<section class="help-wrap" id="contact" aria-labelledby="contact-title">
-  <div class="wrap">
-    <div class="helpbox">
-      <div class="intro">
-        <span class="bar" aria-hidden="true"></span>
-        <h2 id="contact-title">Let's Help You <span class="y">Protect Your Brand.</span></h2>
-        <p>Share your basic details and the Bizpole team can contact you to discuss the right trademark option.</p>
-        <ul class="feats">
-          <li><span class="tile" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"/><path d="M18 17v1a3 3 0 0 1-3 3h-3"/></svg></span><div><b>Talk to an Expert</b><span>Understand what you can protect</span></div></li>
-          <li><span class="tile" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></span><div><b>Quick Response</b><span>We'll get back to you shortly</span></div></li>
-          <li><span class="tile" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><div><b>End-to-End Support</b><span>From search to registration</span></div></li>
-        </ul>
-      </div>
-
-      <div class="formcard" id="formcard" data-step="form">
-        <div class="fc-head">
-          <span class="tile" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span>
-          <div>
-            <h3 id="fc-title">Contact Us</h3>
-            <p id="fc-sub">Share your details and our team will connect with you.</p>
-          </div>
-        </div>
-
-        <!-- Step 1: details -->
-        <form class="form-v" id="gst-form" novalidate aria-labelledby="fc-title">
-          <div class="fgrid">
-            <div class="fld">
-              <label class="sr-only" for="f-name">Full name (required)</label>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
-              <input id="f-name" name="name" type="text" autocomplete="name" maxlength="150" required placeholder="Full Name *">
-            </div>
-            <div class="fld">
-              <label class="sr-only" for="f-mobile">Phone number (required, 10 digits)</label>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
-              <input id="f-mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" required placeholder="Phone Number *">
-            </div>
-            <div class="fld full">
-              <label class="sr-only" for="f-state">State (required)</label>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-              <!-- Needed for lead routing: a lead with no state and no language lands in the holding pool -->
-              <select id="f-state" name="state" required autocomplete="address-level1">
-                <option value="" disabled selected>State *</option>
-                <option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option>
+    <div class="formcard" id="contact" data-step="form">
+      <form class="form-v" id="lead-form" novalidate aria-label="Request a call-back">
+        <p class="from">Starting from</p>
+        <p class="price"><b data-noi18n data-price="filing"></b> <span>Filing package · taxes included</span></p>
+        <p class="gov">+ government fees at actuals, confirmed before filing</p>
+        <a class="btn btn-m" href="/startbusiness">Sign up and start online <span class="arr" aria-hidden="true" data-noi18n>→</span></a>
+        <p class="or">or get a call-back</p>
+        <!-- Set by the package buttons (data-go); sent as "Requirement: …" on the lead -->
+        <input type="hidden" id="f-req" name="requirement" value="">
+        <p class="picked" id="picked" hidden></p>
+        <div class="fld"><label for="f-name">Your name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" maxlength="150" required placeholder="e.g. Asha R"></div>
+        <div class="fld"><label for="f-mobile">Mobile number</label>
+          <input id="f-mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" required placeholder="10-digit mobile"></div>
+        <div class="two">
+          <!-- State is needed for lead routing: it also gives the language when none is chosen -->
+          <div class="fld"><label for="f-state">State</label>
+            <select id="f-state" name="state" required autocomplete="address-level1">
+              <option value="" disabled selected>Select state</option>
+              <option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option>
                 <option>Chhattisgarh</option><option>Goa</option><option>Gujarat</option><option>Haryana</option>
                 <option>Himachal Pradesh</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option>
                 <option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option>
@@ -618,307 +631,294 @@ html[dir="rtl"] .cta::before{left:auto;right:-70px}
                 <option>Andaman and Nicobar Islands</option><option>Chandigarh</option>
                 <option>Dadra and Nagar Haveli and Daman and Diu</option><option>Delhi</option>
                 <option>Jammu and Kashmir</option><option>Ladakh</option><option>Lakshadweep</option><option>Puducherry</option>
-              </select>
-            </div>
-            <!-- Set by the help-card / hero buttons (data-go); sent as "Requirement: …" on the lead -->
-            <input type="hidden" id="f-req" name="requirement" value="">
-            <div class="fld full">
-              <label class="sr-only" for="f-msg">Your message (optional)</label>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>
-              <textarea id="f-msg" name="message" maxlength="1500" placeholder="Your Message (Optional)"></textarea>
-            </div>
-          </div>
-          <!-- Honeypot: real visitors never see or fill this -->
-          <div class="hp" aria-hidden="true" data-noi18n>
-            <label for="f-hp">Company website</label>
-            <input id="f-hp" name="company_website" type="text" tabindex="-1" autocomplete="off">
-          </div>
-          <div class="ferr" id="f-err" role="alert"></div>
-          <button class="btn btn-y send" type="submit" id="f-send"><span class="lbl">Send Enquiry</span> <span class="arr" aria-hidden="true" data-noi18n>→</span></button>
-          <p class="fnote">By sending, you agree to our <a href="/privacy-policy">privacy policy</a>.</p>
-        </form>
-
-        <!-- Step 2: thank you -->
-        <div class="done-v" id="done-v" tabindex="-1" aria-live="polite">
-          <div class="tick" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <h3>Thank you<span id="done-name"></span>!</h3>
-          <p>Your enquiry is in. Here's what happens next:</p>
-          <ol>
-            <li>Our trademark expert calls you shortly to understand your brand.</li>
-            <li>We confirm the right class and share your document checklist.</li>
-            <li>We file your application and keep you updated on its status.</li>
-          </ol>
+            </select></div>
+          <div class="fld"><label for="f-lang">Preferred language</label>
+            <select id="f-lang" name="language">
+              <option value="">Select</option>
+              <option value="English" data-noi18n>English</option><option value="Hindi" data-noi18n>हिन्दी</option><option value="Malayalam" data-noi18n>മലയാളം</option>
+              <option value="Tamil" data-noi18n>தமிழ்</option><option value="Telugu" data-noi18n>తెలుగు</option><option value="Kannada" data-noi18n>ಕನ್ನಡ</option>
+              <option value="Marathi" data-noi18n>मराठी</option><option value="Gujarati" data-noi18n>ગુજરાતી</option><option value="Bengali" data-noi18n>বাংলা</option>
+              <option value="Punjabi" data-noi18n>ਪੰਜਾਬੀ</option><option value="Odia" data-noi18n>ଓଡ଼ିଆ</option><option value="Assamese" data-noi18n>অসমীয়া</option>
+            </select></div>
         </div>
+        <!-- Honeypot: real visitors never see or fill this -->
+        <div class="hp" aria-hidden="true" data-noi18n><label for="f-hp">Company website</label><input id="f-hp" name="company_website" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="ferr" id="f-err" role="alert"></div>
+        <button class="btn btn-k" type="submit" id="f-send"><span class="lbl">Request a call-back</span> <span class="arr" aria-hidden="true" data-noi18n>→</span></button>
+        <p class="fnote">We reply within 2 working hours. No obligation. By continuing you agree to our <a href="/privacy-policy">Privacy Policy</a>.</p>
+        <p class="fnote">Bizpole is a private company, not a government website. You can also apply directly at <a href="https://www.ipindia.gov.in" target="_blank" rel="noopener">ipindia.gov.in</a> by paying only the government fee.</p>
+      </form>
+      <div class="done-v" id="done-v" tabindex="-1" aria-live="polite">
+        <div class="tick" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Thank you<span id="done-name"></span>!</h3>
+        <p>Your enquiry is in. Here's what happens next:</p>
+        <ol>
+          <li>A trademark expert calls you shortly to understand your brand.</li>
+          <li>We check your name or logo and suggest the right class.</li>
+          <li>We share your document checklist and file your application once you approve it.</li>
+        </ol>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= 3. WHAT TO PROTECT ================= -->
-<section class="sec" id="help" aria-labelledby="help-title">
+<!-- ================= 2. PACKAGES ================= -->
+<section class="sec" id="packages" aria-labelledby="pk-title" style="padding-top:36px">
   <div class="wrap">
     <div class="head">
-      <h2 id="help-title">What Do You Want to Protect?</h2>
-      <p>Select an option to learn what it covers, who it may suit and which basic documents you should prepare.</p>
+      <span class="pill pill-g">Pricing and packages</span>
+      <h2 id="pk-title">Trademark registration <span class="c">packages</span></h2>
+      <p class="sub3">Pick how far we take you.</p>
+      <p>Every package includes a trademark search and application support. Higher-tier packages also include legal assistance if the Registry raises an objection.</p>
     </div>
-
-    <div class="sits sits4" role="group" aria-label="Choose what you want to protect">
-      <div class="sitcard">
-        <span class="tile" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg></span>
-        <button type="button" class="sit" data-sit="word" aria-expanded="false" aria-controls="sit-word">
-          <h3>Brand Name (Word Mark)</h3>
-          <p>Protect your business, product or service name in plain text.</p>
-          <span class="more">View details &amp; documents <span class="arr" aria-hidden="true" data-noi18n>→</span></span>
-        </button>
-      </div>
-      <div class="sitcard">
-        <span class="tile" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 14l2.5-4 2 3 1.5-2 2 3"/></svg></span>
-        <button type="button" class="sit" data-sit="logo" aria-expanded="false" aria-controls="sit-logo">
-          <h3>Logo (Device Mark)</h3>
-          <p>Protect your logo, symbol or the stylised way your brand name appears.</p>
-          <span class="more">View details &amp; documents <span class="arr" aria-hidden="true" data-noi18n>→</span></span>
-        </button>
-      </div>
-      <div class="sitcard">
-        <span class="tile" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
-        <button type="button" class="sit" data-sit="search" aria-expanded="false" aria-controls="sit-search">
-          <h3>Check Before You File (Trademark Search)</h3>
-          <p>See whether similar names or logos already exist before you apply.</p>
-          <span class="more">View details &amp; documents <span class="arr" aria-hidden="true" data-noi18n>→</span></span>
-        </button>
-      </div>
-      <div class="sitcard">
-        <span class="tile" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span>
-        <button type="button" class="sit" data-sit="objection" aria-expanded="false" aria-controls="sit-objection">
-          <h3>Objection or Opposition Reply</h3>
-          <p>Already filed and received an examination report, objection or opposition?</p>
-          <span class="more">View details &amp; documents <span class="arr" aria-hidden="true" data-noi18n>→</span></span>
-        </button>
-      </div>
+    <div class="pk">
+      <article class="pkc">
+        <div class="top"><span>Package 01</span></div>
+        <h3>Filing</h3>
+        <p class="for">Get your application in</p><p class="d">For brands that need a filing date fast</p>
+        <p class="amt" data-noi18n><span data-price="filing"></span></p><p class="n">The complete core service</p>
+        <h4>What you get:</h4>
+        <ul class="ck"><li><p>AI search plus an expert search report</p></li><li><p>Help choosing the right class</p></li><li><p>Form TM-A filed in 1 class</p></li><li><p>Authorisation (TM-48) prepared</p></li><li><p>Application number in your vault</p></li><li><p>Use the ™ symbol from the day we file</p></li></ul>
+        <a class="btn btn-k" href="#contact" data-go="Filing package" data-plan="filing" data-pk="Filing" data-cta="pk-filing">Choose Filing</a>
+      </article>
+      <article class="pkc best">
+        <div class="top"><span>Package 02</span><span class="pill tag">Most popular</span></div>
+        <h3>Filing + Objection</h3>
+        <p class="for">Covered if the examiner objects</p><p class="d">For most founders and small businesses</p>
+        <p class="amt" data-noi18n><span data-price="objection"></span> <s data-was="objection" hidden></s></p><p class="n" data-noi18n><span class="pill off" data-off="objection" hidden></span><span data-save="objection"></span></p>
+        <h4>Everything in Filing, plus:</h4>
+        <ul class="ck"><li><p>Examination report reviewed</p></li><li><p>A lawyer-drafted reply to an examination objection</p></li><li><p>Tracking until publication in the Trade Marks Journal</p></li></ul>
+        <a class="btn btn-m" href="#contact" data-go="Filing + Objection package" data-plan="objection" data-pk="Filing + Objection" data-cta="pk-objection">Choose Filing + Objection</a>
+      </article>
+      <article class="pkc">
+        <div class="top"><span>Package 03</span></div>
+        <h3>Complete Protection</h3>
+        <p class="for">Support until registration</p><p class="d">For brands you are building for the long term</p>
+        <p class="amt" data-noi18n><span data-price="complete"></span> <s data-was="complete" hidden></s></p><p class="n" data-noi18n><span class="pill off" data-off="complete" hidden></span><span data-save="complete"></span></p>
+        <h4>Everything in Filing + Objection, plus:</h4>
+        <ul class="ck"><li><p>Representation at the show-cause hearing, if called</p></li><li><p>Opposition watch for the 4 months after publication</p></li><li><p>Registration certificate in your vault</p></li></ul>
+        <a class="btn btn-k" href="#contact" data-go="Complete Protection package" data-plan="complete" data-pk="Complete Protection" data-cta="pk-complete">Choose Complete Protection</a>
+      </article>
     </div>
-
-    <!-- Detail panels (one shown at a time; static HTML so search engines and translations see them) -->
-    <div class="panel" id="sit-word" role="region" aria-labelledby="sit-word-h" hidden>
-      <button type="button" class="x" data-close aria-label="Close details"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1 1 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-      <span class="eyebrow">The most common starting point</span>
-      <h3 id="sit-word-h">Brand Name (Word Mark)</h3>
-      <div class="pgrid">
-        <div>
-          <p>A word mark protects the name itself, in any font, style or colour. It is filed with the Trade Marks Registry under the Trade Marks Act, 1999, in the class or classes that match your goods or services.</p>
-          <h4>Who may consider this?</h4>
-          <ul class="dots">
-            <li>May suit businesses that want to protect their brand, product or service name, including names used on websites, packaging and online marketplaces.</li>
-            <li>The applicant can be an individual, proprietor, partnership firm, LLP or company. A separate application is generally needed for each class.</li>
-          </ul>
-        </div>
-        <div>
-          <h4>Documents &amp; details to prepare</h4>
-          <ul class="check">
-            <li>Brand name exactly as you want it registered</li>
-            <li>Applicant's name, address and type (individual, firm, LLP or company)</li>
-            <li>PAN and identity/address proof of the applicant or authorised signatory</li>
-            <li>List of goods or services the brand is or will be used for</li>
-            <li>Date of first use, if the brand is already in use</li>
-            <li>User affidavit with proof of use, if you are claiming prior use</li>
-            <li>MSME (Udyam) or Startup India certificate, if eligible for the lower government fee</li>
-            <li>Signed authorisation (Form TM-48) for filing through an agent</li>
-          </ul>
-        </div>
-      </div>
-      <p class="pnote">Initial checklist for a typical India-based applicant. Additional documents may apply depending on the applicant type, the mark and current Trade Marks Registry requirements. Final requirements should be confirmed by the professional handling the filing.</p>
-      <div class="pact">
-        <a class="btn btn-y" href="#contact" data-go="Brand Name (Word Mark)" data-cta="sit-word">Get Help with This <span class="arr" aria-hidden="true" data-noi18n>→</span></a>
-      </div>
+    <div class="incl">
+      <div><h3>Every package also includes</h3><p>A dedicated expert · reply within 2 working hours · live tracking in the app · document vault · expert review of every filing · after-service support</p></div>
+      <div><h3>Not included</h3><p>The government application fee is charged per class at the rate applicable to your applicant category. Any opposition proceedings or additional legal work are quoted separately.</p></div>
     </div>
+    <p class="pnote">All prices include taxes. Start with an advance; pay the balance in milestones.</p>
+  </div>
+</section>
 
-    <div class="panel" id="sit-logo" role="region" aria-labelledby="sit-logo-h" hidden>
-      <button type="button" class="x" data-close aria-label="Close details"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1 1 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-      <span class="eyebrow">For brands with a distinctive design</span>
-      <h3 id="sit-logo-h">Logo (Device Mark)</h3>
-      <div class="pgrid">
-        <div>
-          <p>A device mark protects a logo or stylised design as it appears. If your logo includes the brand name, a separate word-mark application can also be considered for broader protection.</p>
-          <h4>Who may consider this?</h4>
-          <ul class="dots">
-            <li>May suit businesses that already have a final logo used on signage, packaging, social media or product labels.</li>
-            <li>The logo should be final before filing; changing the design later usually needs a fresh application.</li>
-          </ul>
-        </div>
-        <div>
-          <h4>Documents &amp; details to prepare</h4>
-          <ul class="check">
-            <li>Clear image (JPG) of the final logo</li>
-            <li>Applicant's name, address and type (individual, firm, LLP or company)</li>
-            <li>PAN and identity/address proof of the applicant or authorised signatory</li>
-            <li>List of goods or services the logo is or will be used for</li>
-            <li>Date of first use and proof of use, if the logo is already in use</li>
-            <li>MSME (Udyam) or Startup India certificate, if eligible for the lower government fee</li>
-            <li>Signed authorisation (Form TM-48) for filing through an agent</li>
-          </ul>
-        </div>
+<!-- ================= 3. WHAT CAN YOU TRADEMARK — scroll scene: the gold panel narrows, the mark types rise, the classes fly in ================= -->
+<section class="bn" id="classes" aria-labelledby="bn-title">
+  <div class="bn-stage" id="bnStage">
+    <div class="bn-bg" aria-hidden="true"></div>
+    <div class="bn-head">
+      <p class="bn-eye">What you can protect</p>
+      <div>
+        <h2 id="bn-title">What can you trademark, and which class fits?</h2>
+        <a class="bn-go" href="#documents" aria-label="Skip to documents"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
       </div>
-      <p class="pnote">Initial checklist for a typical India-based applicant. Additional documents may apply depending on the applicant type, the mark and current Trade Marks Registry requirements. Final requirements should be confirmed by the professional handling the filing.</p>
-      <div class="pact">
-        <a class="btn btn-y" href="#contact" data-go="Logo (Device Mark)" data-cta="sit-logo">Get Help with This <span class="arr" aria-hidden="true" data-noi18n>→</span></a>
-      </div>
+      <p>There are 45 classes: 1–34 cover goods and 35–45 cover services. Your expert matches your business to the right class before filing.</p>
     </div>
-
-    <div class="panel" id="sit-search" role="region" aria-labelledby="sit-search-h" hidden>
-      <button type="button" class="x" data-close aria-label="Close details"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1 1 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-      <span class="eyebrow">Recommended before filing</span>
-      <h3 id="sit-search-h">Check Before You File (Trademark Search)</h3>
-      <div class="pgrid">
-        <div>
-          <p>A trademark search checks the Registry's records for identical or similar marks in the relevant classes. It helps you judge the risk of objection or opposition before you invest in filing.</p>
-          <h4>Who may consider this?</h4>
-          <ul class="dots">
-            <li>May suit anyone choosing a new brand name, or planning to file and wanting to reduce the chance of objections.</li>
-            <li>A search is indicative: it does not guarantee registration, and the Registry's examination decides the application.</li>
-          </ul>
-        </div>
-        <div>
-          <h4>Documents &amp; details to prepare</h4>
-          <ul class="check">
-            <li>Brand name (and logo, if any) you want to check</li>
-            <li>Short description of your products or services</li>
-            <li>Classes you think apply, if known</li>
-            <li>Markets or states where you sell or plan to sell</li>
-          </ul>
-        </div>
+    <div class="bn-body">
+      <div class="grp">
+        <h3 class="bn-title">Mark types</h3>
+        <ul class="mk">
+          <li><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7V4h14v3M12 4v16M9 20h6"/></svg></span><h3>Word mark</h3><p>Your brand name in plain text. Usually the broadest protection.</p></li>
+          <li><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l4.500 7h-9z"/><rect x="3.500" y="14" width="7" height="7" rx="1"/><circle cx="17" cy="17.500" r="3.500"/></svg></span><h3>Logo</h3><p>Your design or symbol, with or without words.</p></li>
+          <li><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5H4v7h6zM10 12c0 4-2 6-5 7M20 5h-6v7h6zM20 12c0 4-2 6-5 7"/></svg></span><h3>Slogan</h3><p>A tagline customers link to you.</p></li>
+          <li><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg></span><h3>Combined mark</h3><p>Name and logo together, as you use them.</p></li>
+        </ul>
       </div>
-      <p class="pnote">Initial checklist for a typical India-based applicant. Additional documents may apply depending on the applicant type, the mark and current Trade Marks Registry requirements. Final requirements should be confirmed by the professional handling the filing.</p>
-      <div class="pact">
-        <a class="btn btn-y" href="#contact" data-go="Check Before You File (Trademark Search)" data-cta="sit-search">Get Help with This <span class="arr" aria-hidden="true" data-noi18n>→</span></a>
-      </div>
-    </div>
-
-    <div class="panel" id="sit-objection" role="region" aria-labelledby="sit-objection-h" hidden>
-      <button type="button" class="x" data-close aria-label="Close details"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1 1 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-      <span class="eyebrow">For applications already filed</span>
-      <h3 id="sit-objection-h">Objection or Opposition Reply</h3>
-      <div class="pgrid">
-        <div>
-          <p>After filing, the Registry may raise objections in an examination report, or a third party may file an opposition. A reply usually has to be filed within the time limit given in the notice, or the application may be treated as abandoned.</p>
-          <h4>Who may consider this?</h4>
-          <ul class="dots">
-            <li>May suit applicants whose trademark status shows Objected or Opposed, or who have a hearing scheduled.</li>
-            <li>Time limits apply: a reply to an examination report is generally due within 30 days of receiving it. Check the date on your notice.</li>
-          </ul>
-        </div>
-        <div>
-          <h4>Documents &amp; details to prepare</h4>
-          <ul class="check">
-            <li>Trademark application number</li>
-            <li>Copy of the examination report or opposition notice</li>
-            <li>Proof of use (invoices, advertisements, website or packaging) with dates</li>
-            <li>User affidavit, if prior use is being claimed</li>
-            <li>Signed authorisation (Form TM-48) if a new agent will handle it</li>
-          </ul>
-        </div>
-      </div>
-      <p class="pnote">Initial checklist for a typical India-based applicant. Additional documents may apply depending on the applicant type, the mark and current Trade Marks Registry requirements. Final requirements should be confirmed by the professional handling the filing.</p>
-      <div class="pact">
-        <a class="btn btn-y" href="#contact" data-go="Objection or Opposition Reply" data-cta="sit-objection">Get Help with This <span class="arr" aria-hidden="true" data-noi18n>→</span></a>
+      <div class="grp">
+        <h3 class="bn-title">Popular classes</h3>
+        <ul class="cl">
+          <li><b data-noi18n>9</b><p>Software, apps, electronics</p></li>
+          <li><b data-noi18n>25</b><p>Clothing and footwear</p></li>
+          <li><b data-noi18n>29–30</b><p>Food products</p></li>
+          <li><b data-noi18n>35</b><p>Retail and business services</p></li>
+          <li><b data-noi18n>41</b><p>Education and training</p></li>
+          <li><b data-noi18n>42</b><p>IT and SaaS services</p></li>
+          <li><b data-noi18n>43</b><p>Restaurants and cafes</p></li>
+          <li><b data-noi18n>44</b><p>Clinics and wellness</p></li>
+        </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= 5. HOW IT WORKS ================= -->
-<section class="sec lazy" id="how" aria-labelledby="how-title" style="padding-top:0">
+<!-- ================= 4. DOCUMENTS ================= -->
+<section class="sec" id="documents" aria-labelledby="dc-title">
+  <div class="wrap">
+    <div class="head"><h2 id="dc-title">Documents <span class="c">required</span></h2></div>
+    <div class="docs">
+      <div><h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg><span>For individuals and proprietors</span></h3>
+        <ul class="ck"><li><p>Name, address and nationality</p></li><li><p>PAN or ID proof</p></li><li><p>Udyam certificate, for the lower fee (if any)</p></li></ul></div>
+      <div><h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4h9v17M13 9h7v12M2 21h20M7.500 8h2M7.500 12h2M7.500 16h2M16 13h1M16 17h1"/></svg><span>For firms, LLPs and companies</span></h3>
+        <ul class="ck"><li><p>Certificate of incorporation or partnership deed</p></li><li><p>Udyam or DPIIT certificate, for the lower fee (if any)</p></li><li><p>Authorised signatory details</p></li></ul></div>
+      <div><h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.300l2.800 2.800 5.200-5.700"/></svg><span>About your mark</span></h3>
+        <ul class="ck"><li><p>The name, logo or slogan to protect</p></li><li><p>Logo file (JPG), if filing a logo</p></li><li><p>Date of first use, or “proposed to be used”</p></li></ul></div>
+    </div>
+    <p class="sign"><b>We prepare, you only sign:</b> the TM-48 authorisation and the TM-A application.</p>
+    <div class="start">
+      <div><b>Got your brand name? File it today.</b><p>From <span data-price="filing"></span> · fixed price · dedicated expert · reply within 2 working hours</p></div>
+      <div><a class="btn btn-m" href="#contact" data-go="" data-cta="documents">Protect your brand</a>
+        <a class="btn btn-w" data-wa href="https://wa.me/919539995533" target="_blank" rel="noopener" style="color:#15803d">WhatsApp us</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5. PROCESS ================= -->
+<section class="sec" id="process" aria-labelledby="pr-title" style="padding-top:0">
   <div class="wrap">
     <div class="head">
-      <h2 id="how-title">What Happens Next?</h2>
-      <p>From choosing what to protect to filing your application.</p>
+      <span class="pill pill-g">Trademark registration process</span>
+      <h2 id="pr-title">From ™ to ®, <span class="c">every stage tracked live.</span></h2>
+      <p>Trademarks are examined by the Trade Marks Registry, so total time depends on the Registry. Here is every stage, and what we do at each one.</p>
     </div>
-    <ol class="steps">
-      <li>
-        <span class="num">01</span>
-        <span class="sico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 2h6v4H9zM9 12h6M9 16h4"/></svg></span>
-        <div><h3>Choose</h3><p>Pick what you want to protect: a brand name, a logo, or a reply to an objection.</p></div>
-      </li>
-      <li>
-        <span class="num">02</span>
-        <span class="sico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg></span>
-        <div><h3>Prepare</h3><p>Review the initial document checklist and understand what may be required.</p></div>
-      </li>
-      <li>
-        <span class="num">03</span>
-        <span class="sico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg></span>
-        <div><h3>Connect</h3><p>Share your details so the Bizpole team can contact you about next steps.</p></div>
-      </li>
+    <ol class="st">
+      <li><span class="no" data-noi18n>™</span><div class="who"><span>Stage 01</span><span class="pill pill-r">Day one</span></div><h3>Search and file</h3><p>Search, class, TM-A filed. Use ™ from today.</p></li>
+      <li><span class="no" data-noi18n>02</span><div class="who"><span>Stage 02</span></div><h3>Examination</h3><p>The Registry examines your mark and issues a report.</p></li>
+      <li><span class="no" data-noi18n>03</span><div class="who"><span>Stage 03</span><span class="pill pill-r">30 days</span></div><h3>Reply, if needed</h3><p>If the Registry issues an examination report with objections, a response is generally required within the prescribed deadline stated in the report.</p></li>
+      <li><span class="no" data-noi18n>04</span><div class="who"><span>Stage 04</span></div><h3>Journal</h3><p>Your mark is published in the Trade Marks Journal.</p></li>
+      <li><span class="no" data-noi18n>05</span><div class="who"><span>Stage 05</span><span class="pill pill-r">4 months</span></div><h3>Opposition window</h3><p>Third parties can oppose for 4 months.</p></li>
+      <li><span class="no" data-noi18n>®</span><div class="who"><span>Stage 06</span><span class="pill pill-r">10 years</span></div><h3>Registered</h3><p>Certificate issued. Use ® for 10 years, then renew.</p></li>
     </ol>
   </div>
 </section>
 
-<!-- ================= 6. CTA BAND ================= -->
-<section class="lazy" aria-labelledby="cta-title">
+<!-- ================= 6. WHY BIZPOLE + REVIEWS ================= -->
+<section class="sec" id="why" aria-labelledby="wy-title" style="padding-top:0">
   <div class="wrap">
-    <div class="cta">
-      <div>
-        <h2 id="cta-title">Not Sure Where <span class="y">to Start?</span></h2>
-        <p>Tell us about your brand. Our team can help you understand the right trademark option.</p>
+    <div class="why">
+      <div class="six">
+        <span class="pill">Why Bizpole</span>
+        <h2 id="wy-title">Why founders file their <span class="c">trademark with us.</span></h2>
+        <ul>
+          <li><div><b>Search before you spend.</b><p>AI search plus an expert check, so you don't file a mark that is already taken</p></div></li>
+          <li><div><b>The right class.</b><p>Filed where your business actually operates</p></div></li>
+          <li><div><b>Deadlines watched.</b><p>The 30-day reply window and 4-month opposition window are on your calendar</p></div></li>
+          <li><div><b>Lawyer-drafted replies.</b><p>Objections answered with legal reasons and evidence</p></div></li>
+          <li><div><b>Live status.</b><p>See every Registry update in the app</p></div></li>
+        </ul>
       </div>
-      <a class="btn btn-y" href="#contact" data-go="Not sure — need guidance" data-cta="band">Help Me Choose <span class="arr" aria-hidden="true" data-noi18n>→</span></a>
+      <div class="say">
+        <h3>Client story</h3>
+        <!-- Clients' own words (same reviews as /private-limited-company-registration): not translated -->
+        <div data-noi18n id="says" style="display:contents">
+          <figure hidden><blockquote>“They provided excellent support throughout the process of Private Limited Company registration, Startup registration and many other registrations. The team was professional, responsive, and guided me at every stage.”</blockquote><figcaption><cite>Kishore</cite><small>Vishmuka Techworks Pvt Ltd</small></figcaption></figure>
+          <figure hidden><blockquote>“Bizpole helped us get our company registered and complete all the essential formalities required to start operations. From Private Limited registration to GST, MSME and statutory filings like ADT-1 and INC-20A, their team guided us through the process.”</blockquote><figcaption><cite>Nikhil</cite><small>Sri Devi Implex Pvt Ltd</small></figcaption></figure>
+          <figure><blockquote>“Their team guided me through every step of the Private Limited Company registration, auditor appointment, commencement of business filing, and Startup registration. The entire process was handled professionally, with timely updates.”</blockquote><figcaption><cite>Srinivas</cite><small>Josh Electronics</small></figcaption></figure>
+          <div class="avs" id="avs">
+            <button type="button" aria-pressed="false" aria-label="Kishore"><img src="/lp/img/kishore.webp" alt="" width="44" height="44" loading="lazy"></button>
+            <button type="button" aria-pressed="false" aria-label="Nikhil"><img src="/lp/img/nikhil.webp" alt="" width="44" height="44" loading="lazy"></button>
+            <button type="button" aria-pressed="true" aria-label="Srinivas"><img src="/lp/img/srinivas.webp" alt="" width="44" height="44" loading="lazy"></button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="lazy" aria-label="Important information" style="padding:28px 0 0">
+<!-- ================= 7. FAQ ================= -->
+<section class="sec faq" id="faqs" aria-labelledby="fq-title">
   <div class="wrap">
-    <p class="fineprint"><strong>Important:</strong> This page provides general introductory information, not legal advice. The document checklist is indicative, not exhaustive. Trademark registration is decided by the Trade Marks Registry; filing does not guarantee registration, and timelines depend on examination, objections and oppositions.</p>
+    <div class="head"><span class="pill">FAQs</span><h2 id="fq-title">Trademark registration FAQs</h2></div>
+    <!-- "Reviewed by CA … / Last updated" card from the design goes here once the answers below have been reviewed. -->
+    <!-- Government fee and time limits checked 31 Dec 2026. The Trade Marks (Amendment) Bill, 2026 (not yet law) proposes a
+         2-month opposition window: if it comes into force, change every "4 months" / "4-month" on this page. -->
+    <div class="qa">
+      <div>
+        <details open><summary>What is the cost of trademark registration?</summary><p>Bizpole's trademark packages start at <span data-price="filing"></span>, including taxes. The government fee is extra and paid at actuals: currently ₹4,500 per class for individuals, startups and small enterprises, and ₹9,000 per class for others, when filed online.</p></details>
+        <details><summary>When can I use the ™ and ® symbols?</summary><p>You can use ™ as soon as your application is filed. The ® symbol can be used only after the trademark is registered.</p></details>
+        <details><summary>How long is a trademark valid?</summary><p>A registered trademark is valid for 10 years from the application date, and can be renewed every 10 years.</p></details>
+        <details><summary>What happens if the examiner raises an objection?</summary><p>You have 30 days from receiving the examination report to file a reply. In the Filing + Objection and Complete Protection packages, our lawyer drafts and files it for you.</p></details>
+      </div>
+      <div>
+        <details><summary>What is an opposition?</summary><p>After your mark is published in the Trade Marks Journal, anyone can oppose it within 4 months. Most marks are not opposed; if yours is, your expert explains your options and quotes the work separately.</p></details>
+        <details><summary>How do I choose the right class?</summary><p>Trademarks are filed in 45 classes: 1–34 for goods and 35–45 for services. Your expert matches what you sell to the right class, and suggests more classes only if you need them.</p></details>
+        <details><summary>Can I register a logo and a name together?</summary><p>Yes. You can register a word mark, a logo, or a combined mark. Protecting the name on its own as a word mark usually gives the widest protection.</p></details>
+        <details><summary>Who can apply for a trademark?</summary><p>Individuals, proprietors, partnership firms, LLPs, companies, trusts and societies can all apply. Startups and small enterprises pay a lower government fee.</p></details>
+      </div>
+    </div>
   </div>
 </section>
 
+<!-- ================= 8. RELATED + CTA BAND ================= -->
+<section class="sec" aria-labelledby="cta-title" style="padding-bottom:0">
+  <div class="wrap">
+    <!-- Only pages that exist: add Trademark Objection Reply / Copyright Registration here when they are built. -->
+    <div class="relb">
+      <div>
+        <div><h3>Related services:</h3><a href="/trademark-search/meta">Free trademark search</a><a href="/private-limited-company-registration">Private Limited Company</a><a href="/gst-registration">GST Registration</a></div>
+        <div><h3>Trademark registration near you:</h3><p>Palakkad · Bangalore · Hyderabad · Coimbatore · Noida · Pune.</p></div>
+      </div>
+      <div><b>The whole process is online, anywhere in India.</b><p>This page is general information, not legal or tax advice.</p></div>
+    </div>
+    <div class="finb" style="margin-top:36px">
+      <h2 id="cta-title" style="max-width:none">Ready to protect your brand?</h2>
+      <p>Talk to a dedicated Bizpole expert today. We reply within 2 working hours.</p>
+      <div class="ctarow">
+        <a class="btn btn-k" href="/startbusiness">Protect your brand <span class="arr" aria-hidden="true" data-noi18n>→</span></a>
+        <a class="btn btn-w" href="#contact" data-go="" data-cta="final">Request a call-back</a>
+      </div>
+      <div class="fl"><a href="tel:+919539995533" data-noi18n>+91 95399 95533</a><a data-wa href="https://wa.me/919539995533" target="_blank" rel="noopener">WhatsApp us</a><a href="mailto:info@bizpole.in" data-noi18n>info@bizpole.in</a></div>
+      <ul class="fst"><li><b>25,000+</b> businesses served</li><li><b>12+</b> offices</li><li><b>20+</b> CAs and CSs</li><li><b>8+</b> lawyers</li></ul>
+    </div>
+  </div>
+</section>
 </main>
 
 <!-- ================= FOOTER ================= -->
-<footer class="ftr lazy">
+<footer class="ftr">
   <div class="wrap">
     <div class="fcols">
       <div class="fbrand">
-        <img src="/lp/img/logo-one.webp" alt="Bizpole One" width="86" height="48" loading="lazy" decoding="async">
-        <p>Business Registration · Compliance · Advisory</p>
+        <img src="/trademark-search/img/bizpole-dark.webp" alt="Bizpole" width="305" height="84" loading="lazy">
+        <p>Online company registration, GST, trademark and compliance support for startups and SMEs across India.</p>
+        <b data-noi18n>Bizpole Business Acumen Private Limited</b>
+        <div data-noi18n><a href="tel:+919539995533">+91 95399 95533</a><br><a href="mailto:info@bizpole.in">info@bizpole.in</a></div>
+        <div class="soc" data-noi18n>
+          <a href="https://www.linkedin.com/company/56406685/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 9H8v11H4.5zM6.2 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.3v1.6c.6-1 1.8-1.9 3.6-1.9 3.4 0 4.1 2.2 4.1 5.1V20h-3.5v-5.5c0-1.4 0-3-1.9-3s-2.1 1.4-2.1 2.9V20H10z"/></svg></a>
+          <a href="https://www.instagram.com/bizpole_/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8"/></svg></a>
+          <a href="https://www.youtube.com/@bizpole3483" target="_blank" rel="noopener" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></a>
+          <a href="https://www.facebook.com/bizpolebusinessconsulting" target="_blank" rel="noopener" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M14 22v-8h3l.6-4H14V7.5c0-1 .5-1.7 1.8-1.7H18V2.2S16.700 2 15.300 2C12.300 2 10 3.800 10 7v3H7v4h3v8z"/></svg></a>
+        </div>
       </div>
-      <nav aria-label="Trademark services">
-        <h2>Trademark Services</h2>
-        <ul>
-          <li><a href="#sit-word" data-sit="word">Brand Name</a></li>
-          <li><a href="#sit-logo" data-sit="logo">Logo</a></li>
-          <li><a href="#sit-search" data-sit="search">Trademark Search</a></li>
-          <li><a href="#sit-objection" data-sit="objection">Objection Reply</a></li>
-          <li><a href="/trademark-search">Free Trademark Search</a></li>
-        </ul>
-      </nav>
-      <nav aria-label="Explore">
-        <h2>Explore</h2>
-        <ul>
-                    <li><a href="#how">How It Works</a></li>
-          <li><a href="#contact" data-go="" data-cta="footer">Request a Call Back</a></li>
-        </ul>
-      </nav>
-      <nav aria-label="Contact">
-        <h2>Contact</h2>
-        <ul>
-          <li><a href="mailto:info@bizpole.in">info@bizpole.in</a></li>
-          <li><a href="tel:+919539995533">Talk to Bizpole</a></li>
-          <li><a href="/privacy-policy">Privacy Policy</a></li>
-        </ul>
-      </nav>
+      <nav aria-label="Business Registration"><h2>Business Registration</h2><ul>
+        <li><a href="/private-limited-company-registration">Private Limited Company Registration</a></li>
+        <li><a href="/company-registration">Company Registration</a></li>
+      </ul></nav>
+      <nav aria-label="Tax and Compliance"><h2>Tax and Compliance</h2><ul>
+        <li><a href="/gst-registration">GST Registration</a></li>
+      </ul></nav>
+      <nav aria-label="Trademark and Licences"><h2>Trademark and Licences</h2><ul>
+        <li><a href="/trademark-registration">Trademark Registration</a></li>
+        <li><a href="/trademark-search">Trademark Search</a></li>
+      </ul></nav>
+      <nav aria-label="Company"><h2>Company</h2><ul>
+        <li><a href="/partners">Partners</a></li>
+        <li><a href="/contact">Contact Us</a></li>
+        <li><a href="/services">All Services</a></li>
+      </ul></nav>
     </div>
-    <div class="flegal">
-      <span>© <span id="yr">2026</span> Bizpole. All rights reserved.</span>
-      <span>Registration is subject to examination by the Trade Marks Registry.</span>
+    <div class="offs"><h2>Our Offices</h2><ul>
+      <li>Palakkad (HQ)</li><li>Bangalore</li><li>Hyderabad</li><li>Coimbatore</li><li>Noida</li><li>Pune</li><li>Dubai</li>
+    </ul></div>
+    <p class="disc"><strong>Disclaimer:</strong> Bizpole is a private company. We are not a government body and are not affiliated with, or endorsed by, the Ministry of Corporate Affairs, the GST Network, the Trade Marks Registry or any other government department. Our fees cover professional assistance only. You may also apply directly through the official portals, including <a href="https://www.mca.gov.in" target="_blank" rel="noopener">mca.gov.in</a>, <a href="https://www.gst.gov.in" target="_blank" rel="noopener">gst.gov.in</a> and <a href="https://www.ipindia.gov.in" target="_blank" rel="noopener">ipindia.gov.in</a>, by paying only the government fee. Government fees and stamp duty are charged separately at actual cost. Approvals and their timing are decided by the authorities. Information on this website is for general guidance only and does not constitute legal, tax or financial advice.</p>
+    <div class="legal">
+      <span>© <span id="yr">2026</span> Bizpole Business Acumen Private Limited. All rights reserved.</span>
+      <ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/terms-and-conditions">Terms and Conditions</a></li><li><a href="/cancellation-refund-policy">Cancellation and Refund Policy</a></li></ul>
     </div>
   </div>
 </footer>
 
-<!-- ================= STICKY PHONE BAR ================= -->
+<!-- ================= STICKY BAR (phones: call + call-back; wider screens: price + WhatsApp + register) ================= -->
 <div class="sbar off" id="sbar" role="navigation" aria-label="Quick actions">
-  <a class="call-ic" href="tel:+919539995533" aria-label="Call Bizpole">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
-  </a>
-  <a class="btn btn-y" href="#contact" data-go="" data-cta="sticky">Talk to an Expert <span class="arr" aria-hidden="true" data-noi18n>→</span></a>
+  <a class="call-ic" href="tel:+919539995533" aria-label="Call Bizpole"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.800 19.800 0 0 1-8.600-3.100 19.500 19.500 0 0 1-6-6A19.800 19.800 0 0 1 2.100 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1.9.4 1.800.7 2.700a2 2 0 0 1-.5 2.100L8 9.800a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.700.7a2 2 0 0 1 1.700 2z"/></svg></a>
+  <div class="sbt"><b>Trademark Registration</b><p>From <span data-price="filing"></span> · 3 packages · use ™ from day one</p></div>
+  <a class="btn btn-w sbw" data-wa href="https://wa.me/919539995533" target="_blank" rel="noopener" data-noi18n>WhatsApp</a>
+  <a class="btn btn-y" href="#contact" data-go="" data-cta="sticky">Protect your brand</a>
 </div>
 
 <script src="/lp/lp.js" defer></script>
@@ -945,90 +945,170 @@ html[dir="rtl"] .cta::before{left:auto;right:-70px}
     "OTP has expired. Please request a new one.", "No OTP was requested for this number."
   ];
   void I18N_EXTRA;
+  /* ---------- Package prices: from window.PACKAGE_PRICES at the top of this file ---------- */
+  function rupees(n) { return "₹" + Number(n).toLocaleString("en-IN"); }
+  function price(plan) { return rupees(window.PACKAGE_PRICES[plan]); }
+  document.querySelectorAll("[data-price]").forEach(function (x) { x.textContent = price(x.getAttribute("data-price")); });
   // CRM language names (lead routing prefers franchisees that speak the lead's language)
-  var CRM_LANG = { hi: "Hindi", ml: "Malayalam", ta: "Tamil", te: "Telugu", kn: "Kannada", mr: "Marathi", gu: "Gujarati", bn: "Bengali", pa: "Punjabi" };
+  var CRM_LANG = { hi: "Hindi", ml: "Malayalam", ta: "Tamil", te: "Telugu", kn: "Kannada", mr: "Marathi", gu: "Gujarati", bn: "Bengali", pa: "Punjabi", or: "Odia", as: "Assamese" };
 
   var fine = window.matchMedia && matchMedia("(pointer:fine)").matches;
 
-  /* ---------- Site navbar: signed-in state + mobile menu ---------- */
+  /* ---------- Navbar (signed-in state, menu, collapse on scroll) ---------- */
   var navSignedIn = false;
   try { navSignedIn = !!localStorage.getItem("token"); } catch (e) {}
   if (navSignedIn) {
     document.querySelectorAll('[data-auth="out"]').forEach(function (el) { el.hidden = true; });
     document.querySelectorAll('[data-auth="in"]').forEach(function (el) { el.hidden = false; });
   }
-  var navToggle = $("navToggle"), navMobile = $("navMobile"), navIcon = $("navToggleIcon");
-  navToggle.addEventListener("click", function () {
-    var open = navMobile.hidden;
-    navMobile.hidden = !open;
+  var hdr = $("hdr"), navToggle = $("navToggle"), navMenu = $("navMenu"), navIcon = $("navToggleIcon");
+  function menu(open) {
+    navMenu.hidden = !open;
     navToggle.setAttribute("aria-expanded", String(open));
     navToggle.setAttribute("aria-label", open ? t("Close menu") : t("Open menu"));
-    navIcon.setAttribute("d", open ? "M6 6l12 12M18 6L6 18" : "M3 6h18M3 12h18M3 18h18");
-  });
-  function dd() {} // the old GST Services dropdown is gone; situation links still call dd(false)
+    navIcon.setAttribute("d", open ? "M6 6l12 12M18 6L6 18" : "M4 8h16M4 16h16");
+  }
+  navToggle.addEventListener("click", function () { menu(navMenu.hidden); });
+  navMenu.addEventListener("click", function (e) { if (e.target.closest("a")) menu(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !navMenu.hidden) { menu(false); navToggle.focus(); } });
+  document.addEventListener("click", function (e) { if (!navMenu.hidden && !hdr.contains(e.target)) menu(false); });
 
-  /* ---------- Situations: show info + checklist panel ---------- */
-  var panels = document.querySelectorAll(".panel");
-  var sitBtns = document.querySelectorAll("button.sit");
-  var narrow = window.matchMedia ? matchMedia("(max-width:859px)") : { matches: false };
-  function openSit(key, scroll) {
-    var target = $("sit-" + key);
-    // Phones: open the panel right under the card that holds the situation; desktop: under both cards
-    var src = target && document.querySelector('button.sit[data-sit="' + key + '"]');
-    var anchor = src && (narrow.matches ? src.closest(".sitcard") : document.querySelector(".sits"));
-    if (anchor && anchor.nextElementSibling !== target) anchor.parentNode.insertBefore(target, anchor.nextSibling);
-    panels.forEach(function (p) { p.hidden = p !== target || !target; });
-    sitBtns.forEach(function (b) { b.setAttribute("aria-expanded", b.getAttribute("data-sit") === key && target ? "true" : "false"); });
-    if (target && scroll) target.scrollIntoView({ behavior: "smooth", block: "start" });
+  function paint() {
+    ticking = false;
+    var mini = window.scrollY > 120;
+    if (mini !== hdr.classList.contains("mini")) { hdr.classList.toggle("mini", mini); if (!mini) menu(false); }
   }
-  function closeSits(focusBtn) {
-    var open = document.querySelector('.sit[aria-expanded="true"]');
-    openSit(null);
-    if (focusBtn && open) open.focus();
-  }
-  document.querySelectorAll("[data-sit]").forEach(function (el) {
-    el.addEventListener("click", function (e) {
-      e.preventDefault();
-      var key = el.getAttribute("data-sit");
-      dd(false);
-      if (el.classList.contains("sit") && el.getAttribute("aria-expanded") === "true") return closeSits();
-      openSit(key, true);
-      track("gst_situation_open", { situation: key });
+  var ticking = false;
+  function queue() { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
+  window.addEventListener("scroll", queue, { passive: true });
+  paint();
+
+  /* ---------- Client reviews ---------- */
+  var figs = $("says").querySelectorAll("figure"), avs = $("avs").querySelectorAll("button");
+  avs.forEach(function (b, i) {
+    b.addEventListener("click", function () {
+      figs.forEach(function (f, k) { f.hidden = k !== i; });
+      avs.forEach(function (x, k) { x.setAttribute("aria-pressed", String(k === i)); });
     });
   });
-  document.querySelectorAll("[data-close]").forEach(function (b) { b.addEventListener("click", function () { closeSits(true); }); });
-  // Deep links such as /gst-registration#sit-comp open that panel
-  function fromHash(scroll) {
-    var h = location.hash.match(/^#sit-(word|logo|search|objection)$/);
-    if (h) openSit(h[1], scroll);
-  }
-  fromHash(true); // the panel was hidden at parse time, so the browser couldn't scroll to it itself
-  window.addEventListener("hashchange", function () { fromHash(true); });
+  $("chkFree").addEventListener("click", function () { track("cta_click", { cta: "hero-search" }); });
+  document.querySelectorAll("[data-wa]").forEach(function (a) { a.addEventListener("click", function () { track("whatsapp_click", {}); }); });
 
-  /* ---------- CTAs into the form (preselect the requirement) ---------- */
-  var form = $("gst-form"), el = form.elements, card = $("formcard");
+  /* ---------- Package savings: compared with the same services bought separately (…Was) ---------- */
+  var P = window.PACKAGE_PRICES;
+  ["objection", "complete"].forEach(function (k) {
+    var was = P[k + "Was"] || 0, save = was - P[k];
+    if (!(save > 0)) return;
+    var q = function (a) { return document.querySelector("[data-" + a + '="' + k + '"]'); };
+    var pct = Math.round(save / was * 100);
+    q("was").textContent = rupees(was);
+    q("off").textContent = t("Save {n}%", { n: pct });
+    q("save").textContent = t("You save {a}", { a: rupees(save) });
+    q("was").hidden = q("off").hidden = false;
+  });
+
+  /* ---------- Scroll scene: What can you trademark (GSAP + ScrollTrigger, scrub) ----------
+     Only ≥768px with motion allowed; GSAP is not downloaded otherwise and the static layout stays.
+     gsap.matchMedia() reverts every trigger and inline style when the query stops matching. */
+  var SCENE = "(min-width:768px) and (prefers-reduced-motion:no-preference)";
+  function load(src, cb) { var s = document.createElement("script"); s.src = src; s.onload = cb; document.head.appendChild(s); }
+  function scenes() {
+    var gsap = window.gsap, ST = window.ScrollTrigger;
+    gsap.registerPlugin(ST);
+    gsap.matchMedia().add(SCENE, function () {
+      var sec = $("classes"), stage = $("bnStage"), body = stage.querySelector(".bn-body"), bg = stage.querySelector(".bn-bg");
+      var marks = gsap.utils.toArray(".mk li", stage), cards = gsap.utils.toArray(".cl li", stage), BOT = 84, TOP = 20, W = 0, H = 0, vw = 0, vh = 0;
+      var next = $("documents"), before = next.getBoundingClientRect().top;
+      sec.classList.add("bn-live");
+      function measure() {
+        vw = document.documentElement.clientWidth; vh = window.innerHeight;
+        TOP = window.innerWidth < 1024 ? 76 : 20; // tablets keep the solid navbar, so start below it
+        sec.style.setProperty("--top", TOP + "px");
+        W = Math.min(Math.max(vw * 0.53, 700), vw - 40);
+        sec.style.setProperty("--bw", W + "px");
+        H = Math.max(body.offsetHeight, vh - TOP - BOT);
+        sec.style.setProperty("--ph", H + "px");
+      }
+      measure();
+      ST.addEventListener("refreshInit", measure);
+      var inset = function (x) { return "inset(0px " + x + "px round 24px)"; };
+      // Distance that puts a card fully outside its own side of the screen
+      function away(i, el) {
+        var left = (vw - W) / 2 + el.offsetLeft;
+        return i % 4 > 1 ? vw - left + 40 : -(left + el.offsetWidth + 40);
+      }
+      var over = function () { return -Math.max(0, TOP + H + BOT - vh); };
+      var tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: {
+        trigger: stage, start: "top top", end: function () { return "+=" + Math.round(vh * 2.2); },
+        pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1 } });
+      tl.fromTo(bg, { clipPath: function () { return inset(vw * 0.015); } }, { clipPath: function () { return inset((vw - W) / 2); }, duration: 0.5, ease: "power1.inOut" }, 0)
+        .to(".bn-head", { y: function () { return -vh * 1.1; }, duration: 0.5 }, 0)
+        .fromTo(gsap.utils.toArray(".bn-title", stage), { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.12, stagger: 0.14, ease: "power2.out" }, 0.2)
+        .fromTo(marks, { autoAlpha: 0, y: function () { return vh * 0.5; } }, { autoAlpha: 1, y: 0, duration: 0.22, stagger: 0.03, ease: "power2.out" }, 0.2);
+      // Classes: left half from beyond the left edge, right half from the right; row 2 starts before row 1 settles
+      cards.forEach(function (el, i) {
+        var inner = i % 4 === 1 || i % 4 === 2;
+        tl.fromTo(el, { x: function () { return away(i, el); }, y: 140, scale: 1.15 }, { x: 0, y: 0, scale: 1, duration: 0.3, ease: "power2.out" }, 0.34 + Math.floor(i / 4) * 0.14 + (inner ? 0 : 0.05));
+      });
+      // Panel taller than the screen (long translations, short windows): ride up to show its end
+      tl.to([bg, body], { y: over, duration: 0.2, ease: "power1.inOut" }, 0.85).to({}, { duration: 0.05 });
+      ST.refresh();
+      // Loaded after the visitor had already scrolled past: keep what they were reading in place
+      if (before < 0) window.scrollBy({ top: next.getBoundingClientRect().top - before, behavior: "instant" });
+      return function () {
+        ST.removeEventListener("refreshInit", measure);
+        sec.classList.remove("bn-live"); sec.style.removeProperty("--bw"); sec.style.removeProperty("--ph"); sec.style.removeProperty("--top");
+      };
+    });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ST.refresh(); });
+  }
+  // Phones: no pinning, each card just slides in once
+  if (window.matchMedia && "IntersectionObserver" in window && matchMedia("(max-width:767px) and (prefers-reduced-motion:no-preference)").matches) {
+    var slide = new IntersectionObserver(function (es) {
+      es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); slide.unobserve(x.target); } });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".bn li").forEach(function (c) { c.classList.add("sl"); slide.observe(c); });
+    // Turned to landscape / resized up to the desktop scene: GSAP owns the transforms there
+    matchMedia("(min-width:768px)").addEventListener("change", function () {
+      slide.disconnect(); document.querySelectorAll(".bn .sl").forEach(function (c) { c.classList.remove("sl", "in"); });
+    });
+  }
+  if (window.matchMedia) {
+    var mq = matchMedia(SCENE), asked = false;
+    var want = function () {
+      if (!mq.matches || asked) return; asked = true;
+      load("/lp/vendor/gsap-3.15.1.min.js", function () { load("/lp/vendor/ScrollTrigger-3.15.1.min.js", scenes); });
+    };
+    want(); if (mq.addEventListener) mq.addEventListener("change", want);
+  }
+
+  /* ---------- CTAs into the form (package buttons preselect the requirement) ---------- */
+  var form = $("lead-form"), el = form.elements, card = $("contact"), picked = $("picked");
   var lastCta = "";
   document.querySelectorAll("[data-go]").forEach(function (a) {
     a.addEventListener("click", function (e) {
       e.preventDefault();
-      var req = a.getAttribute("data-go");
+      var req = a.getAttribute("data-go"), plan = a.getAttribute("data-plan");
+      if (plan) req += " (" + price(plan) + ")";
       lastCta = a.getAttribute("data-cta") || lastCta;
-      if (req && card.getAttribute("data-step") === "form") el.requirement.value = req;
-      $("contact").scrollIntoView({ behavior: "smooth", block: "start" });
-      if (fine && card.getAttribute("data-step") === "form") {
-        setTimeout(function () { (el.name.value ? el.mobile : el.name).focus({ preventScroll: true }); }, 450);
+      if (req && card.getAttribute("data-step") === "form") {
+        el.requirement.value = req;
+        picked.textContent = t("Selected package: {p}", { p: t(a.getAttribute("data-pk")) }); picked.hidden = false;
       }
+      card.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (fine && card.getAttribute("data-step") === "form") (el.name.value ? el.mobile : el.name).focus({ preventScroll: true });
       track("cta_click", { cta: lastCta, requirement: req });
     });
   });
+  if (CRM_LANG[LANG]) el.language.value = CRM_LANG[LANG];
 
-  /* ---------- Sticky phone bar: hidden while the hero buttons or the form are on screen ---------- */
+  /* ---------- Sticky bar: hidden while the hero buttons or the form are on screen ---------- */
   var sbar = $("sbar");
   if (sbar && "IntersectionObserver" in window) {
     var seen = {};
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (x) { seen[x.target.id] = x.isIntersecting; });
-      sbar.classList.toggle("off", !!(seen["hero-cta"] || seen["formcard"]));
+      sbar.classList.toggle("off", !!(seen["hero-cta"] || seen["contact"]));
     });
     io.observe($("hero-cta")); io.observe(card);
   } else if (sbar) { sbar.classList.remove("off"); }
@@ -1090,36 +1170,34 @@ html[dir="rtl"] .cta::before{left:auto;right:-70px}
 
   function setStep(step) {
     card.setAttribute("data-step", step);
-    var title = $("fc-title"), sub = $("fc-sub");
-    if (step === "form") { title.textContent = t("Contact Us"); sub.textContent = t("Share your details and our team will connect with you."); }
-    if (step === "done") { title.textContent = t("Enquiry received"); sub.textContent = t("Our team will be in touch."); }
     var r = card.getBoundingClientRect();
     if (r.top < 70 || r.top > window.innerHeight * 0.6) card.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
 
-  // Details → create the lead straight away (no OTP). The server sets the CRM preferred
-  // language from the state; the message becomes a pending follow-up for the lead's owner.
+  // Details → create the lead straight away (no OTP). Package / CTA become a pending
+  // follow-up for the lead's owner.
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (sendBtn.disabled) return;
     var name = el.name.value.trim(), mobile = mob.value.trim(),
-        state = el.state.value, req = el.requirement.value, msg = el.message.value.trim();
+        state = el.state.value, req = el.requirement.value, lang = el.language.value;
     if (!name) return fail(el.name, t("Please enter your full name."));
     if (!/^[6-9]\d{9}$/.test(mobile)) return fail(mob, t("Please enter a valid 10-digit mobile number."));
     if (!state) return fail(el.state, t("Please select your state."));
     if (el.company_website.value) { setStep("done"); return; } // honeypot: pretend success, send nothing
 
-    details = { name: name, mobile: mobile, state: state, req: req, msg: msg };
+    details = { name: name, mobile: mobile, state: state, req: req };
     var attr = attribution();
     var body = Object.assign({}, attr, {
       name: name,
       mobile: mobile,
       state: state,
+      preferred_language: lang, // blank → the server uses the state's main language
       service: "Trademark Registration",
       form_name: "trademark-registration-meta-lp",
       site: "bizpole.io",
-      message: [req ? "Requirement: " + req : "", msg, lastCta ? "CTA: " + lastCta : ""].filter(Boolean).join(" | "),
+      message: [req ? "Requirement: " + req : "", lastCta ? "CTA: " + lastCta : ""].filter(Boolean).join(" | "),
       page_url: attr.landing || location.href,
       referrer: attr.referrer || document.referrer
     });
@@ -1139,7 +1217,7 @@ html[dir="rtl"] .cta::before{left:auto;right:-70px}
         pixel("Lead", { requirement: details.req, state: details.state }, "tmmeta-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8));
       })
       .catch(function () { fail(null, t("Network error. Please check your connection and try again.")); })
-      .finally(function () { sendBtn.disabled = false; sendLbl.textContent = t("Send Enquiry"); });
+      .finally(function () { sendBtn.disabled = false; sendLbl.textContent = t("Request a call-back"); });
   });
 })();
 </script>

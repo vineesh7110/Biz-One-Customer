@@ -106,6 +106,26 @@
       "permanent": true
     },
     {
+      "source": "/sole-proprietorship-registration/meta/",
+      "destination": "/sole-proprietorship-registration/meta",
+      "permanent": true
+    },
+    {
+      "source": "/sole-proprietorship-registration/meta/index.html",
+      "destination": "/sole-proprietorship-registration/meta",
+      "permanent": true
+    },
+    {
+      "source": "/partnership-firm-registration/meta/",
+      "destination": "/partnership-firm-registration/meta",
+      "permanent": true
+    },
+    {
+      "source": "/partnership-firm-registration/meta/index.html",
+      "destination": "/partnership-firm-registration/meta",
+      "permanent": true
+    },
+    {
       "source": "/one-person-company-registration/meta/",
       "destination": "/one-person-company-registration/meta",
       "permanent": true
@@ -168,6 +188,14 @@
     {
       "source": "/gst-registration/apply",
       "destination": "/gst-registration/apply/index.html"
+    },
+    {
+      "source": "/sole-proprietorship-registration/meta",
+      "destination": "/sole-proprietorship-registration/meta/index.html"
+    },
+    {
+      "source": "/partnership-firm-registration/meta",
+      "destination": "/partnership-firm-registration/meta/index.html"
     },
     {
       "source": "/one-person-company-registration/meta",

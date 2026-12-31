@@ -9,6 +9,8 @@
     company   public/company-registration/index.html    (no Urdu)
     company-meta public/company-registration/meta/index.html (Meta-ads copy, own i18n/, no Urdu)
     opc-meta  public/one-person-company-registration/meta/index.html (Meta-ads page, own i18n/)
+    proprietorship-meta public/sole-proprietorship-registration/meta/index.html (Meta-ads page, own i18n/)
+    partnership-meta public/partnership-firm-registration/meta/index.html (Meta-ads page, own i18n/)
     tm-reg    public/trademark-registration/index.html
     tm-reg-meta public/trademark-registration/meta/index.html (Meta-ads copy, own i18n/)
     tm-apply  public/trademark-registration/apply/index.html
@@ -71,6 +73,16 @@ const PAGES = {
     dir: "public/one-person-company-registration/meta", runtime: "public/lp/i18n.js", url: "/one-person-company-registration/meta",
     about: "a One Person Company (OPC) registration landing page for solo founders who arrive from Facebook/Instagram ads, with packages, process, documents and a contact form",
     terms: "company, registration, OPC, nominee, director, member, Pvt Ltd, DSC, PAN, MCA, audit, form",
+  },
+  "proprietorship-meta": {
+    dir: "public/sole-proprietorship-registration/meta", runtime: "public/lp/i18n.js", url: "/sole-proprietorship-registration/meta",
+    about: "a sole proprietorship registration landing page for people starting a business on their own who arrive from Facebook/Instagram ads, with the registrations they need, what is included, process, documents and a contact form",
+    terms: "proprietorship, proprietor, registration, GST, Udyam, MSME, Shop and Establishment, PAN, Aadhaar, LLP, OPC, form",
+  },
+  "partnership-meta": {
+    dir: "public/partnership-firm-registration/meta", runtime: "public/lp/i18n.js", url: "/partnership-firm-registration/meta",
+    about: "a partnership firm registration landing page for people starting a business with partners who arrive from Facebook/Instagram ads, with what is included, process, documents and a contact form",
+    terms: "partnership, firm, partner, deed, registration, Registrar, stamp, PAN, LLP, lawyer, form",
   },
   "tm-reg": {
     dir: "public/trademark-registration", runtime: "public/lp/i18n.js", url: "/trademark-registration",
